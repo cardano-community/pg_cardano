@@ -66,11 +66,24 @@ else
   ARCHIVE_NAME="${PACKAGE_NAME}_linux_x64_v${PACKAGE_VERSION}.tar.gz"
 fi
 
-tar -czf "$DIR/$ARCHIVE_NAME" -C "$DIR/.." "$(basename "$DISTRO_DIR")"
-
 RELEASES_DIR="$DIR/../releases"
-mkdir -p "$RELEASES_DIR"
+mkdir -p "$RELEASES_DIR" || exit 1
 
-mv "$DIR/$ARCHIVE_NAME" "$RELEASES_DIR/"
+TEMP_DIR=$(mktemp -d "$RELEASES_DIR/.tmp.XXXXXX") || exit 1
+TEMP_ARCHIVE="$TEMP_DIR/$ARCHIVE_NAME"
+trap 'rm -f -- "$TEMP_ARCHIVE"; rmdir -- "$TEMP_DIR"' EXIT
+
+DISTRO_NAME=$(basename "$DISTRO_DIR")
+if ! tar -czf "$TEMP_ARCHIVE" -C "$DIR/.." "$DISTRO_NAME"; then
+  echo "Error: Could not create $ARCHIVE_NAME." >&2
+  exit 1
+fi
+
+if ! gzip -t "$TEMP_ARCHIVE" || ! tar -tzf "$TEMP_ARCHIVE" "$DISTRO_NAME" > /dev/null; then
+  echo "Error: Release archive $ARCHIVE_NAME failed integrity checks." >&2
+  exit 1
+fi
+
+mv "$TEMP_ARCHIVE" "$RELEASES_DIR/" || exit 1
 
 echo "Archive created and moved to $RELEASES_DIR/${ARCHIVE_NAME}"

@@ -6,7 +6,7 @@ on:
       - '*'
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -24,92 +24,132 @@ jobs:
             runner: ubuntu-24.04-arm
           - os: macos_arm64
             runner: macos-15
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Cache cargo registry and build
+      - name: Cache Cargo registry and build
         uses: actions/cache@v4
         with:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
             target
-          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          key: ${{ matrix.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
           restore-keys: |
-            ${{ runner.os }}-cargo-
+            ${{ matrix.os }}-cargo-
 
-      - name: Cache PGRX build
+      - name: Cache PGRX builds
         uses: actions/cache@v4
         with:
           path: ~/.pgrx
-          key: ${{ runner.os }}-pgrx-${{ hashFiles('**/Cargo.lock') }}
+          key: ${{ matrix.os }}-pgrx-0.20.1-${{ hashFiles('**/Cargo.lock') }}
           restore-keys: |
-            ${{ runner.os }}-pgrx-
+            ${{ matrix.os }}-pgrx-0.20.1-
 
       - name: Install dependencies
+        shell: bash
         run: |
           case "${{ matrix.os }}" in
             linux*)
-              sudo apt update && sudo apt install -y postgresql libclang-dev clang curl build-essential libreadline-dev zlib1g-dev flex bison libxml2-dev libxslt-dev libssl-dev libxml2-utils xsltproc ccache pkg-config
+              sudo apt update
+              sudo apt install -y \
+                postgresql libclang-dev clang curl build-essential \
+                libreadline-dev zlib1g-dev flex bison libxml2-dev \
+                libxslt-dev libssl-dev libxml2-utils xsltproc \
+                ccache pkg-config
               ;;
             macos*)
-             brew install icu4c
-             brew link --force icu4c
-             brew install bash postgresql llvm curl readline bison flex zlib openssl ccache pkg-config gettext libiconv
-          
-             export LDFLAGS="-L$(brew --prefix icu4c)/lib"
-             export CPPFLAGS="-I$(brew --prefix icu4c)/include"
-             export PKG_CONFIG_PATH="$(brew --prefix icu4c)/lib/pkgconfig"
-          
-             echo "LDFLAGS=$LDFLAGS" >> $GITHUB_ENV
-             echo "CPPFLAGS=$CPPFLAGS" >> $GITHUB_ENV
-             echo "PKG_CONFIG_PATH=$PKG_CONFIG_PATH" >> $GITHUB_ENV
-             ;;
+              brew install icu4c
+              brew link --force icu4c
+              brew install bash postgresql llvm curl readline bison flex \
+                zlib openssl ccache pkg-config gettext libiconv
+
+              echo "LDFLAGS=-L$(brew --prefix icu4c)/lib" >> "$GITHUB_ENV"
+              echo "CPPFLAGS=-I$(brew --prefix icu4c)/include" >> "$GITHUB_ENV"
+              echo "PKG_CONFIG_PATH=$(brew --prefix icu4c)/lib/pkgconfig" >> "$GITHUB_ENV"
+              ;;
           esac
 
       - name: Set up Rust
-        uses: actions-rs/toolchain@v1
-        with:
-          toolchain: stable
-          override: true
+        uses: dtolnay/rust-toolchain@stable
 
-      - name: Install specific cargo-pgrx
+      - name: Install cargo-pgrx 0.20.1
+        shell: bash
+        env:
+          CARGO_NET_RETRY: '5'
+          CARGO_HTTP_TIMEOUT: '120'
         run: |
-          cargo install --locked --version 0.20.1 cargo-pgrx
+          for attempt in 1 2 3; do
+            echo "Installing cargo-pgrx (attempt $attempt/3)"
+
+            if cargo install --locked --version 0.20.1 cargo-pgrx; then
+              exit 0
+            fi
+
+            if [[ "$RUNNER_OS" == 'macOS' ]]; then
+              dscacheutil -q host -a name index.crates.io || true
+            fi
+            curl -fsS --connect-timeout 10 \
+              https://index.crates.io/config.json || true
+
+            if [[ "$attempt" -lt 3 ]]; then
+              sleep $((attempt * 15))
+            fi
+          done
+
+          exit 1
 
       - name: Initialize cargo-pgrx
+        shell: bash
         run: |
-          cargo pgrx init --pg15 download --pg16 download --pg17 download --pg18 download --pg19 download
+          cargo pgrx init \
+            --pg15 download \
+            --pg16 download \
+            --pg17 download \
+            --pg18 download \
+            --pg19 download
 
       - name: Build distribution
+        shell: bash
         run: |
           chmod +x ./scripts/build.sh
-          /opt/homebrew/bin/bash ./scripts/build.sh || bash ./scripts/build.sh
+          if [[ "$RUNNER_OS" == 'macOS' ]]; then
+            "$(brew --prefix bash)/bin/bash" ./scripts/build.sh
+          else
+            bash ./scripts/build.sh
+          fi
 
       - name: Run compatibility tests (pg15..pg19)
+        shell: bash
         run: |
           export TERM=xterm
           cargo pgrx test all --no-default-features
 
       - name: Extract version from Cargo.toml
         id: get_version
+        shell: bash
         run: |
           VERSION=$(grep '^version' Cargo.toml | head -n 1 | cut -d '"' -f 2)
-          echo "VERSION=$VERSION" >> $GITHUB_ENV
-          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Prepare release
+        shell: bash
         run: |
-          chmod +x ./scripts/release.sh
-          RELEASE_NAME="pg_cardano_v${{ env.VERSION }}_${{ matrix.os }}.tar.gz"
-          /opt/homebrew/bin/bash ./scripts/release.sh $RELEASE_NAME || bash ./scripts/release.sh $RELEASE_NAME
+          RELEASE_NAME="pg_cardano_v${VERSION}_${{ matrix.os }}.tar.gz"
+          if [[ "$RUNNER_OS" == 'macOS' ]]; then
+            "$(brew --prefix bash)/bin/bash" ./scripts/release.sh "$RELEASE_NAME"
+          else
+            bash ./scripts/release.sh "$RELEASE_NAME"
+          fi
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: pg_cardano_v${{ env.VERSION }}_${{ matrix.os }}
-          path: ./releases
+          name: pg_cardano_v${{ steps.get_version.outputs.version }}_${{ matrix.os }}
+          path: ./releases/pg_cardano_v${{ steps.get_version.outputs.version }}_${{ matrix.os }}.tar.gz
           if-no-files-found: error
           retention-days: 90
           compression-level: 6
@@ -118,51 +158,78 @@ jobs:
     name: Create GitHub Release
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Debug info
-        run: |
-          echo "EVENT_NAME = $GITHUB_EVENT_NAME"
-          echo "REF        = $GITHUB_REF"
-
       - name: Extract version from Cargo.toml
         id: get_version
+        shell: bash
         run: |
           VERSION=$(grep '^version' Cargo.toml | head -n 1 | cut -d '"' -f 2)
-          echo "VERSION=$VERSION" >> $GITHUB_ENV
-          echo "version=$VERSION" >> $GITHUB_OUTPUT
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Download build artifacts
         uses: actions/download-artifact@v4
         with:
           path: ./artifacts
 
+      - name: Verify release archives
+        id: release_archives
+        shell: bash
+        run: |
+          archives=()
+          for target in linux_amd64 macos_amd64 linux_arm64 macos_arm64; do
+            artifact="pg_cardano_v${VERSION}_${target}"
+            archive="./artifacts/${artifact}/${artifact}.tar.gz"
+            if [[ ! -f "$archive" ]]; then
+              echo "::error file=$archive::Expected release archive not found"
+              exit 1
+            fi
+            if ! gzip -t "$archive" || ! tar -tzf "$archive" pg_cardano > /dev/null; then
+              echo "::error file=$archive::Release archive failed integrity checks"
+              exit 1
+            fi
+            archives+=("$archive")
+          done
+
+          {
+            echo 'files<<EOF'
+            printf '%s\n' "${archives[@]}"
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+
       - name: Ensure release notes exist
+        shell: bash
         run: |
           NOTE="./release_notes/v${VERSION}.md"
-          if [ ! -f "$NOTE" ]; then
-            echo "::error file=$NOTE::Relise notes not found"
+          if [[ ! -f "$NOTE" ]]; then
+            echo "::error file=$NOTE::Release notes not found"
             exit 1
           fi
 
       - name: Read release title
         id: release_title
+        shell: bash
         run: |
-          TITLE=$(head -n 1 ./release_notes/v${VERSION}.md | sed 's/^# //')
-          echo "release_title=$TITLE" >> $GITHUB_OUTPUT
+          TITLE=$(head -n 1 "./release_notes/v${VERSION}.md" | sed -E 's/^[[:blank:]]*#+[[:blank:]]*//; s/[[:blank:]]+#+[[:blank:]]*$//')
+          echo "release_title=$TITLE" >> "$GITHUB_OUTPUT"
 
       - name: Strip title from release notes
+        shell: bash
         run: |
-          tail -n +2 ./release_notes/v${VERSION}.md > ./release_notes/v${VERSION}_body.md
+          tail -n +2 "./release_notes/v${VERSION}.md" > "./release_notes/v${VERSION}_body.md"
 
       - name: Draft GitHub Release
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
           tag_name: ${{ github.ref_name }}
           name: ${{ steps.release_title.outputs.release_title }}
           draft: false
           body_path: ./release_notes/v${{ env.VERSION }}_body.md
-          files: ./artifacts/**
+          files: ${{ steps.release_archives.outputs.files }}
+          fail_on_unmatched_files: true

@@ -114,7 +114,9 @@ pub fn cbor_to_json(value: &CborValue, with_byte_arrays: bool,  aggressive: bool
             let n: i128 = i.into();
             match i64::try_from(n) {
                 Ok(as_i64) => JsonValue::Number(Number::from(as_i64)),
-                Err(_) => JsonValue::String(n.to_string()),
+                Err(_) => u64::try_from(n)
+                    .map(|as_u64| JsonValue::Number(Number::from(as_u64)))
+                    .unwrap_or_else(|_| JsonValue::String(n.to_string())),
             }
         }
 
@@ -414,4 +416,55 @@ pub fn helper_shelley_addr_extract_additional_cred(
         );
     }
     raw_address[29..57].to_vec()
+}
+
+pub fn field(value: &CborValue, label: i64) -> Option<&CborValue> {
+    value.as_map()?
+        .iter()
+        .find(|(key, _)| {
+            key.as_integer() == Some(label.into())
+        })
+        .map(|(_, value)| value)
+}
+
+pub fn uint(value: &CborValue) -> Option<u64> {
+    value.as_integer()?.try_into().ok()
+}
+
+pub fn int(value: &CborValue) -> Option<i64> {
+    value.as_integer()?.try_into().ok()
+}
+
+pub fn bytes<const N: usize>(
+    value: &CborValue,
+) -> Option<[u8; N]> {
+    value.as_bytes()?.as_slice().try_into().ok()
+}
+
+pub fn array(value: &CborValue) -> Option<&[CborValue]> {
+    Some(value.as_array()?.as_slice())
+}
+
+pub fn validate_unique_keys(value: &CborValue) -> bool {
+    match value {
+        CborValue::Map(entries) => {
+            entries.iter().enumerate().all(|(index, (key, value))| {
+                !entries[..index]
+                    .iter()
+                    .any(|(previous, _)| previous == key)
+                    && validate_unique_keys(key)
+                    && validate_unique_keys(value)
+            })
+        }
+
+        CborValue::Array(entries) => {
+            entries.iter().all(validate_unique_keys)
+        }
+
+        CborValue::Tag(_, inner) => {
+            validate_unique_keys(inner)
+        }
+
+        _ => true,
+    }
 }

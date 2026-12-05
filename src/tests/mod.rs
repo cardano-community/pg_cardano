@@ -1,8 +1,12 @@
 use pgrx::prelude::pg_schema;
 
 #[cfg(any(test, feature = "pg_test"))]
+mod cip88_fixtures;
+
+#[cfg(any(test, feature = "pg_test"))]
 #[pg_schema]
 mod tests {
+    use super::cip88_fixtures;
     use hex;
     use pgrx::prelude::*;
 
@@ -620,6 +624,249 @@ mod tests {
 
         let result = crate::cardano::tools_verify_cip88_pool_key_registration(&cbor_data);
         assert!(!result, "Expected is_valid to be false, but got true");
+    }
+
+    fn assert_cip88_cases(cases: &[(&str, &str)], expected: bool) {
+        let mut mismatches = Vec::new();
+        for &(name, metadatum) in cases {
+            // tx_metadata.bytes wraps the metadatum in a single-entry map keyed by 867.
+            let metadata = hex::decode(format!("a1190363{metadatum}"))
+                .unwrap_or_else(|error| panic!("{name}: invalid fixture hex: {error}"));
+            let result = Spi::get_one_with_args::<bool>(
+                "SELECT cardano.tools_verify_cip88_pool_key_registration($1)",
+                &[metadata.into()],
+            )
+            .unwrap_or_else(|error| panic!("{name}: verifier raised a SQL error: {error}"))
+            .unwrap_or_else(|| panic!("{name}: verifier returned NULL"));
+
+            if result != expected {
+                mismatches.push(name);
+            }
+        }
+        assert!(
+            mismatches.is_empty(),
+            "expected {expected} for {}",
+            mismatches.join(", ")
+        );
+    }
+
+    #[pg_test]
+    fn test_cip88_requires_the_declared_pool_cold_key() {
+        assert_cip88_cases(cip88_fixtures::POOL_COLD_KEY_SIGNER, true);
+        assert_cip88_cases(cip88_fixtures::OTHER_SIGNERS, false);
+    }
+
+    #[pg_test]
+    fn test_cip88_requires_an_unsigned_integer_nonce() {
+        assert_cip88_cases(cip88_fixtures::INVALID_NONCES, false);
+    }
+
+    #[pg_test]
+    fn test_cip88_rejects_malformed_pool_payload_fields() {
+        use crate::cip88_types::Cip88Metadata;
+        use ciborium::Value;
+
+        let metadatum = cip88_fixtures::POOL_COLD_KEY_SIGNER[0].1;
+        let encoded = hex::decode(format!("a1190363{metadatum}")).unwrap();
+        assert!(Cip88Metadata::from_cbor(&encoded).is_some());
+        let metadata: Value = ciborium::from_reader(encoded.as_slice()).unwrap();
+
+        for (name, invalid) in [
+            ("integer", Value::from(123)),
+            ("text", Value::Text("invalid".to_owned())),
+            ("array", Value::Array(vec![Value::from(123)])),
+            ("map", Value::Map(vec![(Value::from(0), Value::from(123))])),
+        ] {
+            for (label, field_name) in [(1, "pool ID"), (4, "nonce"), (7, "Calidus key")] {
+                if label == 4 && invalid.as_integer().is_some() {
+                    continue;
+                }
+                let mut metadata = metadata.clone();
+                let registration = &mut metadata.as_map_mut().unwrap()[0].1;
+                let (_, payload) = registration
+                    .as_map_mut()
+                    .unwrap()
+                    .iter_mut()
+                    .find(|(key, _)| key.as_integer() == Some(1.into()))
+                    .unwrap();
+                let (_, value) = payload
+                    .as_map_mut()
+                    .unwrap()
+                    .iter_mut()
+                    .find(|(key, _)| key.as_integer() == Some(label.into()))
+                    .unwrap();
+                if label == 1 {
+                    value.as_array_mut().unwrap()[1] = invalid.clone();
+                } else {
+                    *value = invalid.clone();
+                }
+
+                let mut encoded = Vec::new();
+                ciborium::into_writer(&metadata, &mut encoded).unwrap();
+                assert!(
+                    Cip88Metadata::from_cbor(&encoded).is_none(),
+                    "accepted {name} as {field_name}"
+                );
+            }
+        }
+    }
+
+    #[pg_test]
+    fn test_cip88_accepts_nonces_across_the_full_uint64_range() {
+        assert_cip88_cases(cip88_fixtures::LARGE_NONCES, true);
+    }
+
+    #[pg_test]
+    fn test_cip88_keeps_the_uint64_max_nonce_in_signed_bytes() {
+        use crate::cip88_types::{Cip88Metadata, RegistrationWitness};
+
+        let (_, metadatum) = cip88_fixtures::LARGE_NONCES
+            .iter()
+            .find(|(name, _)| *name == "base/v2-pool-cose-nonce-maximal")
+            .unwrap();
+        let bytes = hex::decode(format!("a1190363{metadatum}")).unwrap();
+        let (metadata, signed_bytes) = Cip88Metadata::from_cbor(&bytes).unwrap();
+        assert_eq!(metadata.registration.payload.nonce, u64::MAX);
+        let RegistrationWitness::Cose(witness) = &metadata.registration.witnesses[0] else {
+            panic!("fixture has a COSE witness");
+        };
+
+        let canonical_nonce = &[0x04, 0x1b, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff];
+        let nonce_offset = signed_bytes
+            .windows(canonical_nonce.len())
+            .position(|bytes| bytes == canonical_nonce)
+            .expect("payload contains key 4 followed by a CBOR unsigned integer");
+        // The legacy JSON round trip used a decimal text string for this nonce.
+        let mut reencoded = signed_bytes[..nonce_offset + 1].to_vec();
+        ciborium::into_writer(&u64::MAX.to_string(), &mut reencoded).unwrap();
+        reencoded.extend_from_slice(&signed_bytes[nonce_offset + canonical_nonce.len()..]);
+        assert_eq!(
+            crate::cardano::blake2b_hash(signed_bytes, 32),
+            witness.signature.payload,
+        );
+        assert_ne!(
+            crate::cardano::blake2b_hash(&reencoded, 32),
+            witness.signature.payload,
+        );
+    }
+
+    #[pg_test]
+    fn test_cip88_checks_the_hashed_flag_and_matching_payload() {
+        assert_cip88_cases(cip88_fixtures::VALID_HASHED_WITNESS, true);
+        assert_cip88_cases(cip88_fixtures::INVALID_HASHED_WITNESSES, false);
+    }
+
+    #[pg_test]
+    fn test_cip88_rejects_malformed_cose_witnesses() {
+        assert_cip88_cases(cip88_fixtures::MALFORMED_WITNESSES, false);
+    }
+
+    #[pg_test]
+    fn test_cip88_ignores_text_labels_in_the_registration_map() {
+        use ciborium::Value;
+
+        let (name, metadatum) = cip88_fixtures::POOL_COLD_KEY_SIGNER[0];
+        assert_cip88_cases(&[(name, metadatum)], true);
+        let bytes = hex::decode(metadatum).unwrap();
+        let mut registration: Value = ciborium::from_reader(bytes.as_slice()).unwrap();
+        for label in ["0", "1", "2"] {
+            registration.as_map_mut().unwrap().push((
+                Value::Text(label.to_owned()),
+                Value::Text("unknown field".to_owned()),
+            ));
+        }
+
+        let mut encoded = Vec::new();
+        ciborium::into_writer(&registration, &mut encoded).unwrap();
+        assert_cip88_cases(
+            &[("registration with unknown text labels", &hex::encode(encoded))],
+            true,
+        );
+    }
+
+    #[pg_test]
+    fn test_cip88_verifies_the_original_payload_encoding() {
+        assert_cip88_cases(cip88_fixtures::VALID_PAYLOAD_ENCODINGS, true);
+    }
+
+    #[pg_test]
+    fn test_cip88_accepts_a_deep_unknown_payload_field() {
+        let payloads: Vec<_> = cip88_fixtures::DEEP_PAYLOADS
+            .iter()
+            .map(|&(name, depth, suffix)| {
+                let metadatum = format!(
+                    "{}{}{suffix}",
+                    cip88_fixtures::DEEP_PAYLOAD_PREFIX,
+                    "81".repeat(depth),
+                );
+                (name, metadatum)
+            })
+            .collect();
+        let cases: Vec<_> = payloads
+            .iter()
+            .map(|(name, hex)| (*name, hex.as_str()))
+            .collect();
+        assert_cip88_cases(&cases, true);
+    }
+
+    #[pg_test]
+    fn test_cip88_rejects_invalid_ed25519_points() {
+        use crate::cip88_types::{Cip88Metadata, RegistrationWitness};
+
+        for &(name, metadatum) in cip88_fixtures::INVALID_ED25519_POINTS {
+            let bytes = hex::decode(format!("a1190363{metadatum}")).unwrap();
+            let (metadata, payload) = Cip88Metadata::from_cbor(&bytes)
+                .unwrap_or_else(|| panic!("{name}: fixture must reach signature verification"));
+            let RegistrationWitness::Cose(witness) = &metadata.registration.witnesses[0] else {
+                panic!("{name}: fixture has a COSE witness");
+            };
+            let pool_id = crate::cardano::blake2b_hash(&witness.key.public_key, 28);
+            assert_eq!(pool_id, metadata.registration.payload.pool_id, "{name}");
+            assert_eq!(
+                pool_id, witness.signature.protected_header.address,
+                "{name}"
+            );
+            assert_eq!(
+                crate::cardano::blake2b_hash(payload, 32),
+                witness.signature.payload,
+                "{name}"
+            );
+        }
+        assert_cip88_cases(cip88_fixtures::INVALID_ED25519_POINTS, false);
+    }
+
+    #[pg_test]
+    fn test_cip88_rejects_colliding_integer_and_text_witness_keys() {
+        use ciborium::Value;
+
+        let (name, metadatum) = cip88_fixtures::POOL_COLD_KEY_SIGNER[0];
+        let bytes = hex::decode(metadatum).unwrap();
+        let mut registration: Value = ciborium::from_reader(bytes.as_slice()).unwrap();
+        let mut encoded = Vec::new();
+        ciborium::into_writer(&registration, &mut encoded).unwrap();
+        assert_cip88_cases(&[(name, &hex::encode(&encoded))], true);
+
+        let witness = registration
+            .as_map_mut()
+            .unwrap()
+            .iter_mut()
+            .find(|(key, _)| key.as_integer() == Some(2.into()))
+            .and_then(|(_, witnesses)| witnesses.as_array_mut())
+            .and_then(|witnesses| witnesses.first_mut())
+            .and_then(Value::as_map_mut)
+            .expect("fixture has a COSE witness");
+        let (_, cose_key) = witness
+            .iter()
+            .find(|(key, _)| key.as_integer() == Some(1.into()))
+            .expect("fixture has a COSE key");
+        witness.push((Value::Text("1".to_owned()), cose_key.clone()));
+
+        encoded.clear();
+        ciborium::into_writer(&registration, &mut encoded).unwrap();
+        assert_cip88_cases(
+            &[("witness has numeric and text key 1", &hex::encode(encoded))],
+            false,
+        );
     }
 
     #[pg_test]

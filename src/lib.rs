@@ -1,5 +1,8 @@
 mod helpers;
+mod cip88_types;
+
 mod tests;
+
 use bech32::{self, decode, encode, Bech32, Hrp};
 use bs58;
 use hex;
@@ -14,10 +17,12 @@ use ciborium::value::Value as CborValue;
 
 use std::io::Cursor;
 
-use blake2::digest::{Update, VariableOutput};
-use blake2::Blake2bVar;
+use blake2::digest::block_api::{Buffer, UpdateCore, VariableOutputCore};
+use blake2::digest::Output;
+use blake2::Blake2bVarCore;
 use ed25519_dalek::{Signature, Signer, SigningKey, Verifier, VerifyingKey};
 
+use cip88_types::*;
 use helpers::*;
 
 pg_module_magic!();
@@ -121,15 +126,13 @@ mod cardano {
         if !(1..=64).contains(&output_length) {
             panic!("Output length must be between 1 and 64 bytes");
         }
-        let mut hasher = Blake2bVar::new(output_length).expect("Failed to create Blake2bVar");
-        hasher.update(input);
+        let mut hasher = Blake2bVarCore::new(output_length).expect("Invalid BLAKE2b output length");
+        let mut buffer = Buffer::<Blake2bVarCore>::default();
+        buffer.digest_blocks(input, |blocks| hasher.update_blocks(blocks));
 
-        let mut output = vec![0u8; output_length];
-        hasher
-            .finalize_variable(&mut output)
-            .expect("Failed to finalize hash");
-
-        output
+        let mut output = Output::<Blake2bVarCore>::default();
+        hasher.finalize_variable_core(&mut buffer, &mut output);
+        output[..output_length].to_vec()
     }
 
     // ed25519 sign
@@ -321,60 +324,68 @@ mod cardano {
     //cip_88 tools
     #[pg_extern(create_or_replace, immutable, strict, parallel_safe)]
     pub(crate) fn tools_verify_cip88_pool_key_registration(cbor_data: &[u8]) -> bool {
-        let jsonb_data: JsonB = cbor_decode_jsonb_hex2bytea(cbor_data, false);
-        let json_data = &jsonb_data.0;
-
-
-        let payload: Vec<u8> = json_data
-            .pointer("/867/1")
-            .map(|v| cbor_encode_jsonb(JsonB(v.clone())))
-            .map(|v| blake2b_hash(&v, 32))
-            .unwrap_or_default();
-
-        let protected_header: Vec<u8> = json_data
-            .pointer("/867/2/0/2/0")
-            .map(|v| cbor_encode_jsonb(JsonB(v.clone())))
-            .unwrap_or_default();
-
-        let address = json_data
-            .pointer("/867/2/0/2/0/address")
-            .and_then(JsonValue::as_str)
-            .and_then(|s| hex::decode(s.strip_prefix("\\x").unwrap_or(s)).ok())
-            .unwrap_or_default();
-
-        let pubkey = json_data
-            .pointer("/867/2/0/1/-2")
-            .and_then(JsonValue::as_str)
-            .and_then(|s| hex::decode(s.strip_prefix("\\x").unwrap_or(s)).ok())
-            .unwrap_or_default();
-
-        let signature = json_data
-            .pointer("/867/2/0/2/3")
-            .and_then(JsonValue::as_str)
-            .and_then(|s| hex::decode(s.strip_prefix("\\x").unwrap_or(s)).ok())
-            .unwrap_or_default();
-
-        let need_hash = json_data
-            .pointer("/867/2/0/2/1")
-            .and_then(JsonValue::as_i64)
-            .map(|v| v as i32)
-            .unwrap_or(0);
-
-        let message_payload = if need_hash == 1 {
-            blake2b_hash(&payload, 28)
-        } else {
-            payload
+        let Some((metadata, payload)) = Cip88Metadata::from_cbor(cbor_data) else {
+            return false;
         };
 
-        let message = cbor_encode_jsonb(JsonB(JsonValue::Array(vec![
-            JsonValue::String("Signature1".to_string()),
-            JsonValue::String(format!("\\x{}", hex::encode(&protected_header))),
-            JsonValue::String("\\x".to_string()),
-            JsonValue::String(format!("\\x{}", hex::encode(&message_payload))),
-        ])));
+        let registration = metadata.registration;
 
-        let expected_address = blake2b_hash(&pubkey, 28);
-        ed25519_verify_signature(&pubkey, &message, &signature) && address == expected_address
+        let pool_id = registration.payload.pool_id;
+
+        let Some(RegistrationWitness::Cose(witness)) =
+            registration.witnesses.first()
+        else {
+            return false;
+        };
+
+        let pubkey = &witness.key.public_key;
+        let signature = &witness.signature.signature;
+        let protected_header = &witness.signature.protected_header.raw;
+        let address = &witness.signature.protected_header.address;
+        let signed_payload = &witness.signature.payload;
+        let need_hash = witness.signature.hashed;
+
+
+        let payload_hash = blake2b_hash(payload, 32);
+
+        let message_payload = if need_hash {
+            blake2b_hash(&payload_hash, 28)
+        } else {
+            payload_hash
+        };
+
+        if message_payload != *signed_payload {
+            return false;
+        }
+
+        let message_value = CborValue::Array(vec![
+            CborValue::Text("Signature1".to_owned()),
+            CborValue::Bytes(protected_header.to_vec()),
+            CborValue::Bytes(Vec::new()),
+            CborValue::Bytes(message_payload),
+        ]);
+
+        let mut message = Vec::new();
+
+        if ciborium::into_writer(&message_value, &mut message).is_err() {
+            return false;
+        }
+
+        let expected_address = blake2b_hash(&pubkey.as_slice(), 28);
+
+        if address.as_slice() != expected_address || pool_id.as_slice() != expected_address {
+            return false;
+        }
+
+        let (Ok(public_key), Ok(signature)) = (
+            pubkey.as_slice().try_into(),
+            Signature::from_slice(&signature.as_slice()),
+        ) else {
+            return false;
+        };
+
+        VerifyingKey::from_bytes(public_key)
+            .is_ok_and(|key| key.verify_strict(&message, &signature).is_ok())
     }
 
 }
