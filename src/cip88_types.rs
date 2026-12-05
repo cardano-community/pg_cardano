@@ -1,6 +1,6 @@
 use crate::helpers::*;
 use ciborium::value::Value as CborValue;
-use serde::{de::Error, Deserialize, Deserializer};
+use serde::de::IgnoredAny;
 
 pub const METADATA_LABEL: i64 = 867;
 
@@ -78,8 +78,9 @@ pub struct CoseSign1 {
 }
 
 impl RegistrationPayload {
-    fn parse(value: &CborValue) -> Option<Self> {
-        let [scope_type, pool_id] = array(field(value, 1)?)?
+    fn parse([scope, features, method, nonce, calidus_key]: [&[u8]; 5]) -> Option<Self> {
+        let scope = ciborium::from_reader(scope).ok()?;
+        let [scope_type, pool_id] = array(&scope)?
         else {
             return None;
         };
@@ -88,7 +89,8 @@ impl RegistrationPayload {
             return None;
         }
 
-        let [validation_method] = array(field(value, 3)?)?
+        let method = ciborium::from_reader(method).ok()?;
+        let [validation_method] = array(&method)?
         else {
             return None;
         };
@@ -99,17 +101,23 @@ impl RegistrationPayload {
             _ => return None,
         };
 
-        let feature_set = array(field(value, 2)?)?
+        let features = ciborium::from_reader(features).ok()?;
+        let feature_set = array(&features)?
             .iter()
             .map(uint)
             .collect::<Option<Vec<u64>>>()?;
+
+        // Require an unsigned integer on the wire, including for values above i64::MAX.
+        if !matches!(nonce.first(), Some(0x00..=0x1b)) {
+            return None;
+        }
 
         Some(Self {
             pool_id: bytes(pool_id)?,
             feature_set,
             validation_method,
-            nonce: uint(field(value, 4)?)?,
-            calidus_key: bytes(field(value, 7)?)?,
+            nonce: ciborium::from_reader(nonce).ok()?,
+            calidus_key: bytes(&ciborium::from_reader(calidus_key).ok()?)?,
         })
     }
 
@@ -212,18 +220,17 @@ impl RegistrationWitness {
 }
 
 impl Cip88Registration {
-    fn parse(value: &CborValue) -> Option<Self> {
-        let version = uint(field(value, 0)?)?;
+    fn parse(version: &[u8], payload: &[u8], witnesses: &[u8]) -> Option<Self> {
+        let version = uint(&ciborium::from_reader(version).ok()?)?;
 
         if version != 2 {
             return None;
         }
 
-        let payload = RegistrationPayload::parse(
-            field(value, 1)?
-        )?;
+        let payload = RegistrationPayload::parse(cbor_fields(payload, [1, 2, 3, 4, 7])?)?;
 
-        let witnesses = array(field(value, 2)?)?
+        let witnesses = ciborium::from_reader(witnesses).ok()?;
+        let witnesses = array(&witnesses)?
             .iter()
             .map(|witness| {
                 RegistrationWitness::parse(
@@ -278,68 +285,114 @@ impl CoseProtectedHeader {
 
 impl Cip88Metadata {
     pub(crate) fn from_cbor(cbor: &[u8]) -> Option<(Self, &[u8])> {
-        let mut input = cbor;
-        let metadata = ciborium::from_reader(&mut input).ok()?;
-        if !input.is_empty() {
-            return None;
-        }
-
-        // Follow the metadata label and payload field without re-encoding their values.
-        let mut section = cbor;
-        let mut payload = None;
-        for label in [METADATA_LABEL as u64, 1, 4] {
-            let (&header, rest) = section.split_first()?;
-            let mut entries = match header {
-                0xa0..=0xb7 => rest,
-                0xb8..=0xbb => rest.get((1 << (header - 0xb8))..)?,
-                0xbf => rest.strip_suffix(&[0xff])?,
-                _ => return None,
-            };
-
-            let mut found = None;
-            while !entries.is_empty() {
-                if !matches!(entries.first(), Some(0x00..=0x1b)) {
-                    return None;
-                }
-                let key = ciborium::from_reader::<u64, _>(&mut entries).ok()?;
-                let start = entries;
-                ciborium::from_reader::<serde::de::IgnoredAny, _>(&mut entries).ok()?;
-                if key == label {
-                    found = Some(&start[..start.len() - entries.len()]);
-                }
-            }
-
-            section = found?;
-            if label == 1 {
-                payload = Some(section);
-            }
-        }
-        // The last field we found is the nonce. It must be a CBOR unsigned integer.
-        if !matches!(section.first(), Some(0x00..=0x1b)) {
-            return None;
-        }
-
-        Some((metadata, payload?))
+        let [registration] = cbor_fields(cbor, [METADATA_LABEL as u64])?;
+        let [version, payload, witnesses] = cbor_fields(registration, [0, 1, 2])?;
+        let registration = Cip88Registration::parse(version, payload, witnesses)?;
+        Some((Self { registration }, payload))
     }
 }
 
-impl<'de> Deserialize<'de> for Cip88Metadata {
-    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-    where
-        D: Deserializer<'de>,
-    {
-        let raw = CborValue::deserialize(deserializer)?;
+fn cbor_fields<const N: usize>(mut input: &[u8], labels: [u64; N]) -> Option<[&[u8]; N]> {
+    if *input.first()? >> 5 != 5 {
+        return None;
+    }
+    let count = cbor_container_argument(&mut input)?;
+    if count.is_none() {
+        input = input.strip_suffix(&[0xff])?;
+    }
+    let mut keys = Vec::new();
+    let mut fields = [&[][..]; N];
+    while !input.is_empty() {
+        let label = cbor_map_key(&mut input, &mut keys)?;
+        let start = input;
+        skip_cbor_item(&mut input)?;
+        if let Some(index) = labels.iter().position(|&wanted| Some(wanted) == label) {
+            fields[index] = &start[..start.len() - input.len()];
+        }
+    }
+    (count.is_none_or(|count| count == keys.len() as u64)
+        && fields.iter().all(|field| !field.is_empty()))
+    .then_some(fields)
+}
 
-        if !validate_unique_keys(&raw) {
-            return Err(D::Error::custom("Duplicate CBOR map keys"));
+fn cbor_map_key(input: &mut &[u8], keys: &mut Vec<CborValue>) -> Option<Option<u64>> {
+    let unsigned = matches!(input.first(), Some(0x00..=0x1b));
+    let key: CborValue = ciborium::from_reader(&mut *input).ok()?;
+    if keys.contains(&key) || !validate_unique_keys(&key) {
+        return None;
+    }
+    // Text and other unknown keys cannot take the place of numeric labels.
+    let label = if unsigned { uint(&key) } else { None };
+    keys.push(key);
+    Some(label)
+}
+
+fn cbor_container_argument(input: &mut &[u8]) -> Option<Option<u64>> {
+    let (&header, rest) = input.split_first()?;
+    *input = rest;
+    match header & 0x1f {
+        value @ 0..=23 => Some(Some(u64::from(value))),
+        width @ 24..=27 => {
+            let (argument, rest) = rest.split_at_checked(1 << (width - 24))?;
+            *input = rest;
+            Some(Some(
+                argument.iter().fold(0, |value, &byte| (value << 8) | u64::from(byte)),
+            ))
+        }
+        31 => Some(None),
+        _ => None,
+    }
+}
+
+fn skip_cbor_item(input: &mut &[u8]) -> Option<()> {
+    struct Container {
+        remaining: Option<u64>,
+        keys: Option<Vec<CborValue>>,
+    }
+
+    // Walk values on a heap stack so unknown fields can be deeply nested.
+    let mut containers = vec![Container {
+        remaining: Some(1),
+        keys: None,
+    }];
+    let mut scratch = [0; 4096];
+    while let Some(container) = containers.last_mut() {
+        match &mut container.remaining {
+            Some(0) => {
+                containers.pop();
+                continue;
+            }
+            Some(count) => *count -= 1,
+            None => {
+                if let Some(rest) = input.strip_prefix(&[0xff]) {
+                    *input = rest;
+                    containers.pop();
+                    continue;
+                }
+            }
         }
 
-        let registration = field(&raw, METADATA_LABEL)
-            .and_then(Cip88Registration::parse)
-            .ok_or_else(|| {
-                D::Error::custom("Invalid CIP-88 registration")
-            })?;
+        if let Some(keys) = &mut container.keys {
+            cbor_map_key(input, keys)?;
+        }
 
-        Ok(Self { registration })
+        match *input.first()? >> 5 {
+            major @ (4 | 5) => containers.push(Container {
+                remaining: cbor_container_argument(input)?,
+                keys: (major == 5).then(Vec::new),
+            }),
+            6 => {
+                cbor_container_argument(input)??;
+                containers.push(Container {
+                    remaining: Some(1),
+                    keys: None,
+                });
+            }
+            _ => {
+                ciborium::de::from_reader_with_buffer::<IgnoredAny, _>(&mut *input, &mut scratch)
+                    .ok()?;
+            }
+        }
     }
+    Some(())
 }

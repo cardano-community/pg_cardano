@@ -810,6 +810,28 @@ mod tests {
     }
 
     #[pg_test]
+    fn test_cip88_checks_deep_indefinite_containers() {
+        use crate::cip88_types::Cip88Metadata;
+
+        let (_, depth, suffix) = cip88_fixtures::DEEP_PAYLOADS[0];
+        let witness = suffix.strip_prefix("00").unwrap();
+        let prefix = cip88_fixtures::DEEP_PAYLOAD_PREFIX;
+        let arrays = "9f".repeat(depth);
+        let breaks = "ff".repeat(depth);
+        // Replace the unknown field and test parsing independently of the original signature.
+        for (name, value, valid) in [
+            ("complete map", "bf0100ff", true),
+            ("duplicate map key", "bf0100180100ff", false),
+            ("map key without a value", "bf01ff", false),
+            ("break in a definite array", "81ff", false),
+        ] {
+            let bytes = hex::decode(format!("bf190363{prefix}{arrays}{value}{breaks}{witness}ff"))
+                .unwrap();
+            assert_eq!(Cip88Metadata::from_cbor(&bytes).is_some(), valid, "{name}");
+        }
+    }
+
+    #[pg_test]
     fn test_cip88_rejects_invalid_ed25519_points() {
         use crate::cip88_types::{Cip88Metadata, RegistrationWitness};
 
