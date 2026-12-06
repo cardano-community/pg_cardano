@@ -400,17 +400,6 @@ pub(super) const VALID_PAYLOAD_ENCODINGS: &[(&str, &str)] = &[
         ),
     ),
     (
-        "envelope/unknown-payload-key-text-plus-99",
-        concat!(
-            "a3000201a6018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e1",
-            "000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605632b3939646e6f74650281a2",
-            "01a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a2",
-            "01276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960058208ad9e05700",
-            "a80ddc9e55f45ff66f098c06a843baf3bd74c459eebd27fe4a7b8f584094fd6d379593afc916fa82f6acc557d9991a41",
-            "c3989ca6720c24a9adfef4402c07dce538eea17d62d03b9c040cadab3803d4fd39adcc4a2dccb8e07dba3d3b0f",
-        ),
-    ),
-    (
         "envelope/unknown-payload-key-bytes-holding-text",
         concat!(
             "a3000201a6018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e1",
@@ -466,18 +455,6 @@ pub(super) const VALID_PAYLOAD_ENCODINGS: &[(&str, &str)] = &[
         ),
     ),
     (
-        "calidus/text-key-seven-after-key-seven",
-        concat!(
-            "a3000201a6018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e1",
-            "000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf60561375820f585ae6b4d497fc5",
-            "50370014a055baad8839884780b18816606d1d6655d431ec0281a201a40101032720062158203281aa2dcf03355daad7",
-            "545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0",
-            "ca4991fb97fd5fa31f80add7328097091b7e96005820b272733b0dcc22802e0c9cac06483820f9389bd6e408347fb945",
-            "fe0d06799fa65840cf2f702befa4fa0f41c5e33c6bf0eee2350e4d6f56e27d7bb64d7a3fa9c7611ceae8d64ff04942ed",
-            "6e64ba519394df060db81ff1a860aae5ec37dad29ac1d608",
-        ),
-    ),
-    (
         "envelope/unknown-payload-key-bytes-holding-nan",
         concat!(
             "a3000201a6018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e1",
@@ -497,6 +474,32 @@ pub(super) const VALID_PAYLOAD_ENCODINGS: &[(&str, &str)] = &[
             "01276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960058203897829d21",
             "b856445837a9074c761179b0576493b49b7ef66f5be80c16d1e42e584024dac709fb89a8d9069f03c3914f613d708cee",
             "709c5c254615c49e84957efa12e201c3b4059acc4ed30b6beff3c3f520aca02f27ddc383beeea0990c4a515009",
+        ),
+    ),
+];
+
+pub(super) const NON_INTEGER_PAYLOAD_KEYS: &[(&str, &str)] = &[
+    (
+        "envelope/unknown-payload-key-text-plus-99",
+        concat!(
+            "a3000201a6018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e1",
+            "000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf605632b3939646e6f74650281a2",
+            "01a40101032720062158203281aa2dcf03355daad7545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a2",
+            "01276761646472657373581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960058208ad9e05700",
+            "a80ddc9e55f45ff66f098c06a843baf3bd74c459eebd27fe4a7b8f584094fd6d379593afc916fa82f6acc557d9991a41",
+            "c3989ca6720c24a9adfef4402c07dce538eea17d62d03b9c040cadab3803d4fd39adcc4a2dccb8e07dba3d3b0f",
+        ),
+    ),
+    (
+        "calidus/text-key-seven-after-key-seven",
+        concat!(
+            "a3000201a6018201581c27a11f4baddbdfeff0ca4991fb97fd5fa31f80add7328097091b7e960280038102041a05f5e1",
+            "000758201924885089636996a5bbc7cc15a1dd4524e3ab3f6570198f3e3ea58e53baf60561375820f585ae6b4d497fc5",
+            "50370014a055baad8839884780b18816606d1d6655d431ec0281a201a40101032720062158203281aa2dcf03355daad7",
+            "545b826838af90fd35fda11f0a4bfaf2afee0b26c7a002845829a201276761646472657373581c27a11f4baddbdfeff0",
+            "ca4991fb97fd5fa31f80add7328097091b7e96005820b272733b0dcc22802e0c9cac06483820f9389bd6e408347fb945",
+            "fe0d06799fa65840cf2f702befa4fa0f41c5e33c6bf0eee2350e4d6f56e27d7bb64d7a3fa9c7611ceae8d64ff04942ed",
+            "6e64ba519394df060db81ff1a860aae5ec37dad29ac1d608",
         ),
     ),
 ];

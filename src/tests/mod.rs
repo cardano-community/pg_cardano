@@ -762,26 +762,42 @@ mod tests {
     }
 
     #[pg_test]
-    fn test_cip88_ignores_text_labels_in_the_registration_map() {
+    fn test_cip88_requires_integer_keys_in_the_registration_map() {
         use ciborium::Value;
 
         let (name, metadatum) = cip88_fixtures::POOL_COLD_KEY_SIGNER[0];
         assert_cip88_cases(&[(name, metadatum)], true);
         let bytes = hex::decode(metadatum).unwrap();
         let mut registration: Value = ciborium::from_reader(bytes.as_slice()).unwrap();
-        for label in ["0", "1", "2"] {
-            registration.as_map_mut().unwrap().push((
-                Value::Text(label.to_owned()),
-                Value::Text("unknown field".to_owned()),
-            ));
-        }
+        registration.as_map_mut().unwrap().extend([
+            (Value::from(99), Value::from(0)),
+            (Value::from(-1), Value::from(0)),
+        ]);
 
         let mut encoded = Vec::new();
         ciborium::into_writer(&registration, &mut encoded).unwrap();
         assert_cip88_cases(
-            &[("registration with unknown text labels", &hex::encode(encoded))],
+            &[("registration with unknown integer labels", &hex::encode(encoded))],
             true,
         );
+
+        for (name, key) in [
+            ("text label", Value::Text("1".to_owned())),
+            ("byte string label", Value::Bytes(vec![1])),
+            ("array label", Value::Array(vec![Value::from(1)])),
+            ("tagged integer label", Value::Tag(100, Box::new(Value::from(1)))),
+        ] {
+            let mut registration = registration.clone();
+            registration.as_map_mut().unwrap().push((key, Value::from(0)));
+            let mut encoded = Vec::new();
+            ciborium::into_writer(&registration, &mut encoded).unwrap();
+            assert_cip88_cases(&[(name, &hex::encode(encoded))], false);
+        }
+    }
+
+    #[pg_test]
+    fn test_cip88_requires_integer_keys_in_the_signed_payload() {
+        assert_cip88_cases(cip88_fixtures::NON_INTEGER_PAYLOAD_KEYS, false);
     }
 
     #[pg_test]

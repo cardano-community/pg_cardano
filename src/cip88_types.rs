@@ -227,7 +227,8 @@ impl Cip88Registration {
             return None;
         }
 
-        let payload = RegistrationPayload::parse(cbor_fields(payload, [1, 2, 3, 4, 7])?)?;
+        let fields = cbor_fields(payload, [1, 2, 3, 4, 7], MapKeys::Integer)?;
+        let payload = RegistrationPayload::parse(fields)?;
 
         let witnesses = ciborium::from_reader(witnesses).ok()?;
         let witnesses = array(&witnesses)?
@@ -285,14 +286,23 @@ impl CoseProtectedHeader {
 
 impl Cip88Metadata {
     pub(crate) fn from_cbor(cbor: &[u8]) -> Option<(Self, &[u8])> {
-        let [registration] = cbor_fields(cbor, [METADATA_LABEL as u64])?;
-        let [version, payload, witnesses] = cbor_fields(registration, [0, 1, 2])?;
+        let [registration] = cbor_fields(cbor, [METADATA_LABEL as u64], MapKeys::Any)?;
+        let [version, payload, witnesses] = cbor_fields(registration, [0, 1, 2], MapKeys::Integer)?;
         let registration = Cip88Registration::parse(version, payload, witnesses)?;
         Some((Self { registration }, payload))
     }
 }
 
-fn cbor_fields<const N: usize>(mut input: &[u8], labels: [u64; N]) -> Option<[&[u8]; N]> {
+enum MapKeys {
+    Any,
+    Integer,
+}
+
+fn cbor_fields<const N: usize>(
+    mut input: &[u8],
+    labels: [u64; N],
+    key_type: MapKeys,
+) -> Option<[&[u8]; N]> {
     if *input.first()? >> 5 != 5 {
         return None;
     }
@@ -303,6 +313,9 @@ fn cbor_fields<const N: usize>(mut input: &[u8], labels: [u64; N]) -> Option<[&[
     let mut keys = Vec::new();
     let mut fields = [&[][..]; N];
     while !input.is_empty() {
+        if matches!(key_type, MapKeys::Integer) && !matches!(input[0], 0x00..=0x1b | 0x20..=0x3b) {
+            return None;
+        }
         let label = cbor_map_key(&mut input, &mut keys)?;
         let start = input;
         skip_cbor_item(&mut input)?;
