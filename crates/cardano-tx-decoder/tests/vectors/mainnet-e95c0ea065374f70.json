@@ -1,0 +1,77 @@
+{
+ "network": "mainnet",
+ "tx_hash": "e95c0ea065374f70211ee7ed0ba481e94c5e555218f398b8ceb99f9295394c10",
+ "structures": [
+  "address:addr1q",
+  "body:mint",
+  "output:assets",
+  "witness:vkey_witnesses",
+  "witness_script:native"
+ ],
+ "checked_against": "Koios tx_info on mainnet (28 fields compared, all equal)",
+ "cbor": "83a400818258204c31d060a605921d18aac1901cdfa85cf7f77d5fa0177224947ba39754c59f2201018182583901a90bec454487a29119770dbf4141380c65252f1e6c1007407ec4108ee9298ef8394c768ebd9ba61ba0e00bde7173c6b30ca769f573ab8d6e821a00203793a1581cdd4cb98e493fdfba1d361b583951e57abb793b5b12d37dcc63f9650ea1434e465401021a0002b40909a1581cdd4cb98e493fdfba1d361b583951e57abb793b5b12d37dcc63f9650ea1434e465401a200818258206ff43261d78a1ab3d9cdb7a31712f9f14d62d2491b20bd05c18d9c4c50cda91c584049197879dcd23df5a773075b1167b1ffc6859cfc96c44023672732657271a8311c8c9d74d193bc7eb315cbcacd9341c854e1506188ae2174f329de2d4d1e270f01818200581ca90bec454487a29119770dbf4141380c65252f1e6c1007407ec4108ef6",
+ "expected": {
+  "hash": "e95c0ea065374f70211ee7ed0ba481e94c5e555218f398b8ceb99f9295394c10",
+  "size": 328,
+  "inputs": [
+   {
+    "tx_hash": "4c31d060a605921d18aac1901cdfa85cf7f77d5fa0177224947ba39754c59f22",
+    "index": 1
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1qx5shmz9gjr69ygewuxm7s2p8qxx2ff0rekpqp6q0mzpprhf9x80sw2vw68tmxaxrwswqz77w9eudvcv5a5l2uat34hqth9wg6",
+    "address_hex": "01a90bec454487a29119770dbf4141380c65252f1e6c1007407ec4108ee9298ef8394c768ebd9ba61ba0e00bde7173c6b30ca769f573ab8d6e",
+    "payment_credential": {
+     "type": "key",
+     "hash": "a90bec454487a29119770dbf4141380c65252f1e6c1007407ec4108e"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "e9298ef8394c768ebd9ba61ba0e00bde7173c6b30ca769f573ab8d6e"
+    },
+    "stake_address": "stake1u85jnrhc89x8dr4anwnphg8qp008zu7xkvx2w604ww4c6ms4vya8x",
+    "value": "2111379",
+    "assets": [
+     {
+      "policy_id": "dd4cb98e493fdfba1d361b583951e57abb793b5b12d37dcc63f9650e",
+      "asset_name": "4e4654",
+      "fingerprint": "asset1fxacc85ghfny7npn3drpvfst7hu3h5g6qa524g",
+      "quantity": "1"
+     }
+    ]
+   }
+  ],
+  "fee": "177161",
+  "mint": [
+   {
+    "policy_id": "dd4cb98e493fdfba1d361b583951e57abb793b5b12d37dcc63f9650e",
+    "asset_name": "4e4654",
+    "fingerprint": "asset1fxacc85ghfny7npn3drpvfst7hu3h5g6qa524g",
+    "quantity": "1"
+   }
+  ],
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "a90bec454487a29119770dbf4141380c65252f1e6c1007407ec4108e",
+     "vkey": "6ff43261d78a1ab3d9cdb7a31712f9f14d62d2491b20bd05c18d9c4c50cda91c",
+     "signature": "49197879dcd23df5a773075b1167b1ffc6859cfc96c44023672732657271a8311c8c9d74d193bc7eb315cbcacd9341c854e1506188ae2174f329de2d4d1e270f"
+    }
+   ],
+   "scripts": [
+    {
+     "hash": "dd4cb98e493fdfba1d361b583951e57abb793b5b12d37dcc63f9650e",
+     "type": "native",
+     "bytes": "8200581ca90bec454487a29119770dbf4141380c65252f1e6c1007407ec4108e",
+     "json": {
+      "type": "sig",
+      "keyHash": "a90bec454487a29119770dbf4141380c65252f1e6c1007407ec4108e"
+     }
+    }
+   ]
+  }
+ }
+}

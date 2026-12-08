@@ -1,0 +1,56 @@
+{
+ "network": "preprod",
+ "tx_hash": "211c1bb12077c5fbbd7cb0bb98cad9ff9c99a3fa27020aa8b732eb312010970d",
+ "structures": [
+  "repeated_input",
+  "address:addr_t",
+  "body:invalid_hereafter",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "db-sync's tables on preprod, read through Koios tx_info (44 checks, all equal). The transaction writes an input twice. The ledger spent it once, and db-sync has it once.",
+ "cbor": "84a40082825820422ee99416b345b791a73b42aebef7af22b5e3549be9a164c6228a3e2141483600825820422ee99416b345b791a73b42aebef7af22b5e3549be9a164c6228a3e2141483600018282581d605a2f9928408987f7229e7082e85e99a18b64d729735fc12469e6889c1b00000002186c974b82581d60dc831f3540092565078245ce0574cb2f60a017309ddf4504096aaa0d1a3b97baf6021a00028ebd031a01edf309a10081825820f7f8fc0ddc4cfe2ea5b4dba9f40fa849bad983e96dbc5671462c329fe24091635840da3f6400071159c201b81028c208b77946aaa6e59a9a844188e6503d2b38ec19882c91f83737ddb80b9818b98a60a89bf39267e3647f93194853c60b895ce904f5f6",
+ "expected": {
+  "hash": "211c1bb12077c5fbbd7cb0bb98cad9ff9c99a3fa27020aa8b732eb312010970d",
+  "size": 274,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "422ee99416b345b791a73b42aebef7af22b5e3549be9a164c6228a3e21414836",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr_test1vpdzlxfggzyc0aeznecg96z7nxsckexh99e4lsfyd8ng38qk32qy0",
+    "address_hex": "605a2f9928408987f7229e7082e85e99a18b64d729735fc12469e6889c",
+    "payment_credential": {
+     "type": "key",
+     "hash": "5a2f9928408987f7229e7082e85e99a18b64d729735fc12469e6889c"
+    },
+    "value": "8999704395"
+   },
+   {
+    "index": 1,
+    "address": "addr_test1vrwgx8e4gqyj2eg8sfzuupt5evhkpgqhxzwa73gyp9425rgrzjug7",
+    "address_hex": "60dc831f3540092565078245ce0574cb2f60a017309ddf4504096aaa0d",
+    "payment_credential": {
+     "type": "key",
+     "hash": "dc831f3540092565078245ce0574cb2f60a017309ddf4504096aaa0d"
+    },
+    "value": "999799542"
+   }
+  ],
+  "fee": "167613",
+  "invalid_hereafter": "32371465",
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "dc831f3540092565078245ce0574cb2f60a017309ddf4504096aaa0d",
+     "vkey": "f7f8fc0ddc4cfe2ea5b4dba9f40fa849bad983e96dbc5671462c329fe2409163",
+     "signature": "da3f6400071159c201b81028c208b77946aaa6e59a9a844188e6503d2b38ec19882c91f83737ddb80b9818b98a60a89bf39267e3647f93194853c60b895ce904"
+    }
+   ]
+  }
+ }
+}

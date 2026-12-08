@@ -1,0 +1,50 @@
+{
+ "network": "preprod",
+ "tx_hash": "b353a40c9c4857397eba03a5462ae71c89007cc89fc3e61c62391168d955550c",
+ "structures": [
+  "pointer_address",
+  "address:addr_t",
+  "address:pointer",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "db-sync's tables on preprod, read through Koios tx_info (35 checks, all equal). An output pays to a pointer address. db-sync finds its stake address on the chain, which the transaction alone cannot give, so the stake address was not compared.",
+ "cbor": "84a300818258205891bf51d476b72032d71f69ae66dfd8a7590097e63c09471048f1274be8859b150181a200582340598a69f8d6d148890f0855f5e3e88f3e179e49f2deb114e654d8dfe08587e0060000011b00000002540be400021a00030d40a1008182582045a35a111726f809cf2c33980ca06e45d29db1b06153c54e6eaafb6e4abfb2e9584088449303dcdec8f444d818678ee4c43f40122a9873989bdcc21b687abeb7cb41d52b1bd56da2c0d8f188e0443ce9ae96b9c19ce156a10bc994d6d774b2e87502f5f6",
+ "expected": {
+  "hash": "b353a40c9c4857397eba03a5462ae71c89007cc89fc3e61c62391168d955550c",
+  "size": 203,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "5891bf51d476b72032d71f69ae66dfd8a7590097e63c09471048f1274be8859b",
+    "index": 21
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr_test1gpvc560c6mg53zg0pp2ltclg3ulp08jf7t0tz98x2nvdlcy9slsqvqqqc5a557",
+    "address_hex": "40598a69f8d6d148890f0855f5e3e88f3e179e49f2deb114e654d8dfe08587e0060000",
+    "payment_credential": {
+     "type": "key",
+     "hash": "598a69f8d6d148890f0855f5e3e88f3e179e49f2deb114e654d8dfe0"
+    },
+    "stake_pointer": {
+     "slot": 10612742,
+     "tx_index": 0,
+     "certificate_index": 0
+    },
+    "value": "10000000000"
+   }
+  ],
+  "fee": "200000",
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "82e016828989cd9d809b50d6976d9efa9bc5b2c1a78d4b3bfa1bb83b",
+     "vkey": "45a35a111726f809cf2c33980ca06e45d29db1b06153c54e6eaafb6e4abfb2e9",
+     "signature": "88449303dcdec8f444d818678ee4c43f40122a9873989bdcc21b687abeb7cb41d52b1bd56da2c0d8f188e0443ce9ae96b9c19ce156a10bc994d6d774b2e87502"
+    }
+   ]
+  }
+ }
+}

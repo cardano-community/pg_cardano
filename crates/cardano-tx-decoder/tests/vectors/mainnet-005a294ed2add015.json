@@ -1,0 +1,65 @@
+{
+ "network": "mainnet",
+ "tx_hash": "005a294ed2add0158f47a2ea411f48b9bfdcf2b0eeeecbfdb931c64a6d07e175",
+ "structures": [
+  "address:addr1q",
+  "body:invalid_hereafter",
+  "cert:stake_registration",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (27 fields compared, all equal)",
+ "cbor": "83a50081825820fc91fe0f6d8621690381ef14412d52f7c8e26423eaed823003c4158f8e8b770300018182583901518090c5fe482ce16191bbe4867d79cd1597003b6baf0c71511282c13f19dd3b5551c8ab5d80b91e51a509c4b018be12912bcede0d21f9c31a05d4a247021a0002ba39031a0044bce0048182008200581c3f19dd3b5551c8ab5d80b91e51a509c4b018be12912bcede0d21f9c3a100828258203492acf00fca00b792127a46860e6b75fe809efc30d22eec83bde9cbabc7043f58402330f7c210f01ca337e8639906fb4dad3b7e227fb02e040863bd9705b6129e57cc444d0721bc96dfd44417a8d586a3b8b1dfd139919d8ab35f73a5c9656bdd05825820cd5c577c9606e5a5bb9b5e8a8503aaebc6876f6148f5c49c73688c5bb36e7cda5840d4fe507bf8b0c7b3f1aebcb8fb7333701225f90b91d9d4028160a3ed874ef086921e12567b7032da52ea6d43c3742b6e2e2a9bc9fcc6fcf57ef2021983866002f6",
+ "expected": {
+  "hash": "005a294ed2add0158f47a2ea411f48b9bfdcf2b0eeeecbfdb931c64a6d07e175",
+  "size": 361,
+  "inputs": [
+   {
+    "tx_hash": "fc91fe0f6d8621690381ef14412d52f7c8e26423eaed823003c4158f8e8b7703",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1q9gcpyx9leyzectpjxa7fpna08x3t9cq8d467rr32yfg9sflr8wnk423ez44mq9ereg62zwykqvtuy53908durfpl8psgu03g5",
+    "address_hex": "01518090c5fe482ce16191bbe4867d79cd1597003b6baf0c71511282c13f19dd3b5551c8ab5d80b91e51a509c4b018be12912bcede0d21f9c3",
+    "payment_credential": {
+     "type": "key",
+     "hash": "518090c5fe482ce16191bbe4867d79cd1597003b6baf0c71511282c1"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "3f19dd3b5551c8ab5d80b91e51a509c4b018be12912bcede0d21f9c3"
+    },
+    "stake_address": "stake1uyl3nhfm24gu326aszu3u5d9p8ztqx97z2gjhnk7p5slnscnrr2er",
+    "value": "97821255"
+   }
+  ],
+  "fee": "178745",
+  "invalid_hereafter": "4504800",
+  "certificates": [
+   {
+    "index": 0,
+    "type": "stake_registration",
+    "stake_credential": {
+     "type": "key",
+     "hash": "3f19dd3b5551c8ab5d80b91e51a509c4b018be12912bcede0d21f9c3"
+    }
+   }
+  ],
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "3f19dd3b5551c8ab5d80b91e51a509c4b018be12912bcede0d21f9c3",
+     "vkey": "3492acf00fca00b792127a46860e6b75fe809efc30d22eec83bde9cbabc7043f",
+     "signature": "2330f7c210f01ca337e8639906fb4dad3b7e227fb02e040863bd9705b6129e57cc444d0721bc96dfd44417a8d586a3b8b1dfd139919d8ab35f73a5c9656bdd05"
+    },
+    {
+     "key_hash": "518090c5fe482ce16191bbe4867d79cd1597003b6baf0c71511282c1",
+     "vkey": "cd5c577c9606e5a5bb9b5e8a8503aaebc6876f6148f5c49c73688c5bb36e7cda",
+     "signature": "d4fe507bf8b0c7b3f1aebcb8fb7333701225f90b91d9d4028160a3ed874ef086921e12567b7032da52ea6d43c3742b6e2e2a9bc9fcc6fcf57ef2021983866002"
+    }
+   ]
+  }
+ }
+}

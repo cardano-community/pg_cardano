@@ -1,0 +1,206 @@
+{
+ "network": "preprod",
+ "tx_hash": "b2facc62462dbedc756599b795a7769878f4cb3ecb501cb5cabd05c9e0058da8",
+ "structures": [
+  "address:addr_t",
+  "aux_script:plutus_v1",
+  "body:collateral_inputs",
+  "body:collateral_return",
+  "body:reference_inputs",
+  "body:required_signers",
+  "body:total_collateral",
+  "cert:stake_registration",
+  "redeemer:certificate",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on preprod (38 fields compared, all equal)",
+ "cbor": "84ab00d9010281825820198498c5fbb1779a52af065d96ee527fc5008cc6e76b1f35515436157bfe79ed01018182581d60b7fa1ee4b3c7d2356cbdbe8d95577c4fd9ee9633fd7dcf20f07c762c1a2453b072021a0005df5f04d901028483078201581c8ed73854903c33f5c77e39755fef3b4e55ff70003d2e04a6eeb66f531a001e848083078201581c094f0b50855db770b7d4f2d9e0f2ae1e9bfaa1e2b17e17216a164c931a001e848083078201581ca2e9f0c22f9172555d879223a0b8890880017e791abc7161418853991a001e848083078201581c81435341634e177d77d289b4764d8254f9160e60441511c451e3ae2d1a001e8480075820cfc57b377af8792e3ab07342dad0e5c477fdfd8c7c123a55c2fb6861d4e8c1dd0b582036a7bb4ff340a2ca2721ad62875d938f54849e896ed4d9c49eaff814b7be5c5b0dd901028182582004291262d69a07279b0a3450b8029a16487aa2b3c2916551224cfc6df48bc0c2030ed9010281581cb7fa1ee4b3c7d2356cbdbe8d95577c4fd9ee9633fd7dcf20f07c762c1082581d60b7fa1ee4b3c7d2356cbdbe8d95577c4fd9ee9633fd7dcf20f07c762c1a0aa3dd8f111a0008cf0f12d9010284825820198498c5fbb1779a52af065d96ee527fc5008cc6e76b1f35515436157bfe79ed008258205176fb3c6c8114b007a6ff89fa8af85c02c6d4bbb3549b79bb70e63ae927783b00825820d4d6623e72b7001ba3af11c35a604e3ef58dd44391c0af9f2bbdd4f20fce550000825820d8056dc660994530d93f6cfad7b2fb664b572fd9b721e848c869368f5ef9598c00a200d90102818258200d116dc2aa67323a099e30746c98e6a2dcc5d0a9bc041822c6e50323e9fc06e25840ec0ce9106dafb36fe34c60b2ae72eca7997e184f8884b9ef1c94adfb12338ff383269037dadaa4a5bb6eacf39a4e138dd0b0b9ef9e8e079b39cc2795cfddec0805a482020082d87980821941931a003ebcca82020182d87980821942bf1a003f7aa482020282d8798082193c3f1a003af09482020382d87980821951b91a004ea9c8f5d90103a10281504f010000322253330034a22930b2b9a1",
+ "expected": {
+  "hash": "b2facc62462dbedc756599b795a7769878f4cb3ecb501cb5cabd05c9e0058da8",
+  "size": 785,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "198498c5fbb1779a52af065d96ee527fc5008cc6e76b1f35515436157bfe79ed",
+    "index": 1
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr_test1vzml58hyk0raydtvhklgm92h038anm5kx07hmneq7p78vtqd5dtmu",
+    "address_hex": "60b7fa1ee4b3c7d2356cbdbe8d95577c4fd9ee9633fd7dcf20f07c762c",
+    "payment_credential": {
+     "type": "key",
+     "hash": "b7fa1ee4b3c7d2356cbdbe8d95577c4fd9ee9633fd7dcf20f07c762c"
+    },
+    "value": "609464434"
+   }
+  ],
+  "fee": "384863",
+  "certificates": [
+   {
+    "index": 0,
+    "type": "stake_registration",
+    "stake_credential": {
+     "type": "script",
+     "hash": "8ed73854903c33f5c77e39755fef3b4e55ff70003d2e04a6eeb66f53"
+    },
+    "deposit": "2000000"
+   },
+   {
+    "index": 1,
+    "type": "stake_registration",
+    "stake_credential": {
+     "type": "script",
+     "hash": "094f0b50855db770b7d4f2d9e0f2ae1e9bfaa1e2b17e17216a164c93"
+    },
+    "deposit": "2000000"
+   },
+   {
+    "index": 2,
+    "type": "stake_registration",
+    "stake_credential": {
+     "type": "script",
+     "hash": "a2e9f0c22f9172555d879223a0b8890880017e791abc716141885399"
+    },
+    "deposit": "2000000"
+   },
+   {
+    "index": 3,
+    "type": "stake_registration",
+    "stake_credential": {
+     "type": "script",
+     "hash": "81435341634e177d77d289b4764d8254f9160e60441511c451e3ae2d"
+    },
+    "deposit": "2000000"
+   }
+  ],
+  "auxiliary_data_hash": "cfc57b377af8792e3ab07342dad0e5c477fdfd8c7c123a55c2fb6861d4e8c1dd",
+  "script_data_hash": "36a7bb4ff340a2ca2721ad62875d938f54849e896ed4d9c49eaff814b7be5c5b",
+  "collateral_inputs": [
+   {
+    "tx_hash": "04291262d69a07279b0a3450b8029a16487aa2b3c2916551224cfc6df48bc0c2",
+    "index": 3
+   }
+  ],
+  "required_signers": [
+   "b7fa1ee4b3c7d2356cbdbe8d95577c4fd9ee9633fd7dcf20f07c762c"
+  ],
+  "collateral_return": {
+   "index": 1,
+   "address": "addr_test1vzml58hyk0raydtvhklgm92h038anm5kx07hmneq7p78vtqd5dtmu",
+   "address_hex": "60b7fa1ee4b3c7d2356cbdbe8d95577c4fd9ee9633fd7dcf20f07c762c",
+   "payment_credential": {
+    "type": "key",
+    "hash": "b7fa1ee4b3c7d2356cbdbe8d95577c4fd9ee9633fd7dcf20f07c762c"
+   },
+   "value": "178511247"
+  },
+  "total_collateral": "577295",
+  "reference_inputs": [
+   {
+    "tx_hash": "198498c5fbb1779a52af065d96ee527fc5008cc6e76b1f35515436157bfe79ed",
+    "index": 0
+   },
+   {
+    "tx_hash": "5176fb3c6c8114b007a6ff89fa8af85c02c6d4bbb3549b79bb70e63ae927783b",
+    "index": 0
+   },
+   {
+    "tx_hash": "d4d6623e72b7001ba3af11c35a604e3ef58dd44391c0af9f2bbdd4f20fce5500",
+    "index": 0
+   },
+   {
+    "tx_hash": "d8056dc660994530d93f6cfad7b2fb664b572fd9b721e848c869368f5ef9598c",
+    "index": 0
+   }
+  ],
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "b7fa1ee4b3c7d2356cbdbe8d95577c4fd9ee9633fd7dcf20f07c762c",
+     "vkey": "0d116dc2aa67323a099e30746c98e6a2dcc5d0a9bc041822c6e50323e9fc06e2",
+     "signature": "ec0ce9106dafb36fe34c60b2ae72eca7997e184f8884b9ef1c94adfb12338ff383269037dadaa4a5bb6eacf39a4e138dd0b0b9ef9e8e079b39cc2795cfddec08"
+    }
+   ],
+   "redeemers": [
+    {
+     "purpose": "certificate",
+     "index": 0,
+     "data": {
+      "hash": "923918e403bf43c34b4ef6b48eb2ee04babed17320d8d1b9ff9ad086e86f44ec",
+      "bytes": "d87980",
+      "value": {
+       "constructor": 0,
+       "fields": []
+      }
+     },
+     "ex_units": {
+      "mem": 16787,
+      "steps": 4111562
+     }
+    },
+    {
+     "purpose": "certificate",
+     "index": 1,
+     "data": {
+      "hash": "923918e403bf43c34b4ef6b48eb2ee04babed17320d8d1b9ff9ad086e86f44ec",
+      "bytes": "d87980",
+      "value": {
+       "constructor": 0,
+       "fields": []
+      }
+     },
+     "ex_units": {
+      "mem": 17087,
+      "steps": 4160164
+     }
+    },
+    {
+     "purpose": "certificate",
+     "index": 2,
+     "data": {
+      "hash": "923918e403bf43c34b4ef6b48eb2ee04babed17320d8d1b9ff9ad086e86f44ec",
+      "bytes": "d87980",
+      "value": {
+       "constructor": 0,
+       "fields": []
+      }
+     },
+     "ex_units": {
+      "mem": 15423,
+      "steps": 3862676
+     }
+    },
+    {
+     "purpose": "certificate",
+     "index": 3,
+     "data": {
+      "hash": "923918e403bf43c34b4ef6b48eb2ee04babed17320d8d1b9ff9ad086e86f44ec",
+      "bytes": "d87980",
+      "value": {
+       "constructor": 0,
+       "fields": []
+      }
+     },
+     "ex_units": {
+      "mem": 20921,
+      "steps": 5155272
+     }
+    }
+   ]
+  },
+  "auxiliary_data": {
+   "hash": "cfc57b377af8792e3ab07342dad0e5c477fdfd8c7c123a55c2fb6861d4e8c1dd",
+   "scripts": [
+    {
+     "hash": "11f3b5a2b417f9712015acaacb1f02e62a2e2d06ce5ac43737a39f90",
+     "type": "plutus_v1",
+     "size": 16,
+     "bytes": "4f010000322253330034a22930b2b9a1"
+    }
+   ]
+  }
+ }
+}

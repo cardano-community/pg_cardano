@@ -1,0 +1,65 @@
+{
+ "network": "mainnet",
+ "tx_hash": "a633504ddc47a852c4ae033c750597d011a3daf00a0f6bbd48de4c52ef1022dc",
+ "structures": [
+  "action:info",
+  "address:addr1q",
+  "body:proposal_procedures",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (26 fields compared, all equal)",
+ "cbor": "84a400d90102818258203560efc39e8484601495d66b8119f7230dccfaa8c76e34a12d1345719ea114d200018182583901dd3140d5ab96a91f0b0c386d7fa8231a248fadcf14f1ce5e3974c2894e122bbc1f2d99f1c85f8e298bd2195f28cace49b3752fc2fa33a11f1a0095e7f7021a0002ae8914d9010281841b000000174876e800581de14e122bbc1f2d99f1c85f8e298bd2195f28cace49b3752fc2fa33a11f8106827835697066733a2f2f516d503235774e484242683632655255426e52627670587a3244464a356151426762714d7132377a7048584e6a735820e3c9095166ee0a62a5b251b605f5316e1e585b993fbb9af5dece15893349c387a10081825820be78e621091ab2bb1f843047131258701ead175e82d58ddac24dd8684b9cfa20584005bc590e251e52a6c7ee63a4c614b202b67b849b0ca417a8d371cd06dcd73d2bcf03dcde857cbfd760cf9e9ebdf16cd485d6d7e1809d336effc6bca03eac7f01f5f6",
+ "expected": {
+  "hash": "a633504ddc47a852c4ae033c750597d011a3daf00a0f6bbd48de4c52ef1022dc",
+  "size": 360,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "3560efc39e8484601495d66b8119f7230dccfaa8c76e34a12d1345719ea114d2",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1q8wnzsx44wt2j8ctpsux6lagyvdzfradeu20rnj7896v9z2wzg4mc8edn8cushuw9x9ayx2l9r9vujdnw5hu973n5y0ss4w8g6",
+    "address_hex": "01dd3140d5ab96a91f0b0c386d7fa8231a248fadcf14f1ce5e3974c2894e122bbc1f2d99f1c85f8e298bd2195f28cace49b3752fc2fa33a11f",
+    "payment_credential": {
+     "type": "key",
+     "hash": "dd3140d5ab96a91f0b0c386d7fa8231a248fadcf14f1ce5e3974c289"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "4e122bbc1f2d99f1c85f8e298bd2195f28cace49b3752fc2fa33a11f"
+    },
+    "stake_address": "stake1u98py2aurukenuwgt78znz7jr90j3jkwfxeh2t7zlge6z8clpduxn",
+    "value": "9824247"
+   }
+  ],
+  "fee": "175753",
+  "proposal_procedures": [
+   {
+    "index": 0,
+    "deposit": "100000000000",
+    "reward_account": "stake1u98py2aurukenuwgt78znz7jr90j3jkwfxeh2t7zlge6z8clpduxn",
+    "reward_account_hex": "e14e122bbc1f2d99f1c85f8e298bd2195f28cace49b3752fc2fa33a11f",
+    "anchor": {
+     "url": "ipfs://QmP25wNHBBh62eRUBnRbvpXz2DFJ5aQBgbqMq27zpHXNjs",
+     "data_hash": "e3c9095166ee0a62a5b251b605f5316e1e585b993fbb9af5dece15893349c387"
+    },
+    "action": {
+     "type": "info"
+    }
+   }
+  ],
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "889feba1a7d6d279fced1bd5fa27d3824b93f1490f072290e7a80ebb",
+     "vkey": "be78e621091ab2bb1f843047131258701ead175e82d58ddac24dd8684b9cfa20",
+     "signature": "05bc590e251e52a6c7ee63a4c614b202b67b849b0ca417a8d371cd06dcd73d2bcf03dcde857cbfd760cf9e9ebdf16cd485d6d7e1809d336effc6bca03eac7f01"
+    }
+   ]
+  }
+ }
+}

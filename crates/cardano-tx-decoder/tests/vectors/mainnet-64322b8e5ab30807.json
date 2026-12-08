@@ -1,0 +1,44 @@
+{
+ "network": "mainnet",
+ "tx_hash": "64322b8e5ab308070cf80fda7e33b68b622c88f7043de3514637afba17d62355",
+ "structures": [
+  "address:addr1v",
+  "body:invalid_hereafter",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (26 fields compared, all equal)",
+ "cbor": "83a40081825820839e6b69294758b52f9655edfb3efde5d1f9aacd05c0af7f7300335341ac919000018182581d6113493638c790bcc89c43e41bf1489137b110b25c7dfa144a0be61f311ab0ab0d00021a000d03f6031a0163a6ada10081825820968c094cfdd25fd00e586fe25d8f5bce2d9ffad94e1c0f51711240965f7f2bac584019255a7e7a789d0dbacba64f678e362a2bf77cf605d0e37b22cce2bef79b54155fd2ed5c96cc3e7578de93f6d6218492bae90474249514118bbc07f969346a0af6",
+ "expected": {
+  "hash": "64322b8e5ab308070cf80fda7e33b68b622c88f7043de3514637afba17d62355",
+  "size": 196,
+  "inputs": [
+   {
+    "tx_hash": "839e6b69294758b52f9655edfb3efde5d1f9aacd05c0af7f7300335341ac9190",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1vyf5jd3cc7gtejyug0jphu2gjymmzy9jt37l59z2p0np7vga5hmz6",
+    "address_hex": "6113493638c790bcc89c43e41bf1489137b110b25c7dfa144a0be61f31",
+    "payment_credential": {
+     "type": "key",
+     "hash": "13493638c790bcc89c43e41bf1489137b110b25c7dfa144a0be61f31"
+    },
+    "value": "2964000000"
+   }
+  ],
+  "fee": "852982",
+  "invalid_hereafter": "23307949",
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "90dc1895e0eadc13c530361ccd2961d303090701525283d6f778feab",
+     "vkey": "968c094cfdd25fd00e586fe25d8f5bce2d9ffad94e1c0f51711240965f7f2bac",
+     "signature": "19255a7e7a789d0dbacba64f678e362a2bf77cf605d0e37b22cce2bef79b54155fd2ed5c96cc3e7578de93f6d6218492bae90474249514118bbc07f969346a0a"
+    }
+   ]
+  }
+ }
+}

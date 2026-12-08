@@ -1,0 +1,74 @@
+{
+ "network": "mainnet",
+ "tx_hash": "d4f6cc29a3468c44ed03f0f306ebc108330ea97b0de4c52104ff4d12cfdd4bd4",
+ "structures": [
+  "address:addr1v",
+  "body:invalid_hereafter",
+  "body:mint",
+  "output:assets",
+  "witness:vkey_witnesses",
+  "witness_script:native"
+ ],
+ "checked_against": "Koios tx_info on mainnet (28 fields compared, all equal)",
+ "cbor": "83a50081825820d118ef1d8830b400402dc5c2bc9a8bd4b77b45d98808bb42a035185bd244ccc600018182581d611ea0d2db8b24c01c7f273c285971a0746790e8e9ac78c96798b48a9c821a00b45c7ba1581c9b0fa595d72beb53b70f649c51734819821ed5470cffcff1d07fbf28a14953414c5459636f696e1a3b9aca00021a0002be85031a0160219409a1581c9b0fa595d72beb53b70f649c51734819821ed5470cffcff1d07fbf28a14953414c5459636f696e1a3b9aca00a20081825820c3a570f51d6ad0ac5084f59c36f0a446543011bc4b118e57cbe6106045fe122e58404cda3b7d85872e4a309a9f6097143e9d0fee8558b411839e24236f4e1f28a205a4ad57bc1b0d233679857e9e08b13e9f2dafc27ab71b42b1ddc54fa0d9fe6c0b01818200581c1ea0d2db8b24c01c7f273c285971a0746790e8e9ac78c96798b48a9cf6",
+ "expected": {
+  "hash": "d4f6cc29a3468c44ed03f0f306ebc108330ea97b0de4c52104ff4d12cfdd4bd4",
+  "size": 326,
+  "inputs": [
+   {
+    "tx_hash": "d118ef1d8830b400402dc5c2bc9a8bd4b77b45d98808bb42a035185bd244ccc6",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1vy02p5km3vjvq8rlyu7zskt35p6x0y8gaxk83jt8nz6g48qx2puzw",
+    "address_hex": "611ea0d2db8b24c01c7f273c285971a0746790e8e9ac78c96798b48a9c",
+    "payment_credential": {
+     "type": "key",
+     "hash": "1ea0d2db8b24c01c7f273c285971a0746790e8e9ac78c96798b48a9c"
+    },
+    "value": "11820155",
+    "assets": [
+     {
+      "policy_id": "9b0fa595d72beb53b70f649c51734819821ed5470cffcff1d07fbf28",
+      "asset_name": "53414c5459636f696e",
+      "fingerprint": "asset1x2f8lptfy2jwl0ud7atxpaffgdtvfmcnfsdkzl",
+      "quantity": "1000000000"
+     }
+    ]
+   }
+  ],
+  "fee": "179845",
+  "invalid_hereafter": "23077268",
+  "mint": [
+   {
+    "policy_id": "9b0fa595d72beb53b70f649c51734819821ed5470cffcff1d07fbf28",
+    "asset_name": "53414c5459636f696e",
+    "fingerprint": "asset1x2f8lptfy2jwl0ud7atxpaffgdtvfmcnfsdkzl",
+    "quantity": "1000000000"
+   }
+  ],
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "1ea0d2db8b24c01c7f273c285971a0746790e8e9ac78c96798b48a9c",
+     "vkey": "c3a570f51d6ad0ac5084f59c36f0a446543011bc4b118e57cbe6106045fe122e",
+     "signature": "4cda3b7d85872e4a309a9f6097143e9d0fee8558b411839e24236f4e1f28a205a4ad57bc1b0d233679857e9e08b13e9f2dafc27ab71b42b1ddc54fa0d9fe6c0b"
+    }
+   ],
+   "scripts": [
+    {
+     "hash": "9b0fa595d72beb53b70f649c51734819821ed5470cffcff1d07fbf28",
+     "type": "native",
+     "bytes": "8200581c1ea0d2db8b24c01c7f273c285971a0746790e8e9ac78c96798b48a9c",
+     "json": {
+      "type": "sig",
+      "keyHash": "1ea0d2db8b24c01c7f273c285971a0746790e8e9ac78c96798b48a9c"
+     }
+    }
+   ]
+  }
+ }
+}

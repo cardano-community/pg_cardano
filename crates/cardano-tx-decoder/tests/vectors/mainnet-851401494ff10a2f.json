@@ -1,0 +1,92 @@
+{
+ "network": "mainnet",
+ "tx_hash": "851401494ff10a2fc3a521af3c5d4be33d3623619951753a9a467c8174b39974",
+ "structures": [
+  "address:addr1w",
+  "witness:vkey_witnesses",
+  "witness_script:native"
+ ],
+ "checked_against": "Koios tx_info on mainnet (37 fields compared, all equal)",
+ "cbor": "84a30081825820ba4d8b0546b23c7c2a46577ea07eba84e079183e20e06b87708ce5a23106c17700018282581d71655144c2d40598c3356bf43ebae102e90ea0a7fbd24b397403cf37191a1dcd650082581d71632f2d51114b5a9ede34022184325a3937cbb3bbc7806ac772d593b31a1dca5adb021a00030a25a2008282582083d22a5bba734beb04bfcdd346ac51f6a21ef4e5ccbc8b6b635c9c77a513064d5840a63706bda0718a6f61eb738724b5f3ec7676d1f90b1b35fd8b52133e70ec20448b135653cb63f335150a341e374794c2a9be489d8deb8682d62b27315259190a8258206d42fe3d543eab0f8970b875c4ca74c666f3426192a2554433aeb62640458a9b58400e4728c6ae911372462abac8823bb6a1c88b696a669f9131599fc0f284490f966ed83e66c7018bb511b89017ef8b034ddf08a6dd8942ff42369a383f038d7c070181830302858200581c4965e3c333e4b399b40c0d964b73d1453c6d6f93b963e89e6a7693208200581cca2c3c5b572132ce83ff4ff803c7a4eca6bcfcc21ae3640723b7df768200581ca8de371371d4e0fc0b6c0504a32f0ef96f0a8dd244f2719de61a64ab8200581c34ddc535af6ee96ac8e617c3aba5289c5d809428a5c962839589dc6c8200581c70cd90eec10c8b741007da11d73748a37f87570c42f931f3c7ce4786f5f6",
+ "expected": {
+  "hash": "851401494ff10a2fc3a521af3c5d4be33d3623619951753a9a467c8174b39974",
+  "size": 495,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "ba4d8b0546b23c7c2a46577ea07eba84e079183e20e06b87708ce5a23106c177",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1w9j4z3xz6sze3se4d06rawhpqt5sag98l0fykwt5q08nwxgvmk5vf",
+    "address_hex": "71655144c2d40598c3356bf43ebae102e90ea0a7fbd24b397403cf3719",
+    "payment_credential": {
+     "type": "script",
+     "hash": "655144c2d40598c3356bf43ebae102e90ea0a7fbd24b397403cf3719"
+    },
+    "value": "500000000"
+   },
+   {
+    "index": 1,
+    "address": "addr1w93j7t23z99448k7xspzrppjtgun0janh0rcq6k8wt2e8vc2fraw4",
+    "address_hex": "71632f2d51114b5a9ede34022184325a3937cbb3bbc7806ac772d593b3",
+    "payment_credential": {
+     "type": "script",
+     "hash": "632f2d51114b5a9ede34022184325a3937cbb3bbc7806ac772d593b3"
+    },
+    "value": "499800795"
+   }
+  ],
+  "fee": "199205",
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "a8de371371d4e0fc0b6c0504a32f0ef96f0a8dd244f2719de61a64ab",
+     "vkey": "83d22a5bba734beb04bfcdd346ac51f6a21ef4e5ccbc8b6b635c9c77a513064d",
+     "signature": "a63706bda0718a6f61eb738724b5f3ec7676d1f90b1b35fd8b52133e70ec20448b135653cb63f335150a341e374794c2a9be489d8deb8682d62b27315259190a"
+    },
+    {
+     "key_hash": "ca2c3c5b572132ce83ff4ff803c7a4eca6bcfcc21ae3640723b7df76",
+     "vkey": "6d42fe3d543eab0f8970b875c4ca74c666f3426192a2554433aeb62640458a9b",
+     "signature": "0e4728c6ae911372462abac8823bb6a1c88b696a669f9131599fc0f284490f966ed83e66c7018bb511b89017ef8b034ddf08a6dd8942ff42369a383f038d7c07"
+    }
+   ],
+   "scripts": [
+    {
+     "hash": "d98c51fdaa130a94042b971cbeba71b0ec14607120338f65e011b626",
+     "type": "native",
+     "bytes": "830302858200581c4965e3c333e4b399b40c0d964b73d1453c6d6f93b963e89e6a7693208200581cca2c3c5b572132ce83ff4ff803c7a4eca6bcfcc21ae3640723b7df768200581ca8de371371d4e0fc0b6c0504a32f0ef96f0a8dd244f2719de61a64ab8200581c34ddc535af6ee96ac8e617c3aba5289c5d809428a5c962839589dc6c8200581c70cd90eec10c8b741007da11d73748a37f87570c42f931f3c7ce4786",
+     "json": {
+      "type": "atLeast",
+      "required": 2,
+      "scripts": [
+       {
+        "type": "sig",
+        "keyHash": "4965e3c333e4b399b40c0d964b73d1453c6d6f93b963e89e6a769320"
+       },
+       {
+        "type": "sig",
+        "keyHash": "ca2c3c5b572132ce83ff4ff803c7a4eca6bcfcc21ae3640723b7df76"
+       },
+       {
+        "type": "sig",
+        "keyHash": "a8de371371d4e0fc0b6c0504a32f0ef96f0a8dd244f2719de61a64ab"
+       },
+       {
+        "type": "sig",
+        "keyHash": "34ddc535af6ee96ac8e617c3aba5289c5d809428a5c962839589dc6c"
+       },
+       {
+        "type": "sig",
+        "keyHash": "70cd90eec10c8b741007da11d73748a37f87570c42f931f3c7ce4786"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

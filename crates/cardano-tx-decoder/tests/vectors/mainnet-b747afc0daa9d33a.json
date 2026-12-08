@@ -1,0 +1,83 @@
+{
+ "network": "mainnet",
+ "tx_hash": "b747afc0daa9d33a6ccf115ff7e9959ae3dce40554558c11665ab26d7046bc93",
+ "structures": [
+  "address:addr1q",
+  "body:invalid_hereafter",
+  "cert:pool_retirement",
+  "cert:vote_delegation",
+  "drep:always_abstain",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (29 fields compared, all equal)",
+ "cbor": "84a500d90102818258204db6ac97b78b549f85a42bdea2088ad903edcdaa45629760a8bb0c1a4c6ca591000181825839014e83d1ec29bda700d700d7a314863438f86d39c34f369b7b39023f84a5c541e145ebbb776287545551aac3b378c31bb6f095e0888f3131ef1a0661ab8c021a0002d2a8031a0c308e7f04d90102828304581cb3471fb159f5e8b345018a5c309afd91f06bf99552b8e91eb9980c9d19029f83098200581ca5c541e145ebbb776287545551aac3b378c31bb6f095e0888f3131ef8102a100d9010283825820996f0471479f1b35b9cde3289da8c1a6d82fa0b6ded96927e9342d49483ddafd584066b07dda8c91f35eb6d15ff27bb83d312923dad3974f1231542758550c94fe4541d91ec4dcbca4adb513ee1b56b782d9ad213c14a1832035d693432f11c23f008258201df44c9b0e9fd41142e6f3554b06880ba96996d3e89b453655b554bb0960094958406a086423e9cd06c0944aabee99ac217c97d4a118e4fda4c65e2639cd8bb85d2e45b2491c0554a103d7e210dbb0adc80e99727fa32025f1d8c1811f5027ad3502825820bfeda330f0701af246cafad778d65477a3d470963888a884ca92cc05b3ff05e758402995a66dcf8c5e28ed9c7d6e55b9a08cf0a3126a6819d8ebdb2aef18f8eac7138df01e4693847db62294f2abd2246dddbdc5135e54c994087242003231c45d03f5f6",
+ "expected": {
+  "hash": "b747afc0daa9d33a6ccf115ff7e9959ae3dce40554558c11665ab26d7046bc93",
+  "size": 509,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "4db6ac97b78b549f85a42bdea2088ad903edcdaa45629760a8bb0c1a4c6ca591",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1q98g850v9x76wqxhqrt6x9yxxsu0smfecd8ndxmm8yprlp99c4q7z30thdmk9p6524g64san0rp3hdhsjhsg3re3x8hscpdg54",
+    "address_hex": "014e83d1ec29bda700d700d7a314863438f86d39c34f369b7b39023f84a5c541e145ebbb776287545551aac3b378c31bb6f095e0888f3131ef",
+    "payment_credential": {
+     "type": "key",
+     "hash": "4e83d1ec29bda700d700d7a314863438f86d39c34f369b7b39023f84"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "a5c541e145ebbb776287545551aac3b378c31bb6f095e0888f3131ef"
+    },
+    "stake_address": "stake1uxju2s0pgh4mkamzsa2925d2cweh3scmkmcftcyg3ucnrmc78kknl",
+    "value": "107064204"
+   }
+  ],
+  "fee": "185000",
+  "invalid_hereafter": "204508799",
+  "certificates": [
+   {
+    "index": 0,
+    "type": "pool_retirement",
+    "pool_id": "pool1kdr3lv2e7h5tx3gp3fwrpxhaj8cxh7v422uwj84enqxf6j5flj7",
+    "pool_id_hex": "b3471fb159f5e8b345018a5c309afd91f06bf99552b8e91eb9980c9d",
+    "epoch": 671
+   },
+   {
+    "index": 1,
+    "type": "vote_delegation",
+    "stake_credential": {
+     "type": "key",
+     "hash": "a5c541e145ebbb776287545551aac3b378c31bb6f095e0888f3131ef"
+    },
+    "drep": {
+     "type": "always_abstain"
+    }
+   }
+  ],
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "4e83d1ec29bda700d700d7a314863438f86d39c34f369b7b39023f84",
+     "vkey": "996f0471479f1b35b9cde3289da8c1a6d82fa0b6ded96927e9342d49483ddafd",
+     "signature": "66b07dda8c91f35eb6d15ff27bb83d312923dad3974f1231542758550c94fe4541d91ec4dcbca4adb513ee1b56b782d9ad213c14a1832035d693432f11c23f00"
+    },
+    {
+     "key_hash": "a5c541e145ebbb776287545551aac3b378c31bb6f095e0888f3131ef",
+     "vkey": "1df44c9b0e9fd41142e6f3554b06880ba96996d3e89b453655b554bb09600949",
+     "signature": "6a086423e9cd06c0944aabee99ac217c97d4a118e4fda4c65e2639cd8bb85d2e45b2491c0554a103d7e210dbb0adc80e99727fa32025f1d8c1811f5027ad3502"
+    },
+    {
+     "key_hash": "b3471fb159f5e8b345018a5c309afd91f06bf99552b8e91eb9980c9d",
+     "vkey": "bfeda330f0701af246cafad778d65477a3d470963888a884ca92cc05b3ff05e7",
+     "signature": "2995a66dcf8c5e28ed9c7d6e55b9a08cf0a3126a6819d8ebdb2aef18f8eac7138df01e4693847db62294f2abd2246dddbdc5135e54c994087242003231c45d03"
+    }
+   ]
+  }
+ }
+}

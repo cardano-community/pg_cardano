@@ -1,0 +1,113 @@
+{
+ "network": "preprod",
+ "tx_hash": "ef4a3c84ae917f6305c418647a504d1b1b74a03b651474dabb356f94049d03ba",
+ "structures": [
+  "failed_phase_2",
+  "address:addr_t",
+  "body:collateral_inputs",
+  "body:collateral_return",
+  "body:total_collateral",
+  "invalid_transaction",
+  "redeemer:spend",
+  "witness:datums",
+  "witness:vkey_witnesses",
+  "witness_script:plutus_v2"
+ ],
+ "checked_against": "db-sync's tables on preprod, read through Koios tx_info (34 checks, all equal). The transaction failed phase 2. db-sync records what it did, which is to consume the collateral and pay the collateral return, and that is what was compared.",
+ "cbor": "84a700818258206d2174d3956d8eb2b3e1e198e817ccf1332a599d5d7320400bfd820490d706be000d818258203e6583a4c2d81142883aa26024c5bb1d79125f98712ff9368f6939dfbfcdb26900018182583900069ec509ce2afc79debee151b7b6edd1087dbb02fe6d92956a798222d81f6bcfdd338a3d22a37366f299384983694482936e70efdd1875441a02dc6c001082583900069ec509ce2afc79debee151b7b6edd1087dbb02fe6d92956a798222d81f6bcfdd338a3d22a37366f299384983694482936e70efdd1875441a006acfc0111a002dc6c0021a001e84800b582046990f906d057f5a033a78a258425b1e10c06bc887bf017728ea324ff3c4843ca400818258203690f14a3fa789f6e1d12dd1dbcb0e5412b466fc58c59f317067bb7c138abef458408f65686bd6354cc839af884b7a6cf7fd6bc867ec2d2f3772bfb5148406f1aaed30810e9393695ff717e15eef7d0dab045403b7c77e9d3c81ea417199686bc10b06814746010000222601048119077a0581840000187b820a0af4f6",
+ "expected": {
+  "hash": "ef4a3c84ae917f6305c418647a504d1b1b74a03b651474dabb356f94049d03ba",
+  "size": 389,
+  "is_valid": false,
+  "inputs": [
+   {
+    "tx_hash": "6d2174d3956d8eb2b3e1e198e817ccf1332a599d5d7320400bfd820490d706be",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr_test1qqrfa3gfec40c7w7hms4rdakahgssldmqtlxmy54dfucygkcra4ulhfn3g7j9gmnvmefjwzfsd55fq5ndecwlhgcw4zqnztums",
+    "address_hex": "00069ec509ce2afc79debee151b7b6edd1087dbb02fe6d92956a798222d81f6bcfdd338a3d22a37366f299384983694482936e70efdd187544",
+    "payment_credential": {
+     "type": "key",
+     "hash": "069ec509ce2afc79debee151b7b6edd1087dbb02fe6d92956a798222"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "d81f6bcfdd338a3d22a37366f299384983694482936e70efdd187544"
+    },
+    "stake_address": "stake_test1urvp7670m5ec50fz5dekdu5e8pycx62ys2fkuu80m5v823q59qmel",
+    "value": "48000000"
+   }
+  ],
+  "fee": "2000000",
+  "script_data_hash": "46990f906d057f5a033a78a258425b1e10c06bc887bf017728ea324ff3c4843c",
+  "collateral_inputs": [
+   {
+    "tx_hash": "3e6583a4c2d81142883aa26024c5bb1d79125f98712ff9368f6939dfbfcdb269",
+    "index": 0
+   }
+  ],
+  "collateral_return": {
+   "index": 1,
+   "address": "addr_test1qqrfa3gfec40c7w7hms4rdakahgssldmqtlxmy54dfucygkcra4ulhfn3g7j9gmnvmefjwzfsd55fq5ndecwlhgcw4zqnztums",
+   "address_hex": "00069ec509ce2afc79debee151b7b6edd1087dbb02fe6d92956a798222d81f6bcfdd338a3d22a37366f299384983694482936e70efdd187544",
+   "payment_credential": {
+    "type": "key",
+    "hash": "069ec509ce2afc79debee151b7b6edd1087dbb02fe6d92956a798222"
+   },
+   "stake_credential": {
+    "type": "key",
+    "hash": "d81f6bcfdd338a3d22a37366f299384983694482936e70efdd187544"
+   },
+   "stake_address": "stake_test1urvp7670m5ec50fz5dekdu5e8pycx62ys2fkuu80m5v823q59qmel",
+   "value": "7000000"
+  },
+  "total_collateral": "3000000",
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "1cfdea03ff323a2645c38c0217cd3a09ab476c096d4553b63da3463c",
+     "vkey": "3690f14a3fa789f6e1d12dd1dbcb0e5412b466fc58c59f317067bb7c138abef4",
+     "signature": "8f65686bd6354cc839af884b7a6cf7fd6bc867ec2d2f3772bfb5148406f1aaed30810e9393695ff717e15eef7d0dab045403b7c77e9d3c81ea417199686bc10b"
+    }
+   ],
+   "scripts": [
+    {
+     "hash": "51936f3c98a04b6609aa9b5c832ba1182cf43a58e534fcc05db09d69",
+     "type": "plutus_v2",
+     "size": 7,
+     "bytes": "46010000222601"
+    }
+   ],
+   "datums": [
+    {
+     "hash": "15461aa490b224fe541f3568e5d7704e0d88460cde9f418f700e2b6864d8d3c9",
+     "bytes": "19077a",
+     "value": {
+      "int": 1914
+     }
+    }
+   ],
+   "redeemers": [
+    {
+     "purpose": "spend",
+     "index": 0,
+     "data": {
+      "hash": "7cfec515f56d4413375aa9775f5de15ee60180861e9eaa954bcf9d015054857c",
+      "bytes": "187b",
+      "value": {
+       "int": 123
+      }
+     },
+     "ex_units": {
+      "mem": 10,
+      "steps": 10
+     }
+    }
+   ]
+  }
+ }
+}

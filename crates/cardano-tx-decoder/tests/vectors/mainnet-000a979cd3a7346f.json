@@ -1,0 +1,48 @@
+{
+ "network": "mainnet",
+ "tx_hash": "000a979cd3a7346fad10eb3d914eadaabf91b8b80197ec82459d0a783261ab09",
+ "structures": [
+  "address:addr1q",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (26 fields compared, all equal)",
+ "cbor": "84a30081825820d19cc288d2df9ed393c36bbf9b5e4bbe2dc1510586d4afe6130a1fa1e5bbf20a0001818258390123722cd2385a783d3d615bf0f6db73b67d2cda1ca64c6e95fec6d27841b8a56bf0dc00a4b4fb845c76bf2ceed674c23a8747f36b2385140d1a04296aab021a0002b2d5a100818258202cc6c46bb2947430c94988e66ce13fcd006d7588899ebeb6785b5c5d31069b9c5840cf118e95c1cb56f96b1e52d5e4bac1e3a13e5d1bd29e676696ac2ed392bf9775fe7412beca028ee1ab42f8338d7d4f835f35bbfdffa80fdbeb0ef365ff417a02f5f6",
+ "expected": {
+  "hash": "000a979cd3a7346fad10eb3d914eadaabf91b8b80197ec82459d0a783261ab09",
+  "size": 219,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "d19cc288d2df9ed393c36bbf9b5e4bbe2dc1510586d4afe6130a1fa1e5bbf20a",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1qy3hytxj8pd8s0fav9dlpakmwwm86tx6rjnycm54lmrdy7zphzjkhuxuqzjtf7uyt3mt7t8w6e6vyw58glekkgu9zsxsz97ywn",
+    "address_hex": "0123722cd2385a783d3d615bf0f6db73b67d2cda1ca64c6e95fec6d27841b8a56bf0dc00a4b4fb845c76bf2ceed674c23a8747f36b2385140d",
+    "payment_credential": {
+     "type": "key",
+     "hash": "23722cd2385a783d3d615bf0f6db73b67d2cda1ca64c6e95fec6d278"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "41b8a56bf0dc00a4b4fb845c76bf2ceed674c23a8747f36b2385140d"
+    },
+    "stake_address": "stake1u9qm3ftt7rwqpf95lwz9ca4l9nhdvaxz82r50umtywz3grg0z9uqm",
+    "value": "69823147"
+   }
+  ],
+  "fee": "176853",
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "8c1c55b645d4742ce364b1e7ffbe19d72c21c7fc8db637b5cdfb32a6",
+     "vkey": "2cc6c46bb2947430c94988e66ce13fcd006d7588899ebeb6785b5c5d31069b9c",
+     "signature": "cf118e95c1cb56f96b1e52d5e4bac1e3a13e5d1bd29e676696ac2ed392bf9775fe7412beca028ee1ab42f8338d7d4f835f35bbfdffa80fdbeb0ef365ff417a02"
+    }
+   ]
+  }
+ }
+}
