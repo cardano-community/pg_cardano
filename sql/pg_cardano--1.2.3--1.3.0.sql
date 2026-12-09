@@ -1,34 +1,66 @@
-CREATE OR REPLACE FUNCTION cardano."tx_decode"(
+CREATE OR REPLACE FUNCTION cardano."tx_decode_text"(
 	"tx_cbor" bytea, /* & [u8] */
 	"include_bytes" bool /* bool */
-) RETURNS jsonb /* JsonbText */
+) RETURNS TEXT /* String */
 IMMUTABLE STRICT PARALLEL SAFE
 LANGUAGE c /* Rust */
-AS 'MODULE_PATHNAME', 'tx_decode_wrapper';
+AS 'MODULE_PATHNAME', 'tx_decode_text_wrapper';
 
-CREATE OR REPLACE FUNCTION cardano."tx_decode"(
+CREATE OR REPLACE FUNCTION cardano."tx_decode_text"(
 	"tx_cbor" bytea /* & [u8] */
-) RETURNS jsonb /* JsonbText */
+) RETURNS TEXT /* String */
 IMMUTABLE STRICT PARALLEL SAFE
 LANGUAGE c /* Rust */
-AS 'MODULE_PATHNAME', 'tx_decode_default_wrapper';
+AS 'MODULE_PATHNAME', 'tx_decode_text_default_wrapper';
 
-CREATE OR REPLACE FUNCTION cardano."tx_output"(
+CREATE OR REPLACE FUNCTION cardano."tx_output_text"(
 	"tx_cbor" bytea, /* & [u8] */
 	"index" INT, /* i32 */
 	"include_bytes" bool /* bool */
-) RETURNS jsonb /* Option < JsonbText > */
+) RETURNS TEXT /* Option < String > */
 IMMUTABLE STRICT PARALLEL SAFE
 LANGUAGE c /* Rust */
-AS 'MODULE_PATHNAME', 'tx_output_wrapper';
+AS 'MODULE_PATHNAME', 'tx_output_text_wrapper';
 
-CREATE OR REPLACE FUNCTION cardano."tx_output"(
+CREATE OR REPLACE FUNCTION cardano."tx_output_text"(
 	"tx_cbor" bytea, /* & [u8] */
 	"index" INT /* i32 */
-) RETURNS jsonb /* Option < JsonbText > */
+) RETURNS TEXT /* Option < String > */
 IMMUTABLE STRICT PARALLEL SAFE
 LANGUAGE c /* Rust */
-AS 'MODULE_PATHNAME', 'tx_output_default_wrapper';
+AS 'MODULE_PATHNAME', 'tx_output_text_default_wrapper';
+
+CREATE OR REPLACE FUNCTION cardano."tx_decode"(
+	"tx_cbor" bytea,
+	"include_bytes" bool
+) RETURNS jsonb
+IMMUTABLE STRICT PARALLEL SAFE
+LANGUAGE sql
+RETURN cardano."tx_decode_text"("tx_cbor", "include_bytes")::jsonb;
+
+CREATE OR REPLACE FUNCTION cardano."tx_decode"(
+	"tx_cbor" bytea
+) RETURNS jsonb
+IMMUTABLE STRICT PARALLEL SAFE
+LANGUAGE sql
+RETURN cardano."tx_decode_text"("tx_cbor")::jsonb;
+
+CREATE OR REPLACE FUNCTION cardano."tx_output"(
+	"tx_cbor" bytea,
+	"index" INT,
+	"include_bytes" bool
+) RETURNS jsonb
+IMMUTABLE STRICT PARALLEL SAFE
+LANGUAGE sql
+RETURN cardano."tx_output_text"("tx_cbor", "index", "include_bytes")::jsonb;
+
+CREATE OR REPLACE FUNCTION cardano."tx_output"(
+	"tx_cbor" bytea,
+	"index" INT
+) RETURNS jsonb
+IMMUTABLE STRICT PARALLEL SAFE
+LANGUAGE sql
+RETURN cardano."tx_output_text"("tx_cbor", "index")::jsonb;
 
 CREATE OR REPLACE FUNCTION cardano."tx_hash"(
 	"tx_cbor" bytea /* & [u8] */

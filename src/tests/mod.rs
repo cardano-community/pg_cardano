@@ -933,6 +933,16 @@ mod tests {
             "cardano.tools_shelley_addr_extract_stake_cred(text)",
             "cardano.tools_shelley_addr_get_type(text)",
             "cardano.tools_verify_cip88_pool_key_registration(bytea)",
+            "cardano.tx_decode(bytea)",
+            "cardano.tx_decode(bytea,boolean)",
+            "cardano.tx_decode_text(bytea)",
+            "cardano.tx_decode_text(bytea,boolean)",
+            "cardano.tx_output(bytea,integer)",
+            "cardano.tx_output(bytea,integer,boolean)",
+            "cardano.tx_output_text(bytea,integer)",
+            "cardano.tx_output_text(bytea,integer,boolean)",
+            "cardano.tx_hash(bytea)",
+            "cardano.tx_decode_error(bytea)",
         ];
 
         for signature in signatures {
@@ -1104,6 +1114,80 @@ mod tests {
     }
 
     #[pg_test]
+    fn test_tx_decode_text() {
+        let cbor = format!("'\\x{SHELLEY_TX}'::bytea");
+        // The text is as the decoder wrote it; `tx_decode` is that text as jsonb.
+        let text = crate::cardano::tx_decode_text(&hex::decode(SHELLEY_TX).unwrap(), true);
+        assert_eq!(spi_get_text(&format!("SELECT cardano.tx_decode_text({cbor})")), text);
+        assert!(text.starts_with(&format!("{{\"hash\":\"{SHELLEY_TX_HASH}\",")));
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_decode_text({cbor})::jsonb = cardano.tx_decode({cbor})"
+        )));
+        // A number wider than 64 bits is written in full.
+        let bignum = format!("'\\x{BIGNUM_DATUM_TX}'::bytea");
+        assert!(spi_get_bool(&format!(
+            "SELECT position('\"int\":18446744073709551616' in cardano.tx_decode_text({bignum})) > 0"
+        )));
+        // One argument means bytes are included.
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_decode_text({bignum}) = cardano.tx_decode_text({bignum}, true)"
+        )));
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_decode_text({bignum}, false)::jsonb = cardano.tx_decode({bignum}, false)"
+        )));
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_decode_text({bignum}, false) <> cardano.tx_decode_text({bignum}, true)"
+        )));
+    }
+
+    #[pg_test]
+    fn test_tx_output_text() {
+        let cbor = format!("'\\x{BIGNUM_DATUM_TX}'::bytea");
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_output_text({cbor}, 0)::jsonb = cardano.tx_decode({cbor})->'outputs'->0"
+        )));
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_output_text({cbor}, 0) = cardano.tx_output_text({cbor}, 0, true)"
+        )));
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_output_text({cbor}, 0, false)::jsonb = cardano.tx_output({cbor}, 0, false)"
+        )));
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_output_text({cbor}, 0, false) <> cardano.tx_output_text({cbor}, 0, true)"
+        )));
+        assert!(spi_get_bool(&format!("SELECT cardano.tx_output_text({cbor}, 1) IS NULL")));
+        assert!(spi_get_bool(&format!("SELECT cardano.tx_output_text({cbor}, -1) IS NULL")));
+    }
+
+    #[pg_test]
+    fn test_tx_jsonb_functions_are_inlined() {
+        // `tx_decode` and `tx_output` are SQL functions over the text ones.
+        // The planner puts their body in place of the call, so the plan of a
+        // query that calls them shows the text function and the cast.
+        let plan = Spi::connect_mut(|client| {
+            client
+                .update(
+                    "EXPLAIN (VERBOSE, COSTS OFF) \
+                     SELECT cardano.tx_decode(b), cardano.tx_decode(b, false), \
+                            cardano.tx_output(b, 0), cardano.tx_output(b, 0, false) \
+                     FROM (VALUES ('\\x00'::bytea), ('\\x01'::bytea)) AS t (b)",
+                    None,
+                    &[],
+                )
+                .expect("EXPLAIN failed")
+                .map(|row| row.get::<String>(1).unwrap().unwrap())
+                .collect::<Vec<_>>()
+                .join("\n")
+        });
+        for text_function in ["cardano.tx_decode_text(", "cardano.tx_output_text("] {
+            assert_eq!(plan.matches(text_function).count(), 2, "{text_function} in the plan:\n{plan}");
+        }
+        assert_eq!(plan.matches("::jsonb").count(), 4, "casts in the plan:\n{plan}");
+        assert!(!plan.contains("tx_decode("), "tx_decode is not inlined:\n{plan}");
+        assert!(!plan.contains("tx_output("), "tx_output is not inlined:\n{plan}");
+    }
+
+    #[pg_test]
     fn test_tx_decode_error() {
         assert!(spi_get_bool(&format!(
             "SELECT cardano.tx_decode_error('\\x{SHELLEY_TX}'::bytea) IS NULL"
@@ -1138,7 +1222,14 @@ mod tests {
     fn test_tx_strict_null_propagation() {
         assert!(spi_get_bool("SELECT cardano.tx_decode(NULL::bytea) IS NULL"));
         assert!(spi_get_bool("SELECT cardano.tx_decode(NULL::bytea, true) IS NULL"));
+        assert!(spi_get_bool("SELECT cardano.tx_decode('\\x00'::bytea, NULL::boolean) IS NULL"));
+        assert!(spi_get_bool("SELECT cardano.tx_decode_text(NULL::bytea) IS NULL"));
+        assert!(spi_get_bool("SELECT cardano.tx_decode_text(NULL::bytea, true) IS NULL"));
         assert!(spi_get_bool("SELECT cardano.tx_output(NULL::bytea, 0) IS NULL"));
+        assert!(spi_get_bool("SELECT cardano.tx_output(NULL::bytea, 0, true) IS NULL"));
+        assert!(spi_get_bool("SELECT cardano.tx_output('\\x00'::bytea, NULL::integer) IS NULL"));
+        assert!(spi_get_bool("SELECT cardano.tx_output_text(NULL::bytea, 0) IS NULL"));
+        assert!(spi_get_bool("SELECT cardano.tx_output_text(NULL::bytea, 0, true) IS NULL"));
         assert!(spi_get_bool("SELECT cardano.tx_hash(NULL::bytea) IS NULL"));
         assert!(spi_get_bool("SELECT cardano.tx_decode_error(NULL::bytea) IS NULL"));
     }

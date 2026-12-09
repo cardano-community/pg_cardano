@@ -297,6 +297,8 @@ No era has to be given: the decoder tells the eras apart by the shape of the dat
 |---|---|
 | `cardano.tx_decode(tx_cbor bytea [, include_bytes boolean])` | The transaction as `jsonb` |
 | `cardano.tx_output(tx_cbor bytea, index integer [, include_bytes boolean])` | One output as `jsonb`, or NULL if there is none at that index |
+| `cardano.tx_decode_text(tx_cbor bytea [, include_bytes boolean])` | The transaction as JSON `text` |
+| `cardano.tx_output_text(tx_cbor bytea, index integer [, include_bytes boolean])` | One output as JSON `text`, or NULL if there is none at that index |
 | `cardano.tx_hash(tx_cbor bytea)` | The transaction id as `bytea` |
 | `cardano.tx_decode_error(tx_cbor bytea)` | Why the bytes cannot be decoded, or NULL if they can |
 
@@ -370,6 +372,13 @@ SELECT cardano.tx_decode(tx_cbor.bytes, false) FROM tx_cbor WHERE tx_id = 1234;
   The index after the last output is the collateral return, which is where the ledger places it when a transaction fails script validation.
 ```sql
 SELECT cardano.tx_output(tx_cbor.bytes, 0)->>'address' FROM tx_cbor WHERE tx_id = 1234;
+```
+
+- **Get the JSON as text:**
+  `tx_decode` and `tx_output` are `tx_decode_text` and `tx_output_text` with the result cast to `jsonb`. That cast is more than half of their time, so use the text functions when the JSON is only passed on, to a client or into a `json` column.
+  The text is as the decoder writes it: the fields are in the decoder's order, not sorted, and there are no spaces between them.
+```sql
+SELECT cardano.tx_decode_text(tx_cbor.bytes) FROM tx_cbor WHERE tx_id = 1234;
 ```
 
 - **Compute a transaction id:**
