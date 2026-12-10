@@ -121,6 +121,10 @@ jobs:
             bash ./scripts/build.sh
           fi
 
+      - name: Run transaction decoder tests
+        run: |
+          cargo test --locked -p cardano-tx-decoder
+
       - name: Run compatibility tests (pg15..pg19)
         shell: bash
         run: |

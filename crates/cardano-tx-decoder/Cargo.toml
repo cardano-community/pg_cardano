@@ -1,0 +1,17 @@
+[package]
+name = "cardano-tx-decoder"
+version = "0.1.0"
+edition = "2024"
+description = "Era-independent decoder for Cardano transaction CBOR, from Byron to Dijkstra"
+license = "MIT"
+publish = false
+
+[dependencies]
+bech32 = "0.12.0"
+blake2 = "0.11.0"
+bs58 = "0.5.1"
+itoa = "1"
+
+[dev-dependencies]
+serde = "1.0"
+serde_json = { version = "1.0", features = ["arbitrary_precision", "unbounded_depth"] }

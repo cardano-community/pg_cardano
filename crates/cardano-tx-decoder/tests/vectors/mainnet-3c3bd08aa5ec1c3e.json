@@ -1,0 +1,49 @@
+{
+ "network": "mainnet",
+ "tx_hash": "3c3bd08aa5ec1c3e7e853594476549c9221444f65ea87e96f183ce9046156c57",
+ "structures": [
+  "address:addr1q",
+  "body:invalid_hereafter",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (26 fields compared, all equal)",
+ "cbor": "83a40081825820823d91f4f6412b87682876b62b4dc7aee6261438c5e3e4381c2759fac71cebfb000181825839016b3217fd8d5e8f2ab05449d5ea91228ccf59b660c6783167a70c89276c67f106c8f725f154b0d268983196102e66baa17b63f5f86e016ec61a0049b330021a00029810031a015989f2a10081825820ccd4e739f02f4b8cdedb9ab54032abb755b2725bc73937d203bd8018b717ee6258403045fba51b251625c317c8efc2870ffc50f1f5d12e0300b1319bf22c4e6152ee8276751d94f40c06005130cec30106c58fa3bd3023fe8c2ceac0e307648e430bf6",
+ "expected": {
+  "hash": "3c3bd08aa5ec1c3e7e853594476549c9221444f65ea87e96f183ce9046156c57",
+  "size": 224,
+  "inputs": [
+   {
+    "tx_hash": "823d91f4f6412b87682876b62b4dc7aee6261438c5e3e4381c2759fac71cebfb",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1q94ny9la340g724s23yat653y2xv7kdkvrr8svt85uxgjfmvvlcsdj8hyhc4fvxjdzvrr9ss9ent4gtmv06lsmspdmrqv824zu",
+    "address_hex": "016b3217fd8d5e8f2ab05449d5ea91228ccf59b660c6783167a70c89276c67f106c8f725f154b0d268983196102e66baa17b63f5f86e016ec6",
+    "payment_credential": {
+     "type": "key",
+     "hash": "6b3217fd8d5e8f2ab05449d5ea91228ccf59b660c6783167a70c8927"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "6c67f106c8f725f154b0d268983196102e66baa17b63f5f86e016ec6"
+    },
+    "stake_address": "stake1u9kx0ugxermjtu25krfx3xp3jcgzue4659ak8a0cdcqka3sf5egxq",
+    "value": "4830000"
+   }
+  ],
+  "fee": "170000",
+  "invalid_hereafter": "22645234",
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "f21b06958688765dc23b6000b0cbcf8462ebd329e827584d3d66b362",
+     "vkey": "ccd4e739f02f4b8cdedb9ab54032abb755b2725bc73937d203bd8018b717ee62",
+     "signature": "3045fba51b251625c317c8efc2870ffc50f1f5d12e0300b1319bf22c4e6152ee8276751d94f40c06005130cec30106c58fa3bd3023fe8c2ceac0e307648e430b"
+    }
+   ]
+  }
+ }
+}

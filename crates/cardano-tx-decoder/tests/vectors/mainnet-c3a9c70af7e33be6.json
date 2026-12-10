@@ -1,0 +1,119 @@
+{
+ "network": "mainnet",
+ "tx_hash": "c3a9c70af7e33be610051b284b2f72dc0c56de8fa8c24f1248e477308c3545e7",
+ "structures": [
+  "address:addr1q",
+  "cert:pool_registration",
+  "cert:stake_vote_registration_delegation",
+  "relay:single_host_name",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (38 fields compared, all equal)",
+ "cbor": "84a400d9010281825820196902efcbb0a4dbc2b992fa47aa87871c51096da8d2480e8e634cb5492e1903000181825839010289510f9bbd9f36a9b8ac599f2a8ba4a49f211b153f6b30c9721f0c7d250aa4bee1e3b53c4109335ea870e84d9e7fd3c0c74cbd035df5d21a05b26f26021a0003488904d90102828a03581cc8b7396f854ba3a4ac23c0aeebb00dd3e04ee3e10fab6cf1e49786b25820af8fbdba6436deea4424f5de45616fa4ad1d3a65c7a0185383da9fcc55b20bda1b0000002e90edd0001a0a21fe80d81e820001581de17d250aa4bee1e3b53c4109335ea870e84d9e7fd3c0c74cbd035df5d2d9010282581c7d250aa4bee1e3b53c4109335ea870e84d9e7fd3c0c74cbd035df5d2581cd75d0cc241bd5bece30e0e1d06e40464864d2b1db537a01985c8c327828301190bb96f72656c6179312e63726963682e696f8301190bb96f72656c6179322e63726963682e696f82783e68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f43727970746f52696368426c6f672f702f6d61696e2f6d2e6a736f6e58209f5f3baef0a4b838995f0f1051836fef2637845893437bd7c5f541218ae45c84850d8200581cd75d0cc241bd5bece30e0e1d06e40464864d2b1db537a01985c8c327581cc8b7396f854ba3a4ac23c0aeebb00dd3e04ee3e10fab6cf1e49786b28200581c6d3aea284efb27458f9b3a5c361ac3048bc18cd05a89a88ed819a3d41a001e8480a100d901028482582043bbbd11ccf87426a330a6893039c01fb1bb817bce879356ae7eff673e9371a75840498a360e46e0444373a91643fd060f10d05127fe1a6a33c2df0355db2faffc9d69ac707334314ae4d20bbf8ec19828ca9689649f990c474b29578e6a94ae5702825820c4e3d159b9b9a4caefaada52d209356ac546eb4f46d491d5a34becdb5ebc7eb75840281f023bc1f9e6267228a4bbe7a69622414b7358f007331c094914da5b10ae4874933c9683fd1ba0bbabcdabeca93bd423cb19f2f8eb3079634cfbca7f502c00825820aaf4c453d2671b4e6cf1358b9c303eb1e8ebd3303b59ed960b913fbc6b1d41a15840ef6fad1f2aaea0a00f5a7a543dff19a6b5721f05df1a92642df2f90996bc7ee467e5dae281c318b51028a772e5bc5f9b22fca2952f0fc838d928e45dd2261c0b825820ab8c9f3ff9309e2286fb94a3d39ab54dd5afc2231f8ab0f0b508c85d8a8cdfff584085e1d62bd59550261b659da66f5f554eacb8eb3788d4df1a91f1fe364d8e41752931154d6227bf8ae7d175fd0b5b6abb68d96f6bd966812fc2e5af9064e1cd08f5f6",
+ "expected": {
+  "hash": "c3a9c70af7e33be610051b284b2f72dc0c56de8fa8c24f1248e477308c3545e7",
+  "size": 956,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "196902efcbb0a4dbc2b992fa47aa87871c51096da8d2480e8e634cb5492e1903",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1qypgj5g0nw7e7d4fhzk9n8e23wj2f8eprv2n76ese9ep7rray592f0hpuw6ncsgfxd02su8gfk08l57qcaxt6q6a7hfqy6j57s",
+    "address_hex": "010289510f9bbd9f36a9b8ac599f2a8ba4a49f211b153f6b30c9721f0c7d250aa4bee1e3b53c4109335ea870e84d9e7fd3c0c74cbd035df5d2",
+    "payment_credential": {
+     "type": "key",
+     "hash": "0289510f9bbd9f36a9b8ac599f2a8ba4a49f211b153f6b30c9721f0c"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "7d250aa4bee1e3b53c4109335ea870e84d9e7fd3c0c74cbd035df5d2"
+    },
+    "stake_address": "stake1u97j2z4yhms78dfugyynxh4gwr5ym8nl60qvwn9aqdwlt5s7ckgfy",
+    "value": "95579942"
+   }
+  ],
+  "fee": "215177",
+  "certificates": [
+   {
+    "index": 0,
+    "type": "pool_registration",
+    "pool_id": "pool1ezmnjmu9fw36ftprczhwhvqd60syaclpp74keu0yj7rty7r3dna",
+    "pool_id_hex": "c8b7396f854ba3a4ac23c0aeebb00dd3e04ee3e10fab6cf1e49786b2",
+    "vrf_key_hash": "af8fbdba6436deea4424f5de45616fa4ad1d3a65c7a0185383da9fcc55b20bda",
+    "pledge": "200000000000",
+    "cost": "170000000",
+    "margin": {
+     "numerator": 0,
+     "denominator": 1
+    },
+    "reward_account": "stake1u97j2z4yhms78dfugyynxh4gwr5ym8nl60qvwn9aqdwlt5s7ckgfy",
+    "reward_account_hex": "e17d250aa4bee1e3b53c4109335ea870e84d9e7fd3c0c74cbd035df5d2",
+    "owners": [
+     "7d250aa4bee1e3b53c4109335ea870e84d9e7fd3c0c74cbd035df5d2",
+     "d75d0cc241bd5bece30e0e1d06e40464864d2b1db537a01985c8c327"
+    ],
+    "relays": [
+     {
+      "type": "single_host_name",
+      "port": 3001,
+      "dns_name": "relay1.crich.io"
+     },
+     {
+      "type": "single_host_name",
+      "port": 3001,
+      "dns_name": "relay2.crich.io"
+     }
+    ],
+    "metadata": {
+     "url": "https://raw.githubusercontent.com/CryptoRichBlog/p/main/m.json",
+     "hash": "9f5f3baef0a4b838995f0f1051836fef2637845893437bd7c5f541218ae45c84"
+    }
+   },
+   {
+    "index": 1,
+    "type": "stake_vote_registration_delegation",
+    "stake_credential": {
+     "type": "key",
+     "hash": "d75d0cc241bd5bece30e0e1d06e40464864d2b1db537a01985c8c327"
+    },
+    "pool_id": "pool1ezmnjmu9fw36ftprczhwhvqd60syaclpp74keu0yj7rty7r3dna",
+    "pool_id_hex": "c8b7396f854ba3a4ac23c0aeebb00dd3e04ee3e10fab6cf1e49786b2",
+    "drep": {
+     "type": "key",
+     "hash": "6d3aea284efb27458f9b3a5c361ac3048bc18cd05a89a88ed819a3d4",
+     "id": "drep1yfkn463gfmajw3v0nva9cds6cvzghsvv6pdgn2ywmqv684q9u7ph4"
+    },
+    "deposit": "2000000"
+   }
+  ],
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "0289510f9bbd9f36a9b8ac599f2a8ba4a49f211b153f6b30c9721f0c",
+     "vkey": "43bbbd11ccf87426a330a6893039c01fb1bb817bce879356ae7eff673e9371a7",
+     "signature": "498a360e46e0444373a91643fd060f10d05127fe1a6a33c2df0355db2faffc9d69ac707334314ae4d20bbf8ec19828ca9689649f990c474b29578e6a94ae5702"
+    },
+    {
+     "key_hash": "7d250aa4bee1e3b53c4109335ea870e84d9e7fd3c0c74cbd035df5d2",
+     "vkey": "c4e3d159b9b9a4caefaada52d209356ac546eb4f46d491d5a34becdb5ebc7eb7",
+     "signature": "281f023bc1f9e6267228a4bbe7a69622414b7358f007331c094914da5b10ae4874933c9683fd1ba0bbabcdabeca93bd423cb19f2f8eb3079634cfbca7f502c00"
+    },
+    {
+     "key_hash": "c8b7396f854ba3a4ac23c0aeebb00dd3e04ee3e10fab6cf1e49786b2",
+     "vkey": "aaf4c453d2671b4e6cf1358b9c303eb1e8ebd3303b59ed960b913fbc6b1d41a1",
+     "signature": "ef6fad1f2aaea0a00f5a7a543dff19a6b5721f05df1a92642df2f90996bc7ee467e5dae281c318b51028a772e5bc5f9b22fca2952f0fc838d928e45dd2261c0b"
+    },
+    {
+     "key_hash": "d75d0cc241bd5bece30e0e1d06e40464864d2b1db537a01985c8c327",
+     "vkey": "ab8c9f3ff9309e2286fb94a3d39ab54dd5afc2231f8ab0f0b508c85d8a8cdfff",
+     "signature": "85e1d62bd59550261b659da66f5f554eacb8eb3788d4df1a91f1fe364d8e41752931154d6227bf8ae7d175fd0b5b6abb68d96f6bd966812fc2e5af9064e1cd08"
+    }
+   ]
+  }
+ }
+}

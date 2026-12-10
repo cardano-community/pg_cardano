@@ -16,6 +16,7 @@
     * [Bech32 Encoding and Decoding](#bech32-encoding-and-decoding)
     * [CBOR Encoding and Decoding (simple)](#cbor-encoding-and-decoding-simple)
     * [CBOR Encoding and Decoding (extended)](#cbor-encoding-and-decoding-extended)
+    * [Transaction Decoding](#transaction-decoding)
     * [Blake2b Hashing](#blake2b-hashing)
     * [Ed25519 Signing and Verification](#ed25519-signing-and-verification)
     * [dRep View ID Builders](#drep-view-id-builders)
@@ -285,6 +286,124 @@ SELECT cardano.cbor_decode_jsonb_ext('\xa3636164616b697320616d617a696e6721656279
 SELECT cardano.cbor_encode_jsonb_ext(' {"type": "map", "value": [{"key": {"type": "string", "value": "ada"}, "val": {"type": "string", "value": "is amazing!"}}, {"key": {"type": "string", "value": "bytes"}, "val": {"type": "bytes", "value": "deadbeef"}}, {"key": {"type": "string", "value": "version"}, "val": {"type": "float", "value": "1"}}]}');
 -- Returns '\xa3636164616b697320616d617a696e672165627974657344deadbeef6776657273696f6ef93c00'
 ```
+---
+### **Transaction Decoding**
+
+Decode a whole transaction from its CBOR into JSONB, for every era from Byron to Dijkstra.
+The input is a transaction as `cardano-db-sync` stores it in `tx_cbor.bytes`, or as a node accepts it.
+No era has to be given: the decoder tells the eras apart by the shape of the data.
+
+| Function | Returns |
+|---|---|
+| `cardano.tx_decode(tx_cbor bytea [, include_bytes boolean])` | The transaction as `jsonb` |
+| `cardano.tx_output(tx_cbor bytea, index integer [, include_bytes boolean])` | One output as `jsonb`, or NULL if there is none at that index |
+| `cardano.tx_decode_text(tx_cbor bytea [, include_bytes boolean])` | The transaction as JSON `text` |
+| `cardano.tx_output_text(tx_cbor bytea, index integer [, include_bytes boolean])` | One output as JSON `text`, or NULL if there is none at that index |
+| `cardano.tx_hash(tx_cbor bytea)` | The transaction id as `bytea` |
+| `cardano.tx_decode_error(tx_cbor bytea)` | Why the bytes cannot be decoded, or NULL if they can |
+
+- **Decode a transaction:**
+  Addresses, pool ids, DRep ids and asset fingerprints come in their text form next to their bytes.
+  Lovelace amounts, token quantities and slot bounds are strings, so that no client rounds them; other integers are JSON numbers.
+  A field the transaction does not have is left out.
+  >Please note that **_JSONB sorts its fields_** for internal optimizations.
+```sql
+SELECT jsonb_pretty(cardano.tx_decode('\x83a4008182582002841fa6edbde9b2abe5142e05cee10e962c30314acc51047ad210524eb367490e018182583901cc18a7f5ae47a15b2bff9d9b79fcda292683c99657d41d3f30b56fddc16dbe4a9f71c312ae15003f778b3ba87ffd4b05ac9a2046178ad4e51a13100bba021a0002b839031a05f5e100a1008182582011d2b3062d97b0d41636ed3c1821dc2b141690023175eb94cfe8e57fd3147d0d5840070c9d002fd7ec53df3db2f754768844bb01ecfe423f3863a0144ba83e6a11ebc55365ff53124132570b96c4c125e55493088c1c0e0a84ea2359f6995ffc780cf6'));
+/* Returns
+{
+    "fee": "178233",
+    "hash": "76ca217abe3cd29d6486a587cc366320d3499f5783c538b8c0a661b8b093b422",
+    "size": 224,
+    "inputs": [
+        {
+            "index": 14,
+            "tx_hash": "02841fa6edbde9b2abe5142e05cee10e962c30314acc51047ad210524eb36749"
+        }
+    ],
+    "outputs": [
+        {
+            "index": 0,
+            "value": "319818682",
+            "address": "addr1q8xp3fl44er6zketl7wek70umg5jdq7fjetag8flxz6klhwpdkly48m3cvf2u9gq8amckwag0l75kpdvngsyv9u26njswfy0k6",
+            "address_hex": "01cc18a7f5ae47a15b2bff9d9b79fcda292683c99657d41d3f30b56fddc16dbe4a9f71c312ae15003f778b3ba87ffd4b05ac9a2046178ad4e5",
+            "stake_address": "stake1u8qkm0j2nacuxy4wz5qr7aut8w58ll2tqkkf5gzxz79dfeg8kj4wn",
+            "stake_credential": {
+                "hash": "c16dbe4a9f71c312ae15003f778b3ba87ffd4b05ac9a2046178ad4e5",
+                "type": "key"
+            },
+            "payment_credential": {
+                "hash": "cc18a7f5ae47a15b2bff9d9b79fcda292683c99657d41d3f30b56fdd",
+                "type": "key"
+            }
+        }
+    ],
+    "witnesses": {
+        "vkey_witnesses": [
+            {
+                "vkey": "11d2b3062d97b0d41636ed3c1821dc2b141690023175eb94cfe8e57fd3147d0d",
+                "key_hash": "6f552c18cd153e39cad53868a774ccb983349d7ed986fe3859154ba5",
+                "signature": "070c9d002fd7ec53df3db2f754768844bb01ecfe423f3863a0144ba83e6a11ebc55365ff53124132570b96c4c125e55493088c1c0e0a84ea2359f6995ffc780c"
+            }
+        ]
+    },
+    "invalid_hereafter": "100000000"
+}
+*/
+```
+  All fields are described in the [transaction JSON reference](crates/cardano-tx-decoder/README.md#json-reference).
+
+- **Decode transactions from db-sync:**
+  With `tx_cbor` enabled in the db-sync configuration, a transaction can be read without joining the tables db-sync derives from it.
+```sql
+SELECT cardano.tx_decode(tx_cbor.bytes)
+FROM tx
+  INNER JOIN tx_cbor ON tx_cbor.tx_id = tx.id
+WHERE tx.hash = '\x76ca217abe3cd29d6486a587cc366320d3499f5783c538b8c0a661b8b093b422';
+```
+
+- **Leave out raw bytes:**
+  Scripts, datums and redeemers are returned with their hash, their decoded form and their bytes. Pass `false` as the second argument to leave the bytes out.
+```sql
+SELECT cardano.tx_decode(tx_cbor.bytes, false) FROM tx_cbor WHERE tx_id = 1234;
+```
+
+- **Decode one output:**
+  An input only names the output it spends. `tx_output` reads that output from the transaction that created it, in the same form it has in `tx_decode`.
+  The index after the last output is the collateral return, which is where the ledger places it when a transaction fails script validation.
+```sql
+SELECT cardano.tx_output(tx_cbor.bytes, 0)->>'address' FROM tx_cbor WHERE tx_id = 1234;
+```
+
+- **Get the JSON as text:**
+  `tx_decode` and `tx_output` are `tx_decode_text` and `tx_output_text` with the result cast to `jsonb`. That cast is more than half of their time, so use the text functions when the JSON is only passed on, to a client or into a `json` column.
+  The text is as the decoder writes it: the fields are in the decoder's order, not sorted, and there are no spaces between them.
+```sql
+SELECT cardano.tx_decode_text(tx_cbor.bytes) FROM tx_cbor WHERE tx_id = 1234;
+```
+
+- **Compute a transaction id:**
+```sql
+SELECT cardano.tx_hash('\x83a4008182582002841fa6edbde9b2abe5142e05cee10e962c30314acc51047ad210524eb367490e018182583901cc18a7f5ae47a15b2bff9d9b79fcda292683c99657d41d3f30b56fddc16dbe4a9f71c312ae15003f778b3ba87ffd4b05ac9a2046178ad4e51a13100bba021a0002b839031a05f5e100a1008182582011d2b3062d97b0d41636ed3c1821dc2b141690023175eb94cfe8e57fd3147d0d5840070c9d002fd7ec53df3db2f754768844bb01ecfe423f3863a0144ba83e6a11ebc55365ff53124132570b96c4c125e55493088c1c0e0a84ea2359f6995ffc780cf6');
+-- Returns '\x76ca217abe3cd29d6486a587cc366320d3499f5783c538b8c0a661b8b093b422'
+```
+
+- **Find transactions that cannot be decoded:**
+  `tx_decode` raises an error for bytes that are not a transaction. To check many rows without stopping at the first failure, use `tx_decode_error`, which returns the reason as text.
+```sql
+SELECT tx_id, cardano.tx_decode_error(bytes) AS error
+FROM tx_cbor
+WHERE cardano.tx_decode_error(bytes) IS NOT NULL;
+```
+
+Things to know:
+- The validity flag (`is_valid`) is only present when the stored bytes carry it. db-sync stores Dijkstra transactions without it, so for those take it from `tx.valid_contract`.
+- Plutus data, metadata and native scripts are read 1,024 levels deep. What is nested deeper is returned as `{"cbor": "<hex>"}`, which keeps the JSON within what PostgreSQL parses into `jsonb`. Nothing on mainnet is nested deeper; on preprod and preview only transactions made to test the limits are. Hashes are not affected.
+- In metadata, a list or map used as a map key is written as its own JSON text. Four such keys inside one another are written out; a fifth is returned as raw CBOR.
+- The NUL character is removed from text, because PostgreSQL cannot store it in `jsonb`.
+- Old transactions that the ledger read differently from how they are written are returned as the ledger read them, which is also how `cardano-db-sync` stores them: an input written twice is listed once, a map key written twice has its last value, an asset with quantity zero is left out, and an address is given as the ledger keeps it (with the original bytes in `address_as_written` when they differ). The [decoder's README](crates/cardano-tx-decoder/README.md#where-the-output-follows-the-ledger) has the full list.
+- A transaction with `"is_valid": false` failed phase-2 validation. It is returned as written, but on the chain it only spent its collateral inputs and created its collateral return.
+- A field or certificate type that a later protocol version adds is returned as raw CBOR under `unknown_fields` or with `"type": "unknown"`, not refused.
+
 ---
 ### **Blake2b Hashing**
 Hash data using the Blake2b algorithm with a specified output length (between 1 and 64 bytes).

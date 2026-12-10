@@ -1,0 +1,78 @@
+{
+ "network": "preprod",
+ "tx_hash": "3e429c613e0abf93363896fd00784d32578d0323f8fa89b0fd3d8173cddfc42a",
+ "structures": [
+  "metadata_with_nul",
+  "address:addr_t",
+  "aux:metadata",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "db-sync's tables on preprod, read through Koios tx_info (45 checks, all equal). A metadata string holds a NUL character, which db-sync cannot store as JSON. That label was compared only for being present.",
+ "cbor": "84a400d9010281825820e7f625d0f05260b6cb301708b232b9f5efcde2844ba49d3eff85b416363f389302018282583900aaba6576ee21e426bb0fae699f474f6dd1753ed4fbb34014ddee3c2f3ab5e7d802bc617b92feb06119c447350a5561136cca8608328824e01a01312d0082583900d0bdb3d0a2cf68b0482efb10ccbcbed4d69f03382d8ae50fd35417538b510dcab91bc7373989b3443ee4f060eb3ea53f3373b5e4a6f5d7d91a025fba13021a00029fed075820245b7ac245d0e335165384c9e6494490711606b52d738e4720827d14b6debd88a100d9010281825820ad1786ed87234e4d6f81c18fc07afa75786d1ab34b6a2ce564b1a3f8e71aa4755840b87d028c00965568b29aeb2be70201fc9437488234dcc6055b5a360454f06340c6eba7ae23ccec76abe81d10ec92eb7696799b2b57f87006120644874e60e40af5a1191ad4a5617462747361616672656e616d6561636e776f6a616b732d73322d74657374616e685753544553543036626e6d63010203",
+ "expected": {
+  "hash": "3e429c613e0abf93363896fd00784d32578d0323f8fa89b0fd3d8173cddfc42a",
+  "size": 378,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "e7f625d0f05260b6cb301708b232b9f5efcde2844ba49d3eff85b416363f3893",
+    "index": 2
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr_test1qz4t5etkacs7gf4mp7hxn868fakazaf76namxsq5mhhrcte6khnasq4uv9ae9l4svyvug3e4pf2kzymve2rqsv5gynsqp607lk",
+    "address_hex": "00aaba6576ee21e426bb0fae699f474f6dd1753ed4fbb34014ddee3c2f3ab5e7d802bc617b92feb06119c447350a5561136cca8608328824e0",
+    "payment_credential": {
+     "type": "key",
+     "hash": "aaba6576ee21e426bb0fae699f474f6dd1753ed4fbb34014ddee3c2f"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "3ab5e7d802bc617b92feb06119c447350a5561136cca8608328824e0"
+    },
+    "stake_address": "stake_test1uqatte7cq27xz7ujl6cxzxwygu6s54tpzdkv4psgx2yzfcqc9xe5c",
+    "value": "20000000"
+   },
+   {
+    "index": 1,
+    "address": "addr_test1qrgtmv7s5t8k3vzg9ma3pn9uhm2dd8cr8qkc4eg06d2pw5ut2yxu4wgmcumnnzdngslwfurqavl220enww67ffh46lvs4mufr4",
+    "address_hex": "00d0bdb3d0a2cf68b0482efb10ccbcbed4d69f03382d8ae50fd35417538b510dcab91bc7373989b3443ee4f060eb3ea53f3373b5e4a6f5d7d9",
+    "payment_credential": {
+     "type": "key",
+     "hash": "d0bdb3d0a2cf68b0482efb10ccbcbed4d69f03382d8ae50fd3541753"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "8b510dcab91bc7373989b3443ee4f060eb3ea53f3373b5e4a6f5d7d9"
+    },
+    "stake_address": "stake_test1uz94zrw2hyduwdee3xe5g0hy7pswk0498ueh8d0y5m6a0kg8gttf4",
+    "value": "39827987"
+   }
+  ],
+  "fee": "172013",
+  "auxiliary_data_hash": "245b7ac245d0e335165384c9e6494490711606b52d738e4720827d14b6debd88",
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "d0bdb3d0a2cf68b0482efb10ccbcbed4d69f03382d8ae50fd3541753",
+     "vkey": "ad1786ed87234e4d6f81c18fc07afa75786d1ab34b6a2ce564b1a3f8e71aa475",
+     "signature": "b87d028c00965568b29aeb2be70201fc9437488234dcc6055b5a360454f06340c6eba7ae23ccec76abe81d10ec92eb7696799b2b57f87006120644874e60e40a"
+    }
+   ]
+  },
+  "auxiliary_data": {
+   "hash": "245b7ac245d0e335165384c9e6494490711606b52d738e4720827d14b6debd88",
+   "metadata": {
+    "6868": {
+     "t": "ts",
+     "a": "rename",
+     "c": "wojaks-s2-test",
+     "n": "WSTEST06",
+     "nm": "\u0001\u0002\u0003"
+    }
+   }
+  }
+ }
+}

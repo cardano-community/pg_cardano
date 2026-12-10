@@ -1,0 +1,48 @@
+{
+ "network": "mainnet",
+ "tx_hash": "3b73c282fe4de965794fb3b52ed715fca245d47a9c596beedcd6610847f491d3",
+ "structures": [
+  "address:addr1q",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (26 fields compared, all equal)",
+ "cbor": "84a3008182582057b48acd39b71e16fd823277196db607f3ab37654b20b881399842f3023442fa000181825839015850b7865a4542a73c7c41f87118ae4946b8d897be02faad726e7e7af8ff6b81e07060bdaaf04e624624e8b95e848754b72486f4ef01bd5d1a86ae7ad7021a00028499a1008182582051876b27f05abffd7014a51157c4a2215672de52eeb25be2514bf41691fd49685840b2326df64e877759b2f50f9348602d790314064ee13a5ab214d33989911164928f3ac0d237555b64e3314a17287704733ebf870c66329774547bacba46d1ad02f5f6",
+ "expected": {
+  "hash": "3b73c282fe4de965794fb3b52ed715fca245d47a9c596beedcd6610847f491d3",
+  "size": 219,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "57b48acd39b71e16fd823277196db607f3ab37654b20b881399842f3023442fa",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1q9v9pduxtfz59feu03qlsugc4ey5dwxcj7lq974dwfh8u7hcla4crcrsvz764uzwvfrzf69et6zgw49hyjr0fmcph4ws73ezh6",
+    "address_hex": "015850b7865a4542a73c7c41f87118ae4946b8d897be02faad726e7e7af8ff6b81e07060bdaaf04e624624e8b95e848754b72486f4ef01bd5d",
+    "payment_credential": {
+     "type": "key",
+     "hash": "5850b7865a4542a73c7c41f87118ae4946b8d897be02faad726e7e7a"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "f8ff6b81e07060bdaaf04e624624e8b95e848754b72486f4ef01bd5d"
+    },
+    "stake_address": "stake1u8u076upupcxp0d27p8xy33yazu4apy82jmjfph5auqm6hg7yapa3",
+    "value": "2259581655"
+   }
+  ],
+  "fee": "165017",
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "5850b7865a4542a73c7c41f87118ae4946b8d897be02faad726e7e7a",
+     "vkey": "51876b27f05abffd7014a51157c4a2215672de52eeb25be2514bf41691fd4968",
+     "signature": "b2326df64e877759b2f50f9348602d790314064ee13a5ab214d33989911164928f3ac0d237555b64e3314a17287704733ebf870c66329774547bacba46d1ad02"
+    }
+   ]
+  }
+ }
+}

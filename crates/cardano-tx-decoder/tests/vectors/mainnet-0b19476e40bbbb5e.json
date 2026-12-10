@@ -1,0 +1,69 @@
+{
+ "network": "mainnet",
+ "tx_hash": "0b19476e40bbbb5e1e8ce153523762e2b6859e7ecacbaf06eae0ee6a447e79b9",
+ "structures": [
+  "action:hard_fork_initiation",
+  "address:addr1v",
+  "body:proposal_procedures",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (26 fields compared, all equal)",
+ "cbor": "84a400d901028282582041bfdf1ed20d0d8b89de2308dc8136180b70d199625bfb7a76a6a79f3fe9f46600825820fff0df644d328a5367212f45bab59060bde3c4091dc96c723062896fd619731400018182581d619de6194b5f8c5c5547f3735f7d1e53b83c15134abe89de232fd162e71a000daad6021a0002ce5514d9010281841b000000174876e800581de111ce01cd0e4dbba24d7f99d3516ae9229f0199ed4b9315fe4693b64b8301f6820a0082787968747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f496e746572736563744d424f2f676f7665726e616e63652d616374696f6e732f726566732f68656164732f6d61696e2f6d61696e6e65742f323032342d31302d33302d686631302f6d657461646174612e6a736f6e6c6458208a1bd37caa6b914a8b569adb63a0f41d8f159c110dc5c8409118a3f087fffb43a100d90102818258204875efa51fa3649240cc150cca73f8ec7f48123a6e22995cfd2041b6dbac4fad584020f2c90cf2be5db78b75ed8e6af9ef1e3d03691147e21729d00d2522e37dbf19c6a11e05f2af75960f2f4aa57c33e30cc277a622060301a1b00b180fd4d4520df5f6",
+ "expected": {
+  "hash": "0b19476e40bbbb5e1e8ce153523762e2b6859e7ecacbaf06eae0ee6a447e79b9",
+  "size": 443,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "41bfdf1ed20d0d8b89de2308dc8136180b70d199625bfb7a76a6a79f3fe9f466",
+    "index": 0
+   },
+   {
+    "tx_hash": "fff0df644d328a5367212f45bab59060bde3c4091dc96c723062896fd6197314",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1vxw7vx2tt7x9c4287de47lg72wurc9gnf2lgnh3r9lgk9ecrq93wg",
+    "address_hex": "619de6194b5f8c5c5547f3735f7d1e53b83c15134abe89de232fd162e7",
+    "payment_credential": {
+     "type": "key",
+     "hash": "9de6194b5f8c5c5547f3735f7d1e53b83c15134abe89de232fd162e7"
+    },
+    "value": "895702"
+   }
+  ],
+  "fee": "183893",
+  "proposal_procedures": [
+   {
+    "index": 0,
+    "deposit": "100000000000",
+    "reward_account": "stake1uyguuqwdpexmhgjd07vax5t2ay3f7qvea49ex907g6fmvjclq6l03",
+    "reward_account_hex": "e111ce01cd0e4dbba24d7f99d3516ae9229f0199ed4b9315fe4693b64b",
+    "anchor": {
+     "url": "https://raw.githubusercontent.com/IntersectMBO/governance-actions/refs/heads/main/mainnet/2024-10-30-hf10/metadata.jsonld",
+     "data_hash": "8a1bd37caa6b914a8b569adb63a0f41d8f159c110dc5c8409118a3f087fffb43"
+    },
+    "action": {
+     "type": "hard_fork_initiation",
+     "previous_action": null,
+     "protocol_version": {
+      "major": 10,
+      "minor": 0
+     }
+    }
+   }
+  ],
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "9de6194b5f8c5c5547f3735f7d1e53b83c15134abe89de232fd162e7",
+     "vkey": "4875efa51fa3649240cc150cca73f8ec7f48123a6e22995cfd2041b6dbac4fad",
+     "signature": "20f2c90cf2be5db78b75ed8e6af9ef1e3d03691147e21729d00d2522e37dbf19c6a11e05f2af75960f2f4aa57c33e30cc277a622060301a1b00b180fd4d4520d"
+    }
+   ]
+  }
+ }
+}

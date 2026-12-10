@@ -1,0 +1,50 @@
+{
+ "network": "mainnet",
+ "tx_hash": "4ab0d1edbf951ad383765a2636d057f8b412f2d34287d81603feea396af34204",
+ "structures": [
+  "body:invalid_hereafter",
+  "cert:stake_delegation",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (19 fields compared, all equal)",
+ "cbor": "83a500818258208d2a4ed115fa799e96372abb50064f37b808d7050c4703c5284b5fb59addb83a010180021a000f4240031a012b6481048183028200581c268525e9cd434458ee87607a07925aea08d83393ae03725ead02c996581cfbc3b43604dedb35f09d9d61391ce03cf65e9b3b7653ca1376e0150da1008282582043543fb483e2fea7b290525f5029f0e18dd2aa804c81d5bc9d261972bb8972825840385f8d5550f50f53a3aed522b933c3c05740b4b1d36ec2c06cb22538ddfcd5c94033da0bcaf65610c28f2dd2e5fa508db08cd6486360e58b4f594955afda7709825820519f9433e3152a2191a901a73b8eaa4f617e5d8f2cb77d26966c7927b6696ac85840683ea36b0bd016b2bb86a963af68f9bb2c181ae925f7d3b593843043d4ff1426d6a98c0cead76a20d568d235dcda957f3625e290d1c65dd5abf064d054efbf06f6",
+ "expected": {
+  "hash": "4ab0d1edbf951ad383765a2636d057f8b412f2d34287d81603feea396af34204",
+  "size": 326,
+  "inputs": [
+   {
+    "tx_hash": "8d2a4ed115fa799e96372abb50064f37b808d7050c4703c5284b5fb59addb83a",
+    "index": 1
+   }
+  ],
+  "outputs": [],
+  "fee": "1000000",
+  "invalid_hereafter": "19620993",
+  "certificates": [
+   {
+    "index": 0,
+    "type": "stake_delegation",
+    "stake_credential": {
+     "type": "key",
+     "hash": "268525e9cd434458ee87607a07925aea08d83393ae03725ead02c996"
+    },
+    "pool_id": "pool1l0pmgdsymmdntuyan4snj88q8nm9axemwefu5ymkuq2s6gr90cn",
+    "pool_id_hex": "fbc3b43604dedb35f09d9d61391ce03cf65e9b3b7653ca1376e0150d"
+   }
+  ],
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "268525e9cd434458ee87607a07925aea08d83393ae03725ead02c996",
+     "vkey": "43543fb483e2fea7b290525f5029f0e18dd2aa804c81d5bc9d261972bb897282",
+     "signature": "385f8d5550f50f53a3aed522b933c3c05740b4b1d36ec2c06cb22538ddfcd5c94033da0bcaf65610c28f2dd2e5fa508db08cd6486360e58b4f594955afda7709"
+    },
+    {
+     "key_hash": "cba73b703e703840ea5d64c1f0524357814c448399bde16e3ca43085",
+     "vkey": "519f9433e3152a2191a901a73b8eaa4f617e5d8f2cb77d26966c7927b6696ac8",
+     "signature": "683ea36b0bd016b2bb86a963af68f9bb2c181ae925f7d3b593843043d4ff1426d6a98c0cead76a20d568d235dcda957f3625e290d1c65dd5abf064d054efbf06"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "network": "mainnet",
+ "tx_hash": "012f4c15074296011ff02091fd93de08c260b60f3647aef84ebbf5d3a2ad39ba",
+ "structures": [
+  "address:addr1q",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (26 fields compared, all equal)",
+ "cbor": "84a3008182582019bf46a0d4b1ed60916b62f287c88c6f0816c23745f042629730fab11b02237000018182583901da441684fcb27ee4b41aa0afd164fbe4b83a730a311bbe5ecd72af05c279dabfbb1b3075678aa1ce672f77413577b3d7e0fbb13641a8d3f71a04296aab021a0002b2d5a100818258202cc6c46bb2947430c94988e66ce13fcd006d7588899ebeb6785b5c5d31069b9c584003b12385429b2bec6a2f28051551a08f5852362f43af254603711f99142cfbfbfc69206ce0cff678453eeac1514e414174ebaffbf6c42b3ee5fb9fd4d5bf3302f5f6",
+ "expected": {
+  "hash": "012f4c15074296011ff02091fd93de08c260b60f3647aef84ebbf5d3a2ad39ba",
+  "size": 219,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "19bf46a0d4b1ed60916b62f287c88c6f0816c23745f042629730fab11b022370",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1q8dyg95ylje8ae95r2s2l5tyl0jtswnnpgc3h0j7e4e27pwz08dtlwcmxp6k0z4peenj7a6px4mm84lqlwcnvsdg60msq725nl",
+    "address_hex": "01da441684fcb27ee4b41aa0afd164fbe4b83a730a311bbe5ecd72af05c279dabfbb1b3075678aa1ce672f77413577b3d7e0fbb13641a8d3f7",
+    "payment_credential": {
+     "type": "key",
+     "hash": "da441684fcb27ee4b41aa0afd164fbe4b83a730a311bbe5ecd72af05"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "c279dabfbb1b3075678aa1ce672f77413577b3d7e0fbb13641a8d3f7"
+    },
+    "stake_address": "stake1u8p8nk4lhvdnqat832suuee0waqn2aan6ls0hvfkgx5d8acv5w8lj",
+    "value": "69823147"
+   }
+  ],
+  "fee": "176853",
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "8c1c55b645d4742ce364b1e7ffbe19d72c21c7fc8db637b5cdfb32a6",
+     "vkey": "2cc6c46bb2947430c94988e66ce13fcd006d7588899ebeb6785b5c5d31069b9c",
+     "signature": "03b12385429b2bec6a2f28051551a08f5852362f43af254603711f99142cfbfbfc69206ce0cff678453eeac1514e414174ebaffbf6c42b3ee5fb9fd4d5bf3302"
+    }
+   ]
+  }
+ }
+}

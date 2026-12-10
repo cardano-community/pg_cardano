@@ -1,0 +1,40 @@
+{
+ "network": "mainnet",
+ "tx_hash": "92d02d45cf2d6027046e929f3493fa802dc44d806a1e8d5a52a0f4e0207e109b",
+ "structures": [
+  "address:byron",
+  "body:invalid_hereafter",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (26 fields compared, all equal)",
+ "cbor": "83a40081825820ddb046c5d676e667204f8feb22958cabfae59ddd998320b973ee8aff58139b1700018182584c82d818584283581c9c44dcf63853214a2868a27519d5edb06d9dc84d0b31cc71ec6ad709a101581e581cd1c7224ad720f9eae2abb5269990ff6793e52e2d54fe7096eb1ce1e9001aae0242ee1adcdb58eb021a0005debc031a00737aeca100818258203beb9da78eb7dba1ee0573f2c22ec929e51aaf8a6a14230b80dc7533dd97c4645840b6a22209bd1f79535aa929280ffaa1403a5f8022d0bbb42e1d809c7b7d14102c38dd7570239a44534b8355b151c3744bea152e2ab7e5633e9743c7e2af83e90cf6",
+ "expected": {
+  "hash": "92d02d45cf2d6027046e929f3493fa802dc44d806a1e8d5a52a0f4e0207e109b",
+  "size": 243,
+  "inputs": [
+   {
+    "tx_hash": "ddb046c5d676e667204f8feb22958cabfae59ddd998320b973ee8aff58139b17",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "DdzFFzCqrhszE15LFovatmrrZfT8ChG9sKLJzv77jAVQQ676qZrTm4fgUjdSaJ2Xqpjn7miDnXhsu22UgHiz2ZrMZ1LwrG9YxjzCVGU5",
+    "address_hex": "82d818584283581c9c44dcf63853214a2868a27519d5edb06d9dc84d0b31cc71ec6ad709a101581e581cd1c7224ad720f9eae2abb5269990ff6793e52e2d54fe7096eb1ce1e9001aae0242ee",
+    "value": "3705362667"
+   }
+  ],
+  "fee": "384700",
+  "invalid_hereafter": "7568108",
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "e1e1f7a394e9173fba37c30d8679e2f4be415b754db7644f1f1df08a",
+     "vkey": "3beb9da78eb7dba1ee0573f2c22ec929e51aaf8a6a14230b80dc7533dd97c464",
+     "signature": "b6a22209bd1f79535aa929280ffaa1403a5f8022d0bbb42e1d809c7b7d14102c38dd7570239a44534b8355b151c3744bea152e2ab7e5633e9743c7e2af83e90c"
+    }
+   ]
+  }
+ }
+}
