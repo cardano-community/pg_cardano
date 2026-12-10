@@ -1,0 +1,332 @@
+{
+ "network": "mainnet",
+ "tx_hash": "aba06de9034fe41323f6038b0569f2310671c7ac408fad27ea22cfcdbcda22b6",
+ "structures": [
+  "address:addr1q",
+  "address:addr1z",
+  "aux:metadata",
+  "body:collateral_inputs",
+  "body:collateral_return",
+  "body:invalid_before",
+  "body:invalid_hereafter",
+  "body:reference_inputs",
+  "body:required_signers",
+  "body:total_collateral",
+  "body:withdrawals",
+  "output:assets",
+  "output:inline_datum",
+  "redeemer:reward",
+  "redeemer:spend",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (47 fields compared, all equal)",
+ "cbor": "84ad0083825820099178288e7e1a6f00850b7abfaebebf9a0d0836257f7f607fa7e73ec4ca1e7902825820315ebd23b3b4f36c1f3f592b1bb9f1bef9442bbf10ab4bafb711532a310f4e280282582063c42cc2c0045fa5eb380129be72f8c47d3268414b49ed08ab8f7205852613eb000183825839011d2f5630b6144faeac4e73b80e32ee6371b7985ba59928aa8ab76bc09a57d438914d4c2c04dc000d8bfce8c5512f1417c232b24d32b29d001a013043a7a300583911ea07b733d932129c378af627436e7cbc2ef0bf96e0036bb51b3bde6b52563c5410bff6a0d43ccebb7c37e1f69f5eb260552521adff33b9c201821a52220a3fa2581cc46c520a5f69af3f13360bdd92be122a66c424f8411b479a3251cccba1454368616e671b00000001fa9acd66581cf5808c2c990d86da54bfc97d89cee6efa20cd8461616359478d96b4ca2434d5350015820fc534c4aa5975542f890023e77d663f8578a8ac3492c6191bdc89a2e22b7c1fe1b7fffffff652480d5028201d818587bd8799fd8799fd87a9f581c1eae96baf29e27682ea3f815aba361a0c6059d45e4bfbe95bbd2f44affffd8799f4040ffd8799f581cc46c520a5f69af3f13360bdd92be122a66c424f8411b479a3251cccb454368616e67ff1a9adb7f341a5084c72a1b00000001f2ce44d619012c19012cd8799f190682ffd87980ff825839015b7e23228dba75595645fc357d0f97ba258cfccfff5d588d4bb9165b533b9586f0fb9aafd578e0d0154e9478d23614e736eb39d1a30d8a991b00000001365a0f49021a000a0c7b031a07f7855005a1581df11eae96baf29e27682ea3f815aba361a0c6059d45e4bfbe95bbd2f44a000758205160f88b929bf8a6c57c285b889488f9137c0ef3cfd0bcf408a10020e69146d5081a07f7849c0b5820ed472f1fd186cbc01854e5d0f971151aa4aaa67e0af9666e802efaaa54b041860d81825820099178288e7e1a6f00850b7abfaebebf9a0d0836257f7f607fa7e73ec4ca1e79020e81581c5b7e23228dba75595645fc357d0f97ba258cfccfff5d588d4bb9165b10825839015b7e23228dba75595645fc357d0f97ba258cfccfff5d588d4bb9165b533b9586f0fb9aafd578e0d0154e9478d23614e736eb39d1a30d8a991b0000000136088e44111a004c4b4012848258200dc17712e37a4e741767db2f90d4ffbf69faf88b9bed4c47864f7bd912924bea00825820cf4ecddde0d81f9ce8fcc881a85eb1f8ccdaf6807f03fea4cd02da896a621776008258202536194d2a976370a932174c10975493ab58fd7c16395d50e62b7c0e1949baea00825820d46bd227bd2cf93dedd22ae9b6d92d30140cf0d68b756f6608e38d680c61ad1700a20081825820c5d63d7dc066df52592135b6d3cb4f3470d06f7bdd4b2d2e32eb59ca3782662f58401f4603865355aa51ff38cca84b610c05670e30f22369c9fc2382a056c2a634a0864239cf9a896bff83e5713e061e613e3884fb145a345c331a6ee77771e4df0f0583840002d87980821962d91a007cc793840001d87980821a00012dfc1a0166fa60840300d8799f009f1a000f4240ff4100d87a809fd87a80ffff821a001465aa1a19a0dcc6f5a11902a2a1636d736781774d696e737761703a204f72646572204578656375746564",
+ "expected": {
+  "hash": "aba06de9034fe41323f6038b0569f2310671c7ac408fad27ea22cfcdbcda22b6",
+  "size": 1195,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "099178288e7e1a6f00850b7abfaebebf9a0d0836257f7f607fa7e73ec4ca1e79",
+    "index": 2
+   },
+   {
+    "tx_hash": "315ebd23b3b4f36c1f3f592b1bb9f1bef9442bbf10ab4bafb711532a310f4e28",
+    "index": 2
+   },
+   {
+    "tx_hash": "63c42cc2c0045fa5eb380129be72f8c47d3268414b49ed08ab8f7205852613eb",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1qywj743skc2ylt4vfeemsr3jae3hrductwjej29232mkhsy62l2r3y2dfskqfhqqpk9le6x92yh3g97zx2ey6v4jn5qqsmeg20",
+    "address_hex": "011d2f5630b6144faeac4e73b80e32ee6371b7985ba59928aa8ab76bc09a57d438914d4c2c04dc000d8bfce8c5512f1417c232b24d32b29d00",
+    "payment_credential": {
+     "type": "key",
+     "hash": "1d2f5630b6144faeac4e73b80e32ee6371b7985ba59928aa8ab76bc0"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "9a57d438914d4c2c04dc000d8bfce8c5512f1417c232b24d32b29d00"
+    },
+    "stake_address": "stake1uxd904pcj9x5ctqymsqqmzluarz4ztc5zlpr9vjdx2ef6qqlzwsw7",
+    "value": "19940263"
+   },
+   {
+    "index": 1,
+    "address": "addr1z84q0denmyep98ph3tmzwsmw0j7zau9ljmsqx6a4rvaau66j2c79gy9l76sdg0xwhd7r0c0kna0tycz4y5s6mlenh8pq777e2a",
+    "address_hex": "11ea07b733d932129c378af627436e7cbc2ef0bf96e0036bb51b3bde6b52563c5410bff6a0d43ccebb7c37e1f69f5eb260552521adff33b9c2",
+    "payment_credential": {
+     "type": "script",
+     "hash": "ea07b733d932129c378af627436e7cbc2ef0bf96e0036bb51b3bde6b"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "52563c5410bff6a0d43ccebb7c37e1f69f5eb260552521adff33b9c2"
+    },
+    "stake_address": "stake1u9f9v0z5zzlldgx58n8tklphu8mf7h4jvp2j2gddluemnssjfnkzz",
+    "value": "1377962559",
+    "assets": [
+     {
+      "policy_id": "c46c520a5f69af3f13360bdd92be122a66c424f8411b479a3251cccb",
+      "asset_name": "4368616e67",
+      "fingerprint": "asset18dt4xtdmt7qq5f0h2rjf4qfnvc8gwls0d55j7u",
+      "quantity": "8499416422"
+     },
+     {
+      "policy_id": "f5808c2c990d86da54bfc97d89cee6efa20cd8461616359478d96b4c",
+      "asset_name": "4d5350",
+      "fingerprint": "asset1a5kl64tdlm8drt7uzc9jxza9894k7jfs7kpax0",
+      "quantity": "1"
+     },
+     {
+      "policy_id": "f5808c2c990d86da54bfc97d89cee6efa20cd8461616359478d96b4c",
+      "asset_name": "fc534c4aa5975542f890023e77d663f8578a8ac3492c6191bdc89a2e22b7c1fe",
+      "fingerprint": "asset13z589pd0mwjc0sz93gld27gu6atzetznuhd9f5",
+      "quantity": "9223372034256699605"
+     }
+    ],
+    "datum_hash": "984c2abdfca725e165179ff838e8dfc8b294cf65d06e16e210a08ea7a824390d",
+    "inline_datum": {
+     "hash": "984c2abdfca725e165179ff838e8dfc8b294cf65d06e16e210a08ea7a824390d",
+     "bytes": "d8799fd8799fd87a9f581c1eae96baf29e27682ea3f815aba361a0c6059d45e4bfbe95bbd2f44affffd8799f4040ffd8799f581cc46c520a5f69af3f13360bdd92be122a66c424f8411b479a3251cccb454368616e67ff1a9adb7f341a5084c72a1b00000001f2ce44d619012c19012cd8799f190682ffd87980ff",
+     "value": {
+      "constructor": 0,
+      "fields": [
+       {
+        "constructor": 0,
+        "fields": [
+         {
+          "constructor": 1,
+          "fields": [
+           {
+            "bytes": "1eae96baf29e27682ea3f815aba361a0c6059d45e4bfbe95bbd2f44a"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "constructor": 0,
+        "fields": [
+         {
+          "bytes": ""
+         },
+         {
+          "bytes": ""
+         }
+        ]
+       },
+       {
+        "constructor": 0,
+        "fields": [
+         {
+          "bytes": "c46c520a5f69af3f13360bdd92be122a66c424f8411b479a3251cccb"
+         },
+         {
+          "bytes": "4368616e67"
+         }
+        ]
+       },
+       {
+        "int": 2598076212
+       },
+       {
+        "int": 1350879018
+       },
+       {
+        "int": 8368571606
+       },
+       {
+        "int": 300
+       },
+       {
+        "int": 300
+       },
+       {
+        "constructor": 0,
+        "fields": [
+         {
+          "int": 1666
+         }
+        ]
+       },
+       {
+        "constructor": 0,
+        "fields": []
+       }
+      ]
+     }
+    }
+   },
+   {
+    "index": 2,
+    "address": "addr1q9dhugez3ka82k2kgh7r2lg0j7aztr8uell46kydfwu3vk6n8w2cdu8mn2ha278q6q25a9rc6gmpfeekavuargcd32vsvxhl7e",
+    "address_hex": "015b7e23228dba75595645fc357d0f97ba258cfccfff5d588d4bb9165b533b9586f0fb9aafd578e0d0154e9478d23614e736eb39d1a30d8a99",
+    "payment_credential": {
+     "type": "key",
+     "hash": "5b7e23228dba75595645fc357d0f97ba258cfccfff5d588d4bb9165b"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "533b9586f0fb9aafd578e0d0154e9478d23614e736eb39d1a30d8a99"
+    },
+    "stake_address": "stake1u9fnh9vx7rae4t740rsdq92wj3udyds5uumwkww35vxc4xgffy4va",
+    "value": "5206839113"
+   }
+  ],
+  "fee": "658555",
+  "invalid_before": "133661852",
+  "invalid_hereafter": "133662032",
+  "withdrawals": [
+   {
+    "reward_account": "stake17y02a946720zw6pw50upt2arvxsvvpvaghjtl054h0f0gjsfyjz59",
+    "reward_account_hex": "f11eae96baf29e27682ea3f815aba361a0c6059d45e4bfbe95bbd2f44a",
+    "amount": "0"
+   }
+  ],
+  "auxiliary_data_hash": "5160f88b929bf8a6c57c285b889488f9137c0ef3cfd0bcf408a10020e69146d5",
+  "script_data_hash": "ed472f1fd186cbc01854e5d0f971151aa4aaa67e0af9666e802efaaa54b04186",
+  "collateral_inputs": [
+   {
+    "tx_hash": "099178288e7e1a6f00850b7abfaebebf9a0d0836257f7f607fa7e73ec4ca1e79",
+    "index": 2
+   }
+  ],
+  "required_signers": [
+   "5b7e23228dba75595645fc357d0f97ba258cfccfff5d588d4bb9165b"
+  ],
+  "collateral_return": {
+   "index": 3,
+   "address": "addr1q9dhugez3ka82k2kgh7r2lg0j7aztr8uell46kydfwu3vk6n8w2cdu8mn2ha278q6q25a9rc6gmpfeekavuargcd32vsvxhl7e",
+   "address_hex": "015b7e23228dba75595645fc357d0f97ba258cfccfff5d588d4bb9165b533b9586f0fb9aafd578e0d0154e9478d23614e736eb39d1a30d8a99",
+   "payment_credential": {
+    "type": "key",
+    "hash": "5b7e23228dba75595645fc357d0f97ba258cfccfff5d588d4bb9165b"
+   },
+   "stake_credential": {
+    "type": "key",
+    "hash": "533b9586f0fb9aafd578e0d0154e9478d23614e736eb39d1a30d8a99"
+   },
+   "stake_address": "stake1u9fnh9vx7rae4t740rsdq92wj3udyds5uumwkww35vxc4xgffy4va",
+   "value": "5201497668"
+  },
+  "total_collateral": "5000000",
+  "reference_inputs": [
+   {
+    "tx_hash": "0dc17712e37a4e741767db2f90d4ffbf69faf88b9bed4c47864f7bd912924bea",
+    "index": 0
+   },
+   {
+    "tx_hash": "cf4ecddde0d81f9ce8fcc881a85eb1f8ccdaf6807f03fea4cd02da896a621776",
+    "index": 0
+   },
+   {
+    "tx_hash": "2536194d2a976370a932174c10975493ab58fd7c16395d50e62b7c0e1949baea",
+    "index": 0
+   },
+   {
+    "tx_hash": "d46bd227bd2cf93dedd22ae9b6d92d30140cf0d68b756f6608e38d680c61ad17",
+    "index": 0
+   }
+  ],
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "5b7e23228dba75595645fc357d0f97ba258cfccfff5d588d4bb9165b",
+     "vkey": "c5d63d7dc066df52592135b6d3cb4f3470d06f7bdd4b2d2e32eb59ca3782662f",
+     "signature": "1f4603865355aa51ff38cca84b610c05670e30f22369c9fc2382a056c2a634a0864239cf9a896bff83e5713e061e613e3884fb145a345c331a6ee77771e4df0f"
+    }
+   ],
+   "redeemers": [
+    {
+     "purpose": "spend",
+     "index": 2,
+     "data": {
+      "hash": "923918e403bf43c34b4ef6b48eb2ee04babed17320d8d1b9ff9ad086e86f44ec",
+      "bytes": "d87980",
+      "value": {
+       "constructor": 0,
+       "fields": []
+      }
+     },
+     "ex_units": {
+      "mem": 25305,
+      "steps": 8177555
+     }
+    },
+    {
+     "purpose": "spend",
+     "index": 1,
+     "data": {
+      "hash": "923918e403bf43c34b4ef6b48eb2ee04babed17320d8d1b9ff9ad086e86f44ec",
+      "bytes": "d87980",
+      "value": {
+       "constructor": 0,
+       "fields": []
+      }
+     },
+     "ex_units": {
+      "mem": 77308,
+      "steps": 23525984
+     }
+    },
+    {
+     "purpose": "reward",
+     "index": 0,
+     "data": {
+      "hash": "9e106be3f62f53e860918ade65d03a34232b46bdfdc822e015185740c502262b",
+      "bytes": "d8799f009f1a000f4240ff4100d87a809fd87a80ffff",
+      "value": {
+       "constructor": 0,
+       "fields": [
+        {
+         "int": 0
+        },
+        {
+         "list": [
+          {
+           "int": 1000000
+          }
+         ]
+        },
+        {
+         "bytes": "00"
+        },
+        {
+         "constructor": 1,
+         "fields": []
+        },
+        {
+         "list": [
+          {
+           "constructor": 1,
+           "fields": []
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "ex_units": {
+      "mem": 1336746,
+      "steps": 429972678
+     }
+    }
+   ]
+  },
+  "auxiliary_data": {
+   "hash": "5160f88b929bf8a6c57c285b889488f9137c0ef3cfd0bcf408a10020e69146d5",
+   "metadata": {
+    "674": {
+     "msg": [
+      "Minswap: Order Executed"
+     ]
+    }
+   }
+  }
+ }
+}

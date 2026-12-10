@@ -1,0 +1,93 @@
+{
+ "network": "mainnet",
+ "tx_hash": "163f9eb0a8eb3142b7b84c7958b41f29ef61ca80373c3146e72bfe8fd0d37d73",
+ "structures": [
+  "address:addr1v",
+  "body:voting_procedures",
+  "voter:drep:script",
+  "witness:vkey_witnesses",
+  "witness_script:native"
+ ],
+ "checked_against": "Koios tx_info on mainnet (26 fields compared, all equal)",
+ "cbor": "84a400d90102818258209fad7da9ec1e72fba0b3f75bd69d082a9a6320be558c78bf609cbaf2e0d8c78500018182581d61c683085435e6d3b258949fe962ceba841d1f6f6b003d8b1d9003179e1a00974bb5021a0002cdd113a18203581cb96897b866ec26f4b93d93b2792e496ba9369cef6bfd175d5ffb0d6aa1825820706449f5192f3951a3c3cb1485215c7c02c951114e75f00147d6e2dfd16d657d008202f6a200d9010283825820a0810fb2e6571f6936c1933fccac80da16e6b9609d1b8b469a17d1f9bbc1b02658408e2173238b7dd9d817ae9e7e7989f5c83595ac9430201f9e1554fd4f480ff166d2aa66eaccf1af66f42e7e6b0b457ed6c6ee94b56ca22838b6cdb3b43c6bf60c82582056fb22f8705c69e5662b63480a9554c7dfdfb87237c9ff46b613d6b521ee02e25840c7838c789ce084ac088cc7910149153e3ef9af3be1422b337cfe5091201b49f94277512356afb6d897a2fa8a5de40cfa0924e2b8e35316c032efce9435dd5a0382582044eef1891e0049a58a13a0a4f1c214587642d33c4d868b8a2b611a005536e0f15840667413f34cb9b92fff9534f814df80f149627c6175b1eeaa5071adbfd54b14fb8727bd1130ea8040fb3fdd07ce2138c6a385de08fd1f0faff116191c0f31710401d90102818201828200581c2d9ac6778912d070941ab8b996c877bf28b6e6490f6c40ebb3dcbea08200581c8685dbde8cc2205f5bf601fa4b3333bff5bb1ad5490aa9df5c73d9f0f5f6",
+ "expected": {
+  "hash": "163f9eb0a8eb3142b7b84c7958b41f29ef61ca80373c3146e72bfe8fd0d37d73",
+  "size": 545,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "9fad7da9ec1e72fba0b3f75bd69d082a9a6320be558c78bf609cbaf2e0d8c785",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1v8rgxzz5xhnd8vjcjj07jckwh2zp68m0dvqrmzcajqp308srl5368",
+    "address_hex": "61c683085435e6d3b258949fe962ceba841d1f6f6b003d8b1d9003179e",
+    "payment_credential": {
+     "type": "key",
+     "hash": "c683085435e6d3b258949fe962ceba841d1f6f6b003d8b1d9003179e"
+    },
+    "value": "9915317"
+   }
+  ],
+  "fee": "183761",
+  "voting_procedures": [
+   {
+    "voter": {
+     "role": "drep",
+     "type": "script",
+     "hash": "b96897b866ec26f4b93d93b2792e496ba9369cef6bfd175d5ffb0d6a",
+     "id": "drep1ywuk39acvmkzda9e8kfmy7fwf946jd5uaa4l696atlas66s68f0fl"
+    },
+    "gov_action": {
+     "tx_hash": "706449f5192f3951a3c3cb1485215c7c02c951114e75f00147d6e2dfd16d657d",
+     "index": 0,
+     "id": "gov_action1wpjynage9uu4rg7rev2g2g2u0spvj5g3fe6lqq286m3dl5tdv47sqhysy4u"
+    },
+    "vote": "abstain",
+    "anchor": null
+   }
+  ],
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "2d9ac6778912d070941ab8b996c877bf28b6e6490f6c40ebb3dcbea0",
+     "vkey": "a0810fb2e6571f6936c1933fccac80da16e6b9609d1b8b469a17d1f9bbc1b026",
+     "signature": "8e2173238b7dd9d817ae9e7e7989f5c83595ac9430201f9e1554fd4f480ff166d2aa66eaccf1af66f42e7e6b0b457ed6c6ee94b56ca22838b6cdb3b43c6bf60c"
+    },
+    {
+     "key_hash": "8685dbde8cc2205f5bf601fa4b3333bff5bb1ad5490aa9df5c73d9f0",
+     "vkey": "56fb22f8705c69e5662b63480a9554c7dfdfb87237c9ff46b613d6b521ee02e2",
+     "signature": "c7838c789ce084ac088cc7910149153e3ef9af3be1422b337cfe5091201b49f94277512356afb6d897a2fa8a5de40cfa0924e2b8e35316c032efce9435dd5a03"
+    },
+    {
+     "key_hash": "c683085435e6d3b258949fe962ceba841d1f6f6b003d8b1d9003179e",
+     "vkey": "44eef1891e0049a58a13a0a4f1c214587642d33c4d868b8a2b611a005536e0f1",
+     "signature": "667413f34cb9b92fff9534f814df80f149627c6175b1eeaa5071adbfd54b14fb8727bd1130ea8040fb3fdd07ce2138c6a385de08fd1f0faff116191c0f317104"
+    }
+   ],
+   "scripts": [
+    {
+     "hash": "b96897b866ec26f4b93d93b2792e496ba9369cef6bfd175d5ffb0d6a",
+     "type": "native",
+     "bytes": "8201828200581c2d9ac6778912d070941ab8b996c877bf28b6e6490f6c40ebb3dcbea08200581c8685dbde8cc2205f5bf601fa4b3333bff5bb1ad5490aa9df5c73d9f0",
+     "json": {
+      "type": "all",
+      "scripts": [
+       {
+        "type": "sig",
+        "keyHash": "2d9ac6778912d070941ab8b996c877bf28b6e6490f6c40ebb3dcbea0"
+       },
+       {
+        "type": "sig",
+        "keyHash": "8685dbde8cc2205f5bf601fa4b3333bff5bb1ad5490aa9df5c73d9f0"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

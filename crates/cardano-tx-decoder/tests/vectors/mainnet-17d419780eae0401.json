@@ -1,0 +1,67 @@
+{
+ "network": "mainnet",
+ "tx_hash": "17d419780eae0401e0bde41a8a85166f7f57e08fde93b0892c6d1bc6ebb5821c",
+ "structures": [
+  "address:addr1q",
+  "body:invalid_hereafter",
+  "body:network_id",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (35 fields compared, all equal)",
+ "cbor": "84a50081825820d76338cfd2636b9065d351f4aa6b1021d0dd5137ff938a035093f2873b10a22700018282583901198e997efef6a33b71126dd154f86537c62f9d19e05bc4b0d6e5ef72333ad56000bab0879ac6096cb67b23cd443cc140df79b27cf7d9248b1a01cd56e4825839015637b25f75570a7a4833768145410a92803da07c40f8537f72c39bfbe3a3d90d3d65e51fb3b0d4746573e87144f21de96a5947dd36f2ca681a009426d9021a00029125031a07fc78c10f01a100818258205946d95ec21dc76db27e25531cc4733d23c9fcfb7e5bde9c805eb5563989670a58401d8ee381d109cb67143d98d6b07daeea11992bd090c4e2b722ae3785518d80cf62bef6cc82b74c75d88cd07a0b8dc9d87164ae0f41ddf35fc64e2aa82c955107f5f6",
+ "expected": {
+  "hash": "17d419780eae0401e0bde41a8a85166f7f57e08fde93b0892c6d1bc6ebb5821c",
+  "size": 292,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "d76338cfd2636b9065d351f4aa6b1021d0dd5137ff938a035093f2873b10a227",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1qyvcaxt7lmm2xwm3zfkaz48cv5muvtuar8s9h39s6mj77u3n8t2kqq96kzre43sfdjm8kg7dgs7vzsxl0xe8ea7eyj9sacd6sd",
+    "address_hex": "01198e997efef6a33b71126dd154f86537c62f9d19e05bc4b0d6e5ef72333ad56000bab0879ac6096cb67b23cd443cc140df79b27cf7d9248b",
+    "payment_credential": {
+     "type": "key",
+     "hash": "198e997efef6a33b71126dd154f86537c62f9d19e05bc4b0d6e5ef72"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "333ad56000bab0879ac6096cb67b23cd443cc140df79b27cf7d9248b"
+    },
+    "stake_address": "stake1uyen44tqqzatppu6ccykednmy0x5g0xpgr0hnvnu7lvjfzcvytgwy",
+    "value": "30234340"
+   },
+   {
+    "index": 1,
+    "address": "addr1q9tr0vjlw4ts57jgxdmgz32pp2fgq0dq03q0s5mlwtpeh7lr50vs60t9u50m8vx5w3jh86r3gnepm6t2t9ra6dhjef5q68x0wn",
+    "address_hex": "015637b25f75570a7a4833768145410a92803da07c40f8537f72c39bfbe3a3d90d3d65e51fb3b0d4746573e87144f21de96a5947dd36f2ca68",
+    "payment_credential": {
+     "type": "key",
+     "hash": "5637b25f75570a7a4833768145410a92803da07c40f8537f72c39bfb"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "e3a3d90d3d65e51fb3b0d4746573e87144f21de96a5947dd36f2ca68"
+    },
+    "stake_address": "stake1u8368kgd84j728ankr28getnapc5fusaa949j37axmev56q4n07g0",
+    "value": "9709273"
+   }
+  ],
+  "fee": "168229",
+  "invalid_hereafter": "133986497",
+  "network_id": 1,
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "ea0f21e2f3e6fc74cf212c179f9429192763fca9d4dde80ac525dd43",
+     "vkey": "5946d95ec21dc76db27e25531cc4733d23c9fcfb7e5bde9c805eb5563989670a",
+     "signature": "1d8ee381d109cb67143d98d6b07daeea11992bd090c4e2b722ae3785518d80cf62bef6cc82b74c75d88cd07a0b8dc9d87164ae0f41ddf35fc64e2aa82c955107"
+    }
+   ]
+  }
+ }
+}

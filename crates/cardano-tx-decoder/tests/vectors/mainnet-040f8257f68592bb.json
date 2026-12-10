@@ -1,0 +1,174 @@
+{
+ "network": "mainnet",
+ "tx_hash": "040f8257f68592bba3a1185a2ffd28b72aad8772c5277798c0438ac63ef0884c",
+ "structures": [
+  "address:addr1q",
+  "address:addr1w",
+  "body:network_id",
+  "output:assets",
+  "output:datum_hash",
+  "witness:datums",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (35 fields compared, all equal)",
+ "cbor": "84a60082825820e3915a74a78bea5d68980a3db1f46848ec077271a9febfb5333e3ae888fc7cd302825820019d398978abd61217e6b8b329734f43790841624afec36e4172c96c5ba46ea200018283581d7186ae9eebd8b97944a45201e4aec1330a72291af2d071644bba015959821a003d2feba1581c10a49b996e2402269af553a8a96fb8eb90d79e9eca79e2b4223057b6a1444745524f1b0000000685fb595e5820cba8f6efb686416b50ab8fe4d3abe6b7a49d868632f1f2fc6cc4e85e3107fbef82583901e8d1fd7ec793633734184d4634680cc2d9acf398bb4ee8ed7200e091496281d080128b307e08082291053bb596bdb2d8e12075d886f45fe21b0000000236fc7e5f021a0002cd4d075820bdaa99eb158414dea0a91d6c727e2268574b23efe6e08ab3b841abe8059a030c0b5820333b72e61cf30324cc99c44534bf3d88aa76c6bb686e12ff85172d6de0e7f19d0f01a20081825820e00c12d310b113a901bca4fe36355af1b1550fdc616e9abefa2f8af058ace87958407c55214ce29134ca5bb832664c6e39535bfce6ea1a179b3165d8720f86637ffb9b17c3b7dfc367d454e4296594add142f2bd65d9ac0d3f8e39b389a2205c160d0481d8799fd8799fd8799fd8799f581ce8d1fd7ec793633734184d4634680cc2d9acf398bb4ee8ed7200e091ffd8799fd8799fd8799f581c496281d080128b307e08082291053bb596bdb2d8e12075d886f45fe2ffffffff581ce8d1fd7ec793633734184d4634680cc2d9acf398bb4ee8ed7200e0911b00000183676c1fe5d8799fd8799f4040ffd8799f581c10a49b996e2402269af553a8a96fb8eb90d79e9eca79e2b4223057b6444745524fffffffd8799fd87a801a1e2f9dd5fffff5d90103a0",
+ "expected": {
+  "hash": "040f8257f68592bba3a1185a2ffd28b72aad8772c5277798c0438ac63ef0884c",
+  "size": 642,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "e3915a74a78bea5d68980a3db1f46848ec077271a9febfb5333e3ae888fc7cd3",
+    "index": 2
+   },
+   {
+    "tx_hash": "019d398978abd61217e6b8b329734f43790841624afec36e4172c96c5ba46ea2",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1wxr2a8htmzuhj39y2gq7ftkpxv98y2g67tg8zezthgq4jkg0a4ul4",
+    "address_hex": "7186ae9eebd8b97944a45201e4aec1330a72291af2d071644bba015959",
+    "payment_credential": {
+     "type": "script",
+     "hash": "86ae9eebd8b97944a45201e4aec1330a72291af2d071644bba015959"
+    },
+    "value": "4009963",
+    "assets": [
+     {
+      "policy_id": "10a49b996e2402269af553a8a96fb8eb90d79e9eca79e2b4223057b6",
+      "asset_name": "4745524f",
+      "fingerprint": "asset13ld64lsa4xrwk8ws7kjhtwzyefpag0p88gw6jp",
+      "quantity": "28017645918"
+     }
+    ],
+    "datum_hash": "cba8f6efb686416b50ab8fe4d3abe6b7a49d868632f1f2fc6cc4e85e3107fbef"
+   },
+   {
+    "index": 1,
+    "address": "addr1q85drlt7c7fkxde5rpx5vdrgpnpdnt8nnza5a68dwgqwpy2fv2qapqqj3vc8uzqgy2gs2wa4j67m9k8pyp6a3ph5tl3qwzqc7n",
+    "address_hex": "01e8d1fd7ec793633734184d4634680cc2d9acf398bb4ee8ed7200e091496281d080128b307e08082291053bb596bdb2d8e12075d886f45fe2",
+    "payment_credential": {
+     "type": "key",
+     "hash": "e8d1fd7ec793633734184d4634680cc2d9acf398bb4ee8ed7200e091"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "496281d080128b307e08082291053bb596bdb2d8e12075d886f45fe2"
+    },
+    "stake_address": "stake1u9yk9qwssqfgkvr7pqyz9yg98w6ed0djmrsjqawcsm69lcspnmf8t",
+    "value": "9512451679"
+   }
+  ],
+  "fee": "183629",
+  "auxiliary_data_hash": "bdaa99eb158414dea0a91d6c727e2268574b23efe6e08ab3b841abe8059a030c",
+  "script_data_hash": "333b72e61cf30324cc99c44534bf3d88aa76c6bb686e12ff85172d6de0e7f19d",
+  "network_id": 1,
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "e8d1fd7ec793633734184d4634680cc2d9acf398bb4ee8ed7200e091",
+     "vkey": "e00c12d310b113a901bca4fe36355af1b1550fdc616e9abefa2f8af058ace879",
+     "signature": "7c55214ce29134ca5bb832664c6e39535bfce6ea1a179b3165d8720f86637ffb9b17c3b7dfc367d454e4296594add142f2bd65d9ac0d3f8e39b389a2205c160d"
+    }
+   ],
+   "datums": [
+    {
+     "hash": "cba8f6efb686416b50ab8fe4d3abe6b7a49d868632f1f2fc6cc4e85e3107fbef",
+     "bytes": "d8799fd8799fd8799fd8799f581ce8d1fd7ec793633734184d4634680cc2d9acf398bb4ee8ed7200e091ffd8799fd8799fd8799f581c496281d080128b307e08082291053bb596bdb2d8e12075d886f45fe2ffffffff581ce8d1fd7ec793633734184d4634680cc2d9acf398bb4ee8ed7200e0911b00000183676c1fe5d8799fd8799f4040ffd8799f581c10a49b996e2402269af553a8a96fb8eb90d79e9eca79e2b4223057b6444745524fffffffd8799fd87a801a1e2f9dd5ffff",
+     "value": {
+      "constructor": 0,
+      "fields": [
+       {
+        "constructor": 0,
+        "fields": [
+         {
+          "constructor": 0,
+          "fields": [
+           {
+            "constructor": 0,
+            "fields": [
+             {
+              "bytes": "e8d1fd7ec793633734184d4634680cc2d9acf398bb4ee8ed7200e091"
+             }
+            ]
+           },
+           {
+            "constructor": 0,
+            "fields": [
+             {
+              "constructor": 0,
+              "fields": [
+               {
+                "constructor": 0,
+                "fields": [
+                 {
+                  "bytes": "496281d080128b307e08082291053bb596bdb2d8e12075d886f45fe2"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "bytes": "e8d1fd7ec793633734184d4634680cc2d9acf398bb4ee8ed7200e091"
+         },
+         {
+          "int": 1663887482853
+         },
+         {
+          "constructor": 0,
+          "fields": [
+           {
+            "constructor": 0,
+            "fields": [
+             {
+              "bytes": ""
+             },
+             {
+              "bytes": ""
+             }
+            ]
+           },
+           {
+            "constructor": 0,
+            "fields": [
+             {
+              "bytes": "10a49b996e2402269af553a8a96fb8eb90d79e9eca79e2b4223057b6"
+             },
+             {
+              "bytes": "4745524f"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "constructor": 0,
+        "fields": [
+         {
+          "constructor": 1,
+          "fields": []
+         },
+         {
+          "int": 506437077
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "auxiliary_data": {
+   "hash": "bdaa99eb158414dea0a91d6c727e2268574b23efe6e08ab3b841abe8059a030c"
+  }
+ }
+}

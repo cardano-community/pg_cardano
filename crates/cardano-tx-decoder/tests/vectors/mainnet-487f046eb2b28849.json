@@ -1,0 +1,48 @@
+{
+ "network": "mainnet",
+ "tx_hash": "487f046eb2b28849da1622f1e67aae2f001c217c35f126db7035a697d554cfd1",
+ "structures": [
+  "address:addr1q",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (26 fields compared, all equal)",
+ "cbor": "84a300818258206f25e11a0aa44c2cf243cfebd6a82ebd75a13ed1099812eb66195b06dd115687000181825839015850b7865a4542a73c7c41f87118ae4946b8d897be02faad726e7e7af8ff6b81e07060bdaaf04e624624e8b95e848754b72486f4ef01bd5d1a86a6ed0c021a00028499a1008182582051876b27f05abffd7014a51157c4a2215672de52eeb25be2514bf41691fd4968584004af9a9ea607a8f50fa6a030c3ffa087f24b2aebd92171f8c02800244bb5e7247ff3337e045ffb20e4ea3579fa9ba1e509d7a272bef4f7d7bf89f6dcf358f108f5f6",
+ "expected": {
+  "hash": "487f046eb2b28849da1622f1e67aae2f001c217c35f126db7035a697d554cfd1",
+  "size": 219,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "6f25e11a0aa44c2cf243cfebd6a82ebd75a13ed1099812eb66195b06dd115687",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1q9v9pduxtfz59feu03qlsugc4ey5dwxcj7lq974dwfh8u7hcla4crcrsvz764uzwvfrzf69et6zgw49hyjr0fmcph4ws73ezh6",
+    "address_hex": "015850b7865a4542a73c7c41f87118ae4946b8d897be02faad726e7e7af8ff6b81e07060bdaaf04e624624e8b95e848754b72486f4ef01bd5d",
+    "payment_credential": {
+     "type": "key",
+     "hash": "5850b7865a4542a73c7c41f87118ae4946b8d897be02faad726e7e7a"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "f8ff6b81e07060bdaaf04e624624e8b95e848754b72486f4ef01bd5d"
+    },
+    "stake_address": "stake1u8u076upupcxp0d27p8xy33yazu4apy82jmjfph5auqm6hg7yapa3",
+    "value": "2259086604"
+   }
+  ],
+  "fee": "165017",
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "5850b7865a4542a73c7c41f87118ae4946b8d897be02faad726e7e7a",
+     "vkey": "51876b27f05abffd7014a51157c4a2215672de52eeb25be2514bf41691fd4968",
+     "signature": "04af9a9ea607a8f50fa6a030c3ffa087f24b2aebd92171f8c02800244bb5e7247ff3337e045ffb20e4ea3579fa9ba1e509d7a272bef4f7d7bf89f6dcf358f108"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "network": "mainnet",
+ "tx_hash": "e89ce5bb45b34eea66bc4e325c26246f1fd486e9dac56338db771cddd9d4ddc3",
+ "structures": [
+  "address:addr1q",
+  "body:collateral_inputs",
+  "body:invalid_hereafter",
+  "body:required_signers",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (26 fields compared, all equal)",
+ "cbor": "84a60081825820b02c58e359c564f20a69b65b22d7cd44074b5ee4630f0cf3a2e18e351810e910010d80018182583901acc1ac1bd3206098ea13cb6b9a6768d87ffe561a8637b7c84a48a1746daa41b7032e5bc1a34de10775ef29ec6cfd7fb804ddb87d3a9046dc1a002dc6c0021a000e2563031a02636b830e80a10081825820abad2d0e8e8a793c36a84b959755a7a49727e43ee588fb571c4e5fc7a7e01ac258405e53ffeb9ae8953f32d7d061f7c2742cb2391afa0401d44b532628e267655473b7ac0372390a83b97c5b5393182daa3202c0b1db0be0c0604ab10ac2e70d5b00f5f6",
+ "expected": {
+  "hash": "e89ce5bb45b34eea66bc4e325c26246f1fd486e9dac56338db771cddd9d4ddc3",
+  "size": 229,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "b02c58e359c564f20a69b65b22d7cd44074b5ee4630f0cf3a2e18e351810e910",
+    "index": 1
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1qxkvrtqm6vsxpx82z09khxn8drv8lljkr2rr0d7gffy2zard4fqmwqewt0q6xn0pqa67720vdn7hlwqymku86w5sgmwqw8ff3v",
+    "address_hex": "01acc1ac1bd3206098ea13cb6b9a6768d87ffe561a8637b7c84a48a1746daa41b7032e5bc1a34de10775ef29ec6cfd7fb804ddb87d3a9046dc",
+    "payment_credential": {
+     "type": "key",
+     "hash": "acc1ac1bd3206098ea13cb6b9a6768d87ffe561a8637b7c84a48a174"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "6daa41b7032e5bc1a34de10775ef29ec6cfd7fb804ddb87d3a9046dc"
+    },
+    "stake_address": "stake1u9k65sdhqvh9hsdrfhsswa0098kxeltlhqzdmwra82gydhqvv29mz",
+    "value": "3000000"
+   }
+  ],
+  "fee": "927075",
+  "invalid_hereafter": "40070019",
+  "collateral_inputs": [],
+  "required_signers": [],
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "53706fa735dc8ebc7711ba5eb7408c4d761032322e9743bf4ed71ad7",
+     "vkey": "abad2d0e8e8a793c36a84b959755a7a49727e43ee588fb571c4e5fc7a7e01ac2",
+     "signature": "5e53ffeb9ae8953f32d7d061f7c2742cb2391afa0401d44b532628e267655473b7ac0372390a83b97c5b5393182daa3202c0b1db0be0c0604ab10ac2e70d5b00"
+    }
+   ]
+  }
+ }
+}

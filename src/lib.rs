@@ -22,10 +22,21 @@ use blake2::digest::Output;
 use blake2::Blake2bVarCore;
 use ed25519_dalek::{Signature, Signer, SigningKey, Verifier, VerifyingKey};
 
+use cardano_tx_decoder::JsonOptions;
+
 use cip88_types::*;
 use helpers::*;
 
 pg_module_magic!();
+
+/// Raises the PostgreSQL error for transaction bytes that cannot be decoded.
+fn invalid_transaction(error: cardano_tx_decoder::DecodeError) -> ! {
+    ereport!(
+        ERROR,
+        PgSqlErrorCode::ERRCODE_INVALID_BINARY_REPRESENTATION,
+        format!("invalid transaction CBOR {error}")
+    );
+}
 
 #[pg_schema]
 mod cardano {
@@ -386,6 +397,111 @@ mod cardano {
 
         VerifyingKey::from_bytes(public_key)
             .is_ok_and(|key| key.verify_strict(&message, &signature).is_ok())
+    }
+
+    // Transactions
+
+    /// Decodes a transaction of any era, Byron to Dijkstra, into JSON text.
+    ///
+    /// `include_bytes` adds the bytes of scripts, datums and redeemers next to
+    /// their decoded form and hash.
+    #[pg_extern(create_or_replace, immutable, strict, parallel_safe)]
+    pub(crate) fn tx_decode_text(tx_cbor: &[u8], include_bytes: bool) -> String {
+        match cardano_tx_decoder::decode_to_json(tx_cbor, &JsonOptions { include_bytes }) {
+            Ok(json) => json,
+            Err(error) => invalid_transaction(error),
+        }
+    }
+
+    #[pg_extern(create_or_replace, name = "tx_decode_text", immutable, strict, parallel_safe)]
+    fn tx_decode_text_default(tx_cbor: &[u8]) -> String {
+        tx_decode_text(tx_cbor, true)
+    }
+
+    /// Decodes one output of a transaction into JSON text, in the same form it
+    /// has in `tx_decode_text`. The index after the last output is the
+    /// collateral return. Returns NULL when the transaction has no output at
+    /// that index.
+    #[pg_extern(create_or_replace, immutable, strict, parallel_safe)]
+    pub(crate) fn tx_output_text(tx_cbor: &[u8], index: i32, include_bytes: bool) -> Option<String> {
+        let index = usize::try_from(index).ok()?;
+        match cardano_tx_decoder::output_to_json(tx_cbor, index, &JsonOptions { include_bytes }) {
+            Ok(json) => json,
+            Err(error) => invalid_transaction(error),
+        }
+    }
+
+    #[pg_extern(create_or_replace, name = "tx_output_text", immutable, strict, parallel_safe)]
+    fn tx_output_text_default(tx_cbor: &[u8], index: i32) -> Option<String> {
+        tx_output_text(tx_cbor, index, true)
+    }
+
+    // `tx_decode` and `tx_output` are the functions above with their text cast
+    // to `jsonb`, as SQL functions that the planner inlines. PostgreSQL parses
+    // the text itself, so a number of any size and data nested thousands of
+    // levels deep arrive as the decoder wrote them. `pgrx::JsonB` is not used:
+    // it holds a `serde_json::Value`, and parsing the text into one fails
+    // beyond 128 levels of nesting and makes a call about two thirds slower.
+    extension_sql!(
+        r#"
+CREATE OR REPLACE FUNCTION cardano."tx_decode"(
+	"tx_cbor" bytea,
+	"include_bytes" bool
+) RETURNS jsonb
+IMMUTABLE STRICT PARALLEL SAFE
+LANGUAGE sql
+RETURN cardano."tx_decode_text"("tx_cbor", "include_bytes")::jsonb;
+
+CREATE OR REPLACE FUNCTION cardano."tx_decode"(
+	"tx_cbor" bytea
+) RETURNS jsonb
+IMMUTABLE STRICT PARALLEL SAFE
+LANGUAGE sql
+RETURN cardano."tx_decode_text"("tx_cbor")::jsonb;
+
+CREATE OR REPLACE FUNCTION cardano."tx_output"(
+	"tx_cbor" bytea,
+	"index" INT,
+	"include_bytes" bool
+) RETURNS jsonb
+IMMUTABLE STRICT PARALLEL SAFE
+LANGUAGE sql
+RETURN cardano."tx_output_text"("tx_cbor", "index", "include_bytes")::jsonb;
+
+CREATE OR REPLACE FUNCTION cardano."tx_output"(
+	"tx_cbor" bytea,
+	"index" INT
+) RETURNS jsonb
+IMMUTABLE STRICT PARALLEL SAFE
+LANGUAGE sql
+RETURN cardano."tx_output_text"("tx_cbor", "index")::jsonb;
+"#,
+        name = "tx_jsonb_functions",
+        requires = [
+            tx_decode_text,
+            tx_decode_text_default,
+            tx_output_text,
+            tx_output_text_default
+        ],
+    );
+
+    /// Computes the id of a transaction: the Blake2b-256 hash of its body, or
+    /// of the whole transaction for Byron.
+    #[pg_extern(create_or_replace, immutable, strict, parallel_safe)]
+    pub(crate) fn tx_hash(tx_cbor: &[u8]) -> Vec<u8> {
+        match cardano_tx_decoder::transaction_hash(tx_cbor) {
+            Ok(hash) => hash.to_vec(),
+            Err(error) => invalid_transaction(error),
+        }
+    }
+
+    /// Returns why a transaction cannot be decoded, or NULL when it can. For
+    /// checking stored transactions without stopping at the first failure.
+    #[pg_extern(create_or_replace, immutable, strict, parallel_safe)]
+    pub(crate) fn tx_decode_error(tx_cbor: &[u8]) -> Option<String> {
+        cardano_tx_decoder::decode(tx_cbor)
+            .err()
+            .map(|error| error.to_string())
     }
 
 }

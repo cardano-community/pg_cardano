@@ -1,0 +1,27 @@
+{
+ "network": "mainnet",
+ "tx_hash": "627d2b92193281253d60b2bb7ac48915f2c3cb93a3b1fa3b386dc99fed3e15f8",
+ "structures": [
+  "address:byron"
+ ],
+ "checked_against": "Koios tx_info on mainnet (25 fields compared, all equal)",
+ "cbor": "839f8200d8185824825820f0c4dd4e0b8991a500104b37919cdadf26512a4e25868bd25d46f6ce2c3ffa0300ff9f8282d818584283581c81a9443d32e3181b8ee4906d8b2e1445073ef7571e0d26433b82e7c3a101581e581c62e3a9be82a77b2d9eb58342bd81ece2ca600fa179f20a057bf77922001a62fb12e01a712a6388ffa0",
+ "expected": {
+  "hash": "627d2b92193281253d60b2bb7ac48915f2c3cb93a3b1fa3b386dc99fed3e15f8",
+  "size": 130,
+  "inputs": [
+   {
+    "tx_hash": "f0c4dd4e0b8991a500104b37919cdadf26512a4e25868bd25d46f6ce2c3ffa03",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "DdzFFzCqrhsvk6oCo3cPezZ5C5NnTh6xXyei3szMY9r395Gs8awjSd7gBRqsGHHrrSFHkwMwb6xGwvHRYnEAcE8QbDSYSLFKQfCm1ofm",
+    "address_hex": "82d818584283581c81a9443d32e3181b8ee4906d8b2e1445073ef7571e0d26433b82e7c3a101581e581c62e3a9be82a77b2d9eb58342bd81ece2ca600fa179f20a057bf77922001a62fb12e0",
+    "value": "1898603400"
+   }
+  ]
+ }
+}

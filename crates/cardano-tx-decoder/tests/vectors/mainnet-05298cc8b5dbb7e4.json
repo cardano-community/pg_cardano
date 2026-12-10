@@ -1,0 +1,52 @@
+{
+ "network": "mainnet",
+ "tx_hash": "05298cc8b5dbb7e48d73c3761a84fd81e2c20558389dd2d765fabcf5fea12430",
+ "structures": [
+  "address:addr1q",
+  "body:invalid_before",
+  "body:invalid_hereafter",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (26 fields compared, all equal)",
+ "cbor": "84a5008182582075e11c325f1a6b83e155b7d650e1b486d68242b033526b3938d2b555b312bd2200018182583901faabaeb279a7b82187a0b91e3e6d08c17183e4a693f75b10476b7eff0ae852b2272ef9b5dcdb9d673e9241dc49042f052ba0809bdb3e57071a007774d3021a00029d2d031a0263760e0800a10081825820ceb9cc2bfba81148bd10eec73636b439c06c7c43faf0ab6633a970a624d0359a584084b24cf7efe599e30cab223dc4157363ba9e5eb65f81d0914ef2fcfe23d15d54e59db9b59b8abbcc8ee5b40b3c4565888350aae2caac837161a987ba3e41f803f5f6",
+ "expected": {
+  "hash": "05298cc8b5dbb7e48d73c3761a84fd81e2c20558389dd2d765fabcf5fea12430",
+  "size": 227,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "75e11c325f1a6b83e155b7d650e1b486d68242b033526b3938d2b555b312bd22",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1q8a2ht4j0xnmsgv85zu3u0ndprqhrqly56flwkcsga4halc2apftyfewlx6aekuavulfyswufyzz7pft5zqfhke72ursz3vdcz",
+    "address_hex": "01faabaeb279a7b82187a0b91e3e6d08c17183e4a693f75b10476b7eff0ae852b2272ef9b5dcdb9d673e9241dc49042f052ba0809bdb3e5707",
+    "payment_credential": {
+     "type": "key",
+     "hash": "faabaeb279a7b82187a0b91e3e6d08c17183e4a693f75b10476b7eff"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "0ae852b2272ef9b5dcdb9d673e9241dc49042f052ba0809bdb3e5707"
+    },
+    "stake_address": "stake1uy9ws54jyuh0ndwumwwkw05jg8wyjpp0q546pqymmvl9wpcq68tvg",
+    "value": "7828691"
+   }
+  ],
+  "fee": "171309",
+  "invalid_before": "0",
+  "invalid_hereafter": "40072718",
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "afb6d1fb2ef958f61ad98b42bced5c537959754cff43d5a9506e4c02",
+     "vkey": "ceb9cc2bfba81148bd10eec73636b439c06c7c43faf0ab6633a970a624d0359a",
+     "signature": "84b24cf7efe599e30cab223dc4157363ba9e5eb65f81d0914ef2fcfe23d15d54e59db9b59b8abbcc8ee5b40b3c4565888350aae2caac837161a987ba3e41f803"
+    }
+   ]
+  }
+ }
+}

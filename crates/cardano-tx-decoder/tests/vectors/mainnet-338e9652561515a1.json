@@ -1,0 +1,107 @@
+{
+ "network": "mainnet",
+ "tx_hash": "338e9652561515a18a165e21beb1f803c01cb7c67d59fc0caa7fa4028c047efd",
+ "structures": [
+  "address:addr1q",
+  "body:invalid_hereafter",
+  "cert:pool_registration",
+  "cert:stake_delegation",
+  "relay:multi_host_name",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (35 fields compared, all equal)",
+ "cbor": "84a500d9010282825820b5a2046e3e9819be1b5e62c96933b9d7226b69b02335f8d0916f89a3270091a400825820d4be14b5d23e16af624fa2b1bebbca2b644a387ac0b2def1086e5156ca10a52000018182583901dd11d31de0e011b9dbfef3e11ff8e30647a39c66ca8175cf1c41c47ffcf7a679f2f023c26263c0060dcf72420b0a9e7af15f15d1a69fd2301b0000000236b2b09e021a00031d91031a0c0f8bcc04d90102828a03581ccd387b188e17b6de05ee765d5dc920b5b8f6a377c91dbc036eefe6af5820352169b6d17be341c3fec441d69fa56cd4093ff77f748bb0a98866cbc0b6ea0e1b0000000218711a001a0a21fe80d81e82011864581de1fcf7a679f2f023c26263c0060dcf72420b0a9e7af15f15d1a69fd230d9010281581cfcf7a679f2f023c26263c0060dcf72420b0a9e7af15f15d1a69fd23081820278235f63617264616e6f2e5f7463702e6d61696e6e65742e72757374792e776c662e6f766882782568747470733a2f2f776c662e6f76682f6d61696e6e65742f72757374312e6d642e6a736f6e5820bbd5eb1c35cd9778fa6be88adcdd9f515b1ebb69d01ce786b470fe404be5af6d83028200581cfcf7a679f2f023c26263c0060dcf72420b0a9e7af15f15d1a69fd230581ccd387b188e17b6de05ee765d5dc920b5b8f6a377c91dbc036eefe6afa100d9010283825820e498a1726c72a9f6ce2d3f5eb03a05c24dcbcfde22c7bfab781d3e81f8fc5fdc5840a471b70034ab5e031f64ef67575e7cf5d73ebf1da7e7207d0db88439c0eef5c3a93a71f36b861b5f9d0dbac44487ffcce80d7074cf45e09ea08dcaa175c0cf0d825820f84bba1ee8416c64acd70c5c50c50437dee0f857679d7138f81ea03415ad6f315840e138fbe669418452a737ef3f6a4063ab7acd5411c05cfa0b15e8d7bc5cecbc8bd6c82e1cff5a4c376327f7ad76ec7336b0ae481a0672cce898286a38537e030d825820e053421910e052e0dbb94b0b9220bc966b5c646ca7460a982890fcf9c9ad35065840f6958bca95bc2804f30dab60a3d9d6b24105de62e02cafa7f4e36ff1c60ab64c752df0f385815513f6321bebd649773dbb166efc89c8f2607b768f9d55ac4002f5f6",
+ "expected": {
+  "hash": "338e9652561515a18a165e21beb1f803c01cb7c67d59fc0caa7fa4028c047efd",
+  "size": 807,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "b5a2046e3e9819be1b5e62c96933b9d7226b69b02335f8d0916f89a3270091a4",
+    "index": 0
+   },
+   {
+    "tx_hash": "d4be14b5d23e16af624fa2b1bebbca2b644a387ac0b2def1086e5156ca10a520",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1q8w3r5caursprwwmlme7z8lcuvry0guuvm9gzaw0r3qugllu77n8nuhsy0pxyc7qqcxu7ujzpv9fu7h3tu2arf5l6gcqdyrej8",
+    "address_hex": "01dd11d31de0e011b9dbfef3e11ff8e30647a39c66ca8175cf1c41c47ffcf7a679f2f023c26263c0060dcf72420b0a9e7af15f15d1a69fd230",
+    "payment_credential": {
+     "type": "key",
+     "hash": "dd11d31de0e011b9dbfef3e11ff8e30647a39c66ca8175cf1c41c47f"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "fcf7a679f2f023c26263c0060dcf72420b0a9e7af15f15d1a69fd230"
+    },
+    "stake_address": "stake1u8700fne7tcz8snzv0qqvrw0wfpqkz570tc479w3560ayvq8u8500",
+    "value": "9507614878"
+   }
+  ],
+  "fee": "204177",
+  "invalid_hereafter": "202345420",
+  "certificates": [
+   {
+    "index": 0,
+    "type": "pool_registration",
+    "pool_id": "pool1e5u8kxywz7mdup0wwew4mjfqkku0dgmheywmcqmwaln270u54eq",
+    "pool_id_hex": "cd387b188e17b6de05ee765d5dc920b5b8f6a377c91dbc036eefe6af",
+    "vrf_key_hash": "352169b6d17be341c3fec441d69fa56cd4093ff77f748bb0a98866cbc0b6ea0e",
+    "pledge": "9000000000",
+    "cost": "170000000",
+    "margin": {
+     "numerator": 1,
+     "denominator": 100
+    },
+    "reward_account": "stake1u8700fne7tcz8snzv0qqvrw0wfpqkz570tc479w3560ayvq8u8500",
+    "reward_account_hex": "e1fcf7a679f2f023c26263c0060dcf72420b0a9e7af15f15d1a69fd230",
+    "owners": [
+     "fcf7a679f2f023c26263c0060dcf72420b0a9e7af15f15d1a69fd230"
+    ],
+    "relays": [
+     {
+      "type": "multi_host_name",
+      "dns_name": "_cardano._tcp.mainnet.rusty.wlf.ovh"
+     }
+    ],
+    "metadata": {
+     "url": "https://wlf.ovh/mainnet/rust1.md.json",
+     "hash": "bbd5eb1c35cd9778fa6be88adcdd9f515b1ebb69d01ce786b470fe404be5af6d"
+    }
+   },
+   {
+    "index": 1,
+    "type": "stake_delegation",
+    "stake_credential": {
+     "type": "key",
+     "hash": "fcf7a679f2f023c26263c0060dcf72420b0a9e7af15f15d1a69fd230"
+    },
+    "pool_id": "pool1e5u8kxywz7mdup0wwew4mjfqkku0dgmheywmcqmwaln270u54eq",
+    "pool_id_hex": "cd387b188e17b6de05ee765d5dc920b5b8f6a377c91dbc036eefe6af"
+   }
+  ],
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "cd387b188e17b6de05ee765d5dc920b5b8f6a377c91dbc036eefe6af",
+     "vkey": "e498a1726c72a9f6ce2d3f5eb03a05c24dcbcfde22c7bfab781d3e81f8fc5fdc",
+     "signature": "a471b70034ab5e031f64ef67575e7cf5d73ebf1da7e7207d0db88439c0eef5c3a93a71f36b861b5f9d0dbac44487ffcce80d7074cf45e09ea08dcaa175c0cf0d"
+    },
+    {
+     "key_hash": "dd11d31de0e011b9dbfef3e11ff8e30647a39c66ca8175cf1c41c47f",
+     "vkey": "f84bba1ee8416c64acd70c5c50c50437dee0f857679d7138f81ea03415ad6f31",
+     "signature": "e138fbe669418452a737ef3f6a4063ab7acd5411c05cfa0b15e8d7bc5cecbc8bd6c82e1cff5a4c376327f7ad76ec7336b0ae481a0672cce898286a38537e030d"
+    },
+    {
+     "key_hash": "fcf7a679f2f023c26263c0060dcf72420b0a9e7af15f15d1a69fd230",
+     "vkey": "e053421910e052e0dbb94b0b9220bc966b5c646ca7460a982890fcf9c9ad3506",
+     "signature": "f6958bca95bc2804f30dab60a3d9d6b24105de62e02cafa7f4e36ff1c60ab64c752df0f385815513f6321bebd649773dbb166efc89c8f2607b768f9d55ac4002"
+    }
+   ]
+  }
+ }
+}

@@ -933,6 +933,16 @@ mod tests {
             "cardano.tools_shelley_addr_extract_stake_cred(text)",
             "cardano.tools_shelley_addr_get_type(text)",
             "cardano.tools_verify_cip88_pool_key_registration(bytea)",
+            "cardano.tx_decode(bytea)",
+            "cardano.tx_decode(bytea,boolean)",
+            "cardano.tx_decode_text(bytea)",
+            "cardano.tx_decode_text(bytea,boolean)",
+            "cardano.tx_output(bytea,integer)",
+            "cardano.tx_output(bytea,integer,boolean)",
+            "cardano.tx_output_text(bytea,integer)",
+            "cardano.tx_output_text(bytea,integer,boolean)",
+            "cardano.tx_hash(bytea)",
+            "cardano.tx_decode_error(bytea)",
         ];
 
         for signature in signatures {
@@ -977,5 +987,323 @@ mod tests {
         assert!(spi_get_bool(
             "SELECT cardano.cbor_decode_jsonb_hex2bytea('\\x4101'::bytea, false) = to_jsonb('\\x01'::text)"
         ));
+    }
+
+    // Transactions. The two below are from mainnet: the smallest Byron and
+    // Shelley transactions of a sample taken across both eras.
+    const BYRON_TX: &str = "839f8200d8185824825820d67dd6183a8b4041af5675aecf34b76198e2b8e6d843d58023e0fa81b1320a5101ff9f8282d818582183581cd18f17429af63243b54d6cd89dc577f11215e6c3f50cb6f62e4644eaa0001a7b1f89351a194f672fffa0";
+    const BYRON_TX_HASH: &str = "3c36a3696566a317fd86c5ea29ab984fd942b6ac472d2aef5c5c7aae95636202";
+    const SHELLEY_TX: &str = "83a4008182582002841fa6edbde9b2abe5142e05cee10e962c30314acc51047ad210524eb367490e018182583901cc18a7f5ae47a15b2bff9d9b79fcda292683c99657d41d3f30b56fddc16dbe4a9f71c312ae15003f778b3ba87ffd4b05ac9a2046178ad4e51a13100bba021a0002b839031a05f5e100a1008182582011d2b3062d97b0d41636ed3c1821dc2b141690023175eb94cfe8e57fd3147d0d5840070c9d002fd7ec53df3db2f754768844bb01ecfe423f3863a0144ba83e6a11ebc55365ff53124132570b96c4c125e55493088c1c0e0a84ea2359f6995ffc780cf6";
+    const SHELLEY_TX_HASH: &str = "76ca217abe3cd29d6486a587cc366320d3499f5783c538b8c0a661b8b093b422";
+    // A hand-built transaction whose only output has the inline datum 2^64,
+    // written as a CBOR bignum, at an enterprise address of 28 zero bytes.
+    const BIGNUM_DATUM_TX: &str = "84a300800181a300581d61000000000000000000000000000000000000000000000000000000000100028201d8184bc2490100000000000000000200a0f5f6";
+
+    fn spi_get_text(query: &str) -> String {
+        Spi::get_one::<String>(query)
+            .expect("SPI query failed")
+            .expect("SPI query returned NULL")
+    }
+
+    #[pg_test]
+    fn test_tx_hash() {
+        let shelley = crate::cardano::tx_hash(&hex::decode(SHELLEY_TX).unwrap());
+        assert_eq!(hex::encode(shelley), SHELLEY_TX_HASH);
+        // A Byron transaction is hashed whole.
+        let byron = crate::cardano::tx_hash(&hex::decode(BYRON_TX).unwrap());
+        assert_eq!(hex::encode(byron), BYRON_TX_HASH);
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_hash('\\x{SHELLEY_TX}'::bytea) = '\\x{SHELLEY_TX_HASH}'::bytea"
+        )));
+    }
+
+    #[pg_test]
+    fn test_tx_decode_shelley() {
+        let tx = format!("cardano.tx_decode('\\x{SHELLEY_TX}'::bytea)");
+        assert_eq!(spi_get_text(&format!("SELECT {tx}->>'hash'")), SHELLEY_TX_HASH);
+        assert_eq!(spi_get_text(&format!("SELECT {tx}->>'fee'")), "178233");
+        assert_eq!(spi_get_text(&format!("SELECT {tx}->>'invalid_hereafter'")), "100000000");
+        assert_eq!(spi_get_text(&format!("SELECT {tx}->>'size'")), "224");
+        assert_eq!(
+            spi_get_text(&format!("SELECT {tx}->'inputs'->0->>'tx_hash'")),
+            "02841fa6edbde9b2abe5142e05cee10e962c30314acc51047ad210524eb36749"
+        );
+        assert_eq!(spi_get_text(&format!("SELECT {tx}->'inputs'->0->>'index'")), "14");
+        assert_eq!(
+            spi_get_text(&format!("SELECT {tx}->'outputs'->0->>'address'")),
+            "addr1q8xp3fl44er6zketl7wek70umg5jdq7fjetag8flxz6klhwpdkly48m3cvf2u9gq8amckwag0l75kpdvngsyv9u26njswfy0k6"
+        );
+        assert_eq!(
+            spi_get_text(&format!("SELECT {tx}->'outputs'->0->>'stake_address'")),
+            "stake1u8qkm0j2nacuxy4wz5qr7aut8w58ll2tqkkf5gzxz79dfeg8kj4wn"
+        );
+        assert_eq!(spi_get_text(&format!("SELECT {tx}->'outputs'->0->>'value'")), "319818682");
+        assert_eq!(
+            spi_get_text(&format!("SELECT {tx}->'witnesses'->'vkey_witnesses'->0->>'key_hash'")),
+            "6f552c18cd153e39cad53868a774ccb983349d7ed986fe3859154ba5"
+        );
+        // A Shelley envelope carries no validity flag, and absent fields are left out.
+        assert!(spi_get_bool(&format!(
+            "SELECT NOT {tx} ?| ARRAY['is_valid', 'certificates', 'mint', 'auxiliary_data']"
+        )));
+    }
+
+    #[pg_test]
+    fn test_tx_decode_byron() {
+        let tx = format!("cardano.tx_decode('\\x{BYRON_TX}'::bytea)");
+        assert_eq!(spi_get_text(&format!("SELECT {tx}->>'hash'")), BYRON_TX_HASH);
+        assert_eq!(
+            spi_get_text(&format!("SELECT {tx}->'outputs'->0->>'address'")),
+            "Ae2tdPwUPEZHiXixpj6Xdju5jti25cY7QhjHZ3WiZypCsfEJoJx5fGujAKn"
+        );
+        assert_eq!(spi_get_text(&format!("SELECT {tx}->'outputs'->0->>'value'")), "424634159");
+        assert_eq!(
+            spi_get_text(&format!("SELECT {tx}->'inputs'->0->>'tx_hash'")),
+            "d67dd6183a8b4041af5675aecf34b76198e2b8e6d843d58023e0fa81b1320a51"
+        );
+        // The stored form of a Byron transaction has no fee and no witnesses.
+        assert!(spi_get_bool(&format!("SELECT NOT {tx} ?| ARRAY['fee', 'witnesses']")));
+    }
+
+    #[pg_test]
+    fn test_tx_decode_keeps_wide_numbers_exact() {
+        let tx = format!("cardano.tx_decode('\\x{BIGNUM_DATUM_TX}'::bytea)");
+        let datum = format!("{tx}->'outputs'->0->'inline_datum'");
+        assert_eq!(
+            spi_get_text(&format!("SELECT {datum}->'value'->>'int'")),
+            "18446744073709551616"
+        );
+        assert!(spi_get_bool(&format!(
+            "SELECT ({datum}->'value'->'int')::numeric = 18446744073709551616"
+        )));
+        assert_eq!(spi_get_text(&format!("SELECT {datum}->>'bytes'")), "c249010000000000000000");
+        // The datum hash is taken over those bytes.
+        assert!(spi_get_bool(&format!(
+            "SELECT {tx}->'outputs'->0->>'datum_hash' = encode(cardano.blake2b_hash('\\xc249010000000000000000'::bytea, 32), 'hex')"
+        )));
+        assert!(spi_get_bool(&format!("SELECT ({tx}->>'is_valid')::boolean")));
+    }
+
+    #[pg_test]
+    fn test_tx_decode_without_bytes() {
+        let with_bytes = format!("cardano.tx_decode('\\x{BIGNUM_DATUM_TX}'::bytea, true)");
+        let without_bytes = format!("cardano.tx_decode('\\x{BIGNUM_DATUM_TX}'::bytea, false)");
+        let datum = "'{outputs,0,inline_datum}'";
+        assert!(spi_get_bool(&format!("SELECT ({with_bytes} #> {datum}) ? 'bytes'")));
+        assert!(spi_get_bool(&format!("SELECT NOT ({without_bytes} #> {datum}) ? 'bytes'")));
+        assert!(spi_get_bool(&format!(
+            "SELECT {with_bytes} #- '{{outputs,0,inline_datum,bytes}}' = {without_bytes}"
+        )));
+        // One argument means bytes are included.
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_decode('\\x{BIGNUM_DATUM_TX}'::bytea) = {with_bytes}"
+        )));
+    }
+
+    #[pg_test]
+    fn test_tx_output() {
+        let cbor = format!("'\\x{SHELLEY_TX}'::bytea");
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_output({cbor}, 0) = cardano.tx_decode({cbor})->'outputs'->0"
+        )));
+        assert!(spi_get_bool(&format!("SELECT cardano.tx_output({cbor}, 1) IS NULL")));
+        assert!(spi_get_bool(&format!("SELECT cardano.tx_output({cbor}, -1) IS NULL")));
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_output({cbor}, 0, false) = cardano.tx_output({cbor}, 0, true)"
+        )));
+    }
+
+    #[pg_test]
+    fn test_tx_decode_text() {
+        let cbor = format!("'\\x{SHELLEY_TX}'::bytea");
+        // The text is as the decoder wrote it; `tx_decode` is that text as jsonb.
+        let text = crate::cardano::tx_decode_text(&hex::decode(SHELLEY_TX).unwrap(), true);
+        assert_eq!(spi_get_text(&format!("SELECT cardano.tx_decode_text({cbor})")), text);
+        assert!(text.starts_with(&format!("{{\"hash\":\"{SHELLEY_TX_HASH}\",")));
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_decode_text({cbor})::jsonb = cardano.tx_decode({cbor})"
+        )));
+        // A number wider than 64 bits is written in full.
+        let bignum = format!("'\\x{BIGNUM_DATUM_TX}'::bytea");
+        assert!(spi_get_bool(&format!(
+            "SELECT position('\"int\":18446744073709551616' in cardano.tx_decode_text({bignum})) > 0"
+        )));
+        // One argument means bytes are included.
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_decode_text({bignum}) = cardano.tx_decode_text({bignum}, true)"
+        )));
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_decode_text({bignum}, false)::jsonb = cardano.tx_decode({bignum}, false)"
+        )));
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_decode_text({bignum}, false) <> cardano.tx_decode_text({bignum}, true)"
+        )));
+    }
+
+    #[pg_test]
+    fn test_tx_output_text() {
+        let cbor = format!("'\\x{BIGNUM_DATUM_TX}'::bytea");
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_output_text({cbor}, 0)::jsonb = cardano.tx_decode({cbor})->'outputs'->0"
+        )));
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_output_text({cbor}, 0) = cardano.tx_output_text({cbor}, 0, true)"
+        )));
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_output_text({cbor}, 0, false)::jsonb = cardano.tx_output({cbor}, 0, false)"
+        )));
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_output_text({cbor}, 0, false) <> cardano.tx_output_text({cbor}, 0, true)"
+        )));
+        assert!(spi_get_bool(&format!("SELECT cardano.tx_output_text({cbor}, 1) IS NULL")));
+        assert!(spi_get_bool(&format!("SELECT cardano.tx_output_text({cbor}, -1) IS NULL")));
+    }
+
+    #[pg_test]
+    fn test_tx_jsonb_functions_are_inlined() {
+        // `tx_decode` and `tx_output` are SQL functions over the text ones.
+        // The planner puts their body in place of the call, so the plan of a
+        // query that calls them shows the text function and the cast.
+        let plan = Spi::connect_mut(|client| {
+            client
+                .update(
+                    "EXPLAIN (VERBOSE, COSTS OFF) \
+                     SELECT cardano.tx_decode(b), cardano.tx_decode(b, false), \
+                            cardano.tx_output(b, 0), cardano.tx_output(b, 0, false) \
+                     FROM (VALUES ('\\x00'::bytea), ('\\x01'::bytea)) AS t (b)",
+                    None,
+                    &[],
+                )
+                .expect("EXPLAIN failed")
+                .map(|row| row.get::<String>(1).unwrap().unwrap())
+                .collect::<Vec<_>>()
+                .join("\n")
+        });
+        for text_function in ["cardano.tx_decode_text(", "cardano.tx_output_text("] {
+            assert_eq!(plan.matches(text_function).count(), 2, "{text_function} in the plan:\n{plan}");
+        }
+        assert_eq!(plan.matches("::jsonb").count(), 4, "casts in the plan:\n{plan}");
+        assert!(!plan.contains("tx_decode("), "tx_decode is not inlined:\n{plan}");
+        assert!(!plan.contains("tx_output("), "tx_output is not inlined:\n{plan}");
+    }
+
+    #[pg_test]
+    fn test_tx_decode_error() {
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_decode_error('\\x{SHELLEY_TX}'::bytea) IS NULL"
+        )));
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_decode_error('\\x{BYRON_TX}'::bytea) IS NULL"
+        )));
+        assert_eq!(
+            spi_get_text("SELECT cardano.tx_decode_error('\\x00'::bytea)"),
+            "at byte 0 (transaction): expected array, found unsigned integer"
+        );
+        // A transaction cut short, and one with bytes after it.
+        let cut = &SHELLEY_TX[..SHELLEY_TX.len() - 2];
+        assert_eq!(
+            spi_get_text(&format!("SELECT cardano.tx_decode_error('\\x{cut}'::bytea)")),
+            "at byte 223 (transaction): unexpected end of input"
+        );
+        assert_eq!(
+            spi_get_text(&format!("SELECT cardano.tx_decode_error('\\x{SHELLEY_TX}00'::bytea)")),
+            "at byte 224: unexpected bytes after the transaction"
+        );
+    }
+
+    #[pg_test(
+        error = "invalid transaction CBOR at byte 0 (transaction): expected array, found unsigned integer"
+    )]
+    fn test_tx_decode_rejects_invalid_input() {
+        Spi::run("SELECT cardano.tx_decode('\\x00'::bytea)").unwrap();
+    }
+
+    #[pg_test]
+    fn test_tx_strict_null_propagation() {
+        assert!(spi_get_bool("SELECT cardano.tx_decode(NULL::bytea) IS NULL"));
+        assert!(spi_get_bool("SELECT cardano.tx_decode(NULL::bytea, true) IS NULL"));
+        assert!(spi_get_bool("SELECT cardano.tx_decode('\\x00'::bytea, NULL::boolean) IS NULL"));
+        assert!(spi_get_bool("SELECT cardano.tx_decode_text(NULL::bytea) IS NULL"));
+        assert!(spi_get_bool("SELECT cardano.tx_decode_text(NULL::bytea, true) IS NULL"));
+        assert!(spi_get_bool("SELECT cardano.tx_output(NULL::bytea, 0) IS NULL"));
+        assert!(spi_get_bool("SELECT cardano.tx_output(NULL::bytea, 0, true) IS NULL"));
+        assert!(spi_get_bool("SELECT cardano.tx_output('\\x00'::bytea, NULL::integer) IS NULL"));
+        assert!(spi_get_bool("SELECT cardano.tx_output_text(NULL::bytea, 0) IS NULL"));
+        assert!(spi_get_bool("SELECT cardano.tx_output_text(NULL::bytea, 0, true) IS NULL"));
+        assert!(spi_get_bool("SELECT cardano.tx_hash(NULL::bytea) IS NULL"));
+        assert!(spi_get_bool("SELECT cardano.tx_decode_error(NULL::bytea) IS NULL"));
+    }
+
+    /// A hand-built transaction, as hexadecimal: one output with the given
+    /// inline datum, one native script among the witnesses, and the given
+    /// metadata under label 1.
+    fn tx_with(datum: &[u8], native_script: &[u8], metadatum: &[u8]) -> String {
+        let mut tx = hex::decode(format!("84a300800181a300581d61{}0100028201d81859", "00".repeat(28))).unwrap();
+        tx.extend(u16::try_from(datum.len()).unwrap().to_be_bytes());
+        tx.extend(datum);
+        tx.extend([0x02, 0x00, 0xa1, 0x01, 0x81]);
+        tx.extend(native_script);
+        tx.extend([0xf5, 0xa1, 0x01]);
+        tx.extend(metadatum);
+        hex::encode(tx)
+    }
+
+    /// `sig` with a key hash of 28 zero bytes.
+    fn signature_script() -> Vec<u8> {
+        hex::decode(format!("8200581c{}", "00".repeat(28))).unwrap()
+    }
+
+    #[pg_test]
+    fn test_tx_decode_reads_deep_nesting() {
+        // Plutus maps, native scripts and metadata lists, each nested 20,000
+        // levels deep, which is more than a transaction on mainnet has room
+        // for. The decoder reads 1,024 levels of each and returns the rest as
+        // raw CBOR, which keeps the JSON within what PostgreSQL parses.
+        let levels = 20_000;
+        let datum = [[0xa1, 0x00].repeat(levels), vec![0x00]].concat();
+        let script = [[0x82, 0x01, 0x81].repeat(levels), signature_script()].concat();
+        let metadatum = [vec![0x81; levels], vec![0x00]].concat();
+        let tx = format!(
+            "cardano.tx_decode('\\x{}'::bytea)",
+            tx_with(&datum, &script, &metadatum)
+        );
+        assert_eq!(spi_get_text(&format!("SELECT jsonb_typeof({tx})")), "object");
+        let datum_value = format!("{tx}->'outputs'->0->'inline_datum'->'value'");
+        assert_eq!(
+            spi_get_text(&format!("SELECT jsonb_typeof({datum_value}->'map'->0->'v'->'map')")),
+            "array"
+        );
+        for (what, start_of_the_rest) in [
+            ("the datum", "a100a100"),
+            ("the native script", "820181820181"),
+            ("the metadata", "81818181"),
+        ] {
+            assert!(
+                spi_get_bool(&format!(
+                    "SELECT position('\"cbor\": \"{start_of_the_rest}' in {tx}::text) > 0"
+                )),
+                "{what} has no raw CBOR"
+            );
+        }
+        assert!(spi_get_bool(&format!(
+            "SELECT cardano.tx_output('\\x{}'::bytea, 0) = {tx}->'outputs'->0",
+            tx_with(&datum, &script, &metadatum)
+        )));
+    }
+
+    #[pg_test]
+    fn test_tx_decode_bounds_keys_inside_keys() {
+        // Metadata in which each map is the key of the next, 200 times. Only
+        // the outermost ones are written out; the rest is raw CBOR.
+        let metadatum = [vec![0xa1; 200], vec![0x00; 201]].concat();
+        let tx = format!(
+            "cardano.tx_decode('\\x{}'::bytea)",
+            tx_with(&[0x00], &signature_script(), &metadatum)
+        );
+        assert!(spi_get_bool(&format!("SELECT length({tx}::text) < 4000")));
+        assert_eq!(
+            spi_get_text(&format!("SELECT jsonb_typeof({tx}->'auxiliary_data'->'metadata'->'1')")),
+            "object"
+        );
     }
 }

@@ -1,0 +1,88 @@
+{
+ "network": "mainnet",
+ "tx_hash": "fff0df644d328a5367212f45bab59060bde3c4091dc96c723062896fd6197314",
+ "structures": [
+  "action:info",
+  "address:addr1v",
+  "body:collateral_inputs",
+  "body:collateral_return",
+  "body:proposal_procedures",
+  "body:required_signers",
+  "body:total_collateral",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (26 fields compared, all equal)",
+ "cbor": "84a800d9010282825820b2a591ac219ce6dcca5847e0248015209c7cb0436aa6bd6863d0c1f152a60bc500825820f1eebefb5cea134fb02ce9bc07bc40f41cb7d66895b72890486ac72133ce4d28000dd9010281825820b2a591ac219ce6dcca5847e0248015209c7cb0436aa6bd6863d0c1f152a60bc500018182581d619de6194b5f8c5c5547f3735f7d1e53b83c15134abe89de232fd162e71a0010792b1082581d619de6194b5f8c5c5547f3735f7d1e53b83c15134abe89de232fd162e71a000ef628111a00048908021a000306050ed9010281581c9de6194b5f8c5c5547f3735f7d1e53b83c15134abe89de232fd162e714d9010281841b000000174876e800581de111ce01cd0e4dbba24d7f99d3516ae9229f0199ed4b9315fe4693b64b810682787b68747470733a2f2f7261772e67697468756275736572636f6e74656e742e636f6d2f496e746572736563744d424f2f676f7665726e616e63652d616374696f6e732f726566732f68656164732f6d61696e2f6d61696e6e65742f323032342d31312d31392d696e666f68662f6d657461646174612e6a736f6e6c64582093106d082a93e94df5aff74f678438bae3a647dac63465fbfcde6a3058f41a1ea100d90102818258204875efa51fa3649240cc150cca73f8ec7f48123a6e22995cfd2041b6dbac4fad5840aa29ecde620dfd7f77d86e27439e8bb6dcd09f9c66a1754301192041189a7c3ccc3f89e6470b43fb118c697687377fbfe9e98e8421a706719d2c863b33f93304f5f6",
+ "expected": {
+  "hash": "fff0df644d328a5367212f45bab59060bde3c4091dc96c723062896fd6197314",
+  "size": 561,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "b2a591ac219ce6dcca5847e0248015209c7cb0436aa6bd6863d0c1f152a60bc5",
+    "index": 0
+   },
+   {
+    "tx_hash": "f1eebefb5cea134fb02ce9bc07bc40f41cb7d66895b72890486ac72133ce4d28",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1vxw7vx2tt7x9c4287de47lg72wurc9gnf2lgnh3r9lgk9ecrq93wg",
+    "address_hex": "619de6194b5f8c5c5547f3735f7d1e53b83c15134abe89de232fd162e7",
+    "payment_credential": {
+     "type": "key",
+     "hash": "9de6194b5f8c5c5547f3735f7d1e53b83c15134abe89de232fd162e7"
+    },
+    "value": "1079595"
+   }
+  ],
+  "fee": "198149",
+  "collateral_inputs": [
+   {
+    "tx_hash": "b2a591ac219ce6dcca5847e0248015209c7cb0436aa6bd6863d0c1f152a60bc5",
+    "index": 0
+   }
+  ],
+  "required_signers": [
+   "9de6194b5f8c5c5547f3735f7d1e53b83c15134abe89de232fd162e7"
+  ],
+  "collateral_return": {
+   "index": 1,
+   "address": "addr1vxw7vx2tt7x9c4287de47lg72wurc9gnf2lgnh3r9lgk9ecrq93wg",
+   "address_hex": "619de6194b5f8c5c5547f3735f7d1e53b83c15134abe89de232fd162e7",
+   "payment_credential": {
+    "type": "key",
+    "hash": "9de6194b5f8c5c5547f3735f7d1e53b83c15134abe89de232fd162e7"
+   },
+   "value": "980520"
+  },
+  "total_collateral": "297224",
+  "proposal_procedures": [
+   {
+    "index": 0,
+    "deposit": "100000000000",
+    "reward_account": "stake1uyguuqwdpexmhgjd07vax5t2ay3f7qvea49ex907g6fmvjclq6l03",
+    "reward_account_hex": "e111ce01cd0e4dbba24d7f99d3516ae9229f0199ed4b9315fe4693b64b",
+    "anchor": {
+     "url": "https://raw.githubusercontent.com/IntersectMBO/governance-actions/refs/heads/main/mainnet/2024-11-19-infohf/metadata.jsonld",
+     "data_hash": "93106d082a93e94df5aff74f678438bae3a647dac63465fbfcde6a3058f41a1e"
+    },
+    "action": {
+     "type": "info"
+    }
+   }
+  ],
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "9de6194b5f8c5c5547f3735f7d1e53b83c15134abe89de232fd162e7",
+     "vkey": "4875efa51fa3649240cc150cca73f8ec7f48123a6e22995cfd2041b6dbac4fad",
+     "signature": "aa29ecde620dfd7f77d86e27439e8bb6dcd09f9c66a1754301192041189a7c3ccc3f89e6470b43fb118c697687377fbfe9e98e8421a706719d2c863b33f93304"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "network": "preprod",
+ "tx_hash": "9d9757188cab05a6a1a4cb3d34d69cabd63faedf9fb0e436144c3b36d34625b5",
+ "structures": [
+  "repeated_reference_input",
+  "address:addr_t",
+  "body:collateral_inputs",
+  "body:collateral_return",
+  "body:reference_inputs",
+  "body:total_collateral",
+  "invalid_transaction",
+  "redeemer:spend",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "db-sync's tables on preprod, read through Koios tx_info (34 checks, all equal). The transaction writes a reference input twice. db-sync has it once.",
+ "cbor": "84a800818258203557930cf6f5b49db956646dcc1b6601b5080751795d2e48e0c20b33a890814a000d8182582033bc44087fe22bfffb53f4266c541440924b74555cb24c953ea00ecdd1618b600112818258203557930cf6f5b49db956646dcc1b6601b5080751795d2e48e0c20b33a890814a000181a2005839005e3875fc5f4f7a51f72cea2c61477b756951e9c5e7b00a904c9d95d7c6df037ebf40f40289d16c867f55a3fa9da9ae2294f7e0983f9eabad011a012c992010a2005839005e3875fc5f4f7a51f72cea2c61477b756951e9c5e7b00a904c9d95d7c6df037ebf40f40289d16c867f55a3fa9da9ae2294f7e0983f9eabad011a04bb43ab111a0006ddd0021a000493e00b5820cb2827f28bd78da53ebf5cc8dda42979e9972d7e03f22e60d29e326ded0d31faa20081825820bfd06b5d1fc8236e8670dfdc7d3b2910b374b39c56f0a4929341f43755ac0b7f58404fcf82cc7d78ce2b7f7ea2f6a30bf71f31f89abc55a16a1ab93f41a7badb5ec56c0aa7d5a1d418c9931e02cbe256b0c55c9a41cd2b2479cfbdcb5efdb067a0060581840000d8799f182aff820101f4f6",
+ "expected": {
+  "hash": "9d9757188cab05a6a1a4cb3d34d69cabd63faedf9fb0e436144c3b36d34625b5",
+  "size": 420,
+  "is_valid": false,
+  "inputs": [
+   {
+    "tx_hash": "3557930cf6f5b49db956646dcc1b6601b5080751795d2e48e0c20b33a890814a",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr_test1qp0rsa0uta8h550h9n4zcc280d6kj50fchnmqz5sfjwet47xmupha06q7spgn5tvsel4tgl6nk56ug557lsfs0u74wkshqnlhx",
+    "address_hex": "005e3875fc5f4f7a51f72cea2c61477b756951e9c5e7b00a904c9d95d7c6df037ebf40f40289d16c867f55a3fa9da9ae2294f7e0983f9eabad",
+    "payment_credential": {
+     "type": "key",
+     "hash": "5e3875fc5f4f7a51f72cea2c61477b756951e9c5e7b00a904c9d95d7"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "c6df037ebf40f40289d16c867f55a3fa9da9ae2294f7e0983f9eabad"
+    },
+    "stake_address": "stake_test1urrd7qm7haq0gq5f69kgvl6450afm2dwy2200cyc8702htg2408h4",
+    "value": "19700000"
+   }
+  ],
+  "fee": "300000",
+  "script_data_hash": "cb2827f28bd78da53ebf5cc8dda42979e9972d7e03f22e60d29e326ded0d31fa",
+  "collateral_inputs": [
+   {
+    "tx_hash": "33bc44087fe22bfffb53f4266c541440924b74555cb24c953ea00ecdd1618b60",
+    "index": 1
+   }
+  ],
+  "collateral_return": {
+   "index": 1,
+   "address": "addr_test1qp0rsa0uta8h550h9n4zcc280d6kj50fchnmqz5sfjwet47xmupha06q7spgn5tvsel4tgl6nk56ug557lsfs0u74wkshqnlhx",
+   "address_hex": "005e3875fc5f4f7a51f72cea2c61477b756951e9c5e7b00a904c9d95d7c6df037ebf40f40289d16c867f55a3fa9da9ae2294f7e0983f9eabad",
+   "payment_credential": {
+    "type": "key",
+    "hash": "5e3875fc5f4f7a51f72cea2c61477b756951e9c5e7b00a904c9d95d7"
+   },
+   "stake_credential": {
+    "type": "key",
+    "hash": "c6df037ebf40f40289d16c867f55a3fa9da9ae2294f7e0983f9eabad"
+   },
+   "stake_address": "stake_test1urrd7qm7haq0gq5f69kgvl6450afm2dwy2200cyc8702htg2408h4",
+   "value": "79381419"
+  },
+  "total_collateral": "450000",
+  "reference_inputs": [
+   {
+    "tx_hash": "3557930cf6f5b49db956646dcc1b6601b5080751795d2e48e0c20b33a890814a",
+    "index": 0
+   }
+  ],
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "5e3875fc5f4f7a51f72cea2c61477b756951e9c5e7b00a904c9d95d7",
+     "vkey": "bfd06b5d1fc8236e8670dfdc7d3b2910b374b39c56f0a4929341f43755ac0b7f",
+     "signature": "4fcf82cc7d78ce2b7f7ea2f6a30bf71f31f89abc55a16a1ab93f41a7badb5ec56c0aa7d5a1d418c9931e02cbe256b0c55c9a41cd2b2479cfbdcb5efdb067a006"
+    }
+   ],
+   "redeemers": [
+    {
+     "purpose": "spend",
+     "index": 0,
+     "data": {
+      "hash": "fcaa61fb85676101d9e3398a484674e71c45c3fd41b492682f3b0054f4cf3273",
+      "bytes": "d8799f182aff",
+      "value": {
+       "constructor": 0,
+       "fields": [
+        {
+         "int": 42
+        }
+       ]
+      }
+     },
+     "ex_units": {
+      "mem": 1,
+      "steps": 1
+     }
+    }
+   ]
+  }
+ }
+}

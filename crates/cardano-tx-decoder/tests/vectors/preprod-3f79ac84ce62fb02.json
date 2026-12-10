@@ -1,0 +1,116 @@
+{
+ "network": "preprod",
+ "tx_hash": "3f79ac84ce62fb0223176905c757594130177c21963ab1964aa5d4def04a861e",
+ "structures": [
+  "repeated_mint_policy",
+  "address:addr_t",
+  "body:collateral_inputs",
+  "body:mint",
+  "output:assets",
+  "redeemer:mint",
+  "witness:vkey_witnesses",
+  "witness_script:plutus_v1"
+ ],
+ "checked_against": "db-sync's tables on preprod, read through Koios tx_info (37 checks, all equal). The transaction writes one policy twice in its mint field. Only what the second entry names was minted.",
+ "cbor": "84a600818258201d3ae3ffec2d9228c7d5bb9870f5cff032d0f31c83c22c4bd7c5e3ffead4470c0001818258390079467c69a9ac66280174d09d62575ba955748b21dec3b483a9469a65cc339a35f9e0fe039cf510c761d4dd29040c48e9657fdac7e9c01d94821b0000000253e00ccca1581cf923673e7bc027eba929a9086b7b04a126a18ef524b41db6fb014a26a24a414c414c415f54455354024c4741474147415f544553543202021a0002c20e09a2581cf923673e7bc027eba929a9086b7b04a126a18ef524b41db6fb014a26a14a414c414c415f5445535401581cf923673e7bc027eba929a9086b7b04a126a18ef524b41db6fb014a26a14c4741474147415f5445535432010b5820e4af6dc836dada8e84d698b26252f8586f4261ddc6090fc22eac4a059bfe6b040d8382582078869651d619a1832d90b7c843f6d674707fc4c1c2a24e205145656aba7533f600825820c111c9d57fb9ee06f54f0f8bc035f9762db24eada643509afbdbbae98b3ae8f800825820ceff84520384d2f4cdf2017bab6b86a7b46b81ef8e40c3d4f08b699a8a27bade00a30081825820489ef28ea97f719ee7768645fc74b811c271e5d7ef06c2310854db30158e945d584023dcbaf18dff2ed33a436cbc9036c70deacb573d810df73c41c72c0ebc6183f3d5b44d24d9689db9d3254f3a6720f71175bc1ac32607758276c2cf64ca7dbb0403815251010000322253330034a229309b2b2b9a0105828401000182190bb91a000c79f88401000282190bb91a000c79f8f5f6",
+ "expected": {
+  "hash": "3f79ac84ce62fb0223176905c757594130177c21963ab1964aa5d4def04a861e",
+  "size": 566,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "1d3ae3ffec2d9228c7d5bb9870f5cff032d0f31c83c22c4bd7c5e3ffead4470c",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr_test1qpu5vlrf4xkxv2qpwngf6cjhtw542ayty80v8dyr49rf5ewvxwdrt70qlcpeeagscasafhffqsxy36t90ldv06wqrk2qum8x5w",
+    "address_hex": "0079467c69a9ac66280174d09d62575ba955748b21dec3b483a9469a65cc339a35f9e0fe039cf510c761d4dd29040c48e9657fdac7e9c01d94",
+    "payment_credential": {
+     "type": "key",
+     "hash": "79467c69a9ac66280174d09d62575ba955748b21dec3b483a9469a65"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "cc339a35f9e0fe039cf510c761d4dd29040c48e9657fdac7e9c01d94"
+    },
+    "stake_address": "stake_test1urxr8x34l8s0uquu75gvwcw5m55sgrzga9jhlkk8a8qpm9q9p2w0s",
+    "value": "9997126860",
+    "assets": [
+     {
+      "policy_id": "f923673e7bc027eba929a9086b7b04a126a18ef524b41db6fb014a26",
+      "asset_name": "414c414c415f54455354",
+      "fingerprint": "asset1krp4yg372pe7crxvu4whe4ld5ay84spm8glx6r",
+      "quantity": "2"
+     },
+     {
+      "policy_id": "f923673e7bc027eba929a9086b7b04a126a18ef524b41db6fb014a26",
+      "asset_name": "4741474147415f5445535432",
+      "fingerprint": "asset1lvjc2v8eu5mqqvryv7eva2kxpfh34rpvpplp2k",
+      "quantity": "2"
+     }
+    ]
+   }
+  ],
+  "fee": "180750",
+  "mint": [
+   {
+    "policy_id": "f923673e7bc027eba929a9086b7b04a126a18ef524b41db6fb014a26",
+    "asset_name": "4741474147415f5445535432",
+    "fingerprint": "asset1lvjc2v8eu5mqqvryv7eva2kxpfh34rpvpplp2k",
+    "quantity": "1"
+   }
+  ],
+  "script_data_hash": "e4af6dc836dada8e84d698b26252f8586f4261ddc6090fc22eac4a059bfe6b04",
+  "collateral_inputs": [
+   {
+    "tx_hash": "78869651d619a1832d90b7c843f6d674707fc4c1c2a24e205145656aba7533f6",
+    "index": 0
+   },
+   {
+    "tx_hash": "c111c9d57fb9ee06f54f0f8bc035f9762db24eada643509afbdbbae98b3ae8f8",
+    "index": 0
+   },
+   {
+    "tx_hash": "ceff84520384d2f4cdf2017bab6b86a7b46b81ef8e40c3d4f08b699a8a27bade",
+    "index": 0
+   }
+  ],
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "79467c69a9ac66280174d09d62575ba955748b21dec3b483a9469a65",
+     "vkey": "489ef28ea97f719ee7768645fc74b811c271e5d7ef06c2310854db30158e945d",
+     "signature": "23dcbaf18dff2ed33a436cbc9036c70deacb573d810df73c41c72c0ebc6183f3d5b44d24d9689db9d3254f3a6720f71175bc1ac32607758276c2cf64ca7dbb04"
+    }
+   ],
+   "scripts": [
+    {
+     "hash": "f923673e7bc027eba929a9086b7b04a126a18ef524b41db6fb014a26",
+     "type": "plutus_v1",
+     "size": 18,
+     "bytes": "51010000322253330034a229309b2b2b9a01"
+    }
+   ],
+   "redeemers": [
+    {
+     "purpose": "mint",
+     "index": 0,
+     "data": {
+      "hash": "bb30a42c1e62f0afda5f0a4e8a562f7a13a24cea00ee81917b86b89e801314aa",
+      "bytes": "02",
+      "value": {
+       "int": 2
+      }
+     },
+     "ex_units": {
+      "mem": 3001,
+      "steps": 817656
+     }
+    }
+   ]
+  }
+ }
+}

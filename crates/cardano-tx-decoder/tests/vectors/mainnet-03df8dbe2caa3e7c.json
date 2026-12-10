@@ -1,0 +1,59 @@
+{
+ "network": "mainnet",
+ "tx_hash": "03df8dbe2caa3e7c27318592f65998db73eaa3cc16e7480272759fa243384760",
+ "structures": [
+  "address:addr1q",
+  "address:addr1v",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (35 fields compared, all equal)",
+ "cbor": "84a3008182582029eeb7f4ba4d7b6a93292994d2e2cd1fc9b052e9441a3ef0cdb1f75e59f3d07102018282581d610ccf4811dd5dc40827cb34da624049bd7e9a6c46d7b8cd195b2d66881a002dc6c0825839018af3b9a3ddd6596da50186f0576b0b28d4a00f00ebf3bfc1311d1f2a8d6aeaefb1c491708c8e57e5dc049af959f8506c1d5608628b644c621a0e77df68021a00028ba5a10081825820dbaeab9674d344c4084fd59e98a33aaa47fc3cd8e4c6d1cce4c09b6e4a02d6115840c396ee69be14a0b00a5ce9472949614b3d937d76b2e77dea461f108d7ca173ecf28b6b4960d68d8b7e562422d2e678ff84bb4617ac71c57ceb3cf928a551a607f5f6",
+ "expected": {
+  "hash": "03df8dbe2caa3e7c27318592f65998db73eaa3cc16e7480272759fa243384760",
+  "size": 256,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "29eeb7f4ba4d7b6a93292994d2e2cd1fc9b052e9441a3ef0cdb1f75e59f3d071",
+    "index": 2
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1vyxv7jq3m4wugzp8ev6d5cjqfx7haxnvgmtm3ngetvkkdzqqy958m",
+    "address_hex": "610ccf4811dd5dc40827cb34da624049bd7e9a6c46d7b8cd195b2d6688",
+    "payment_credential": {
+     "type": "key",
+     "hash": "0ccf4811dd5dc40827cb34da624049bd7e9a6c46d7b8cd195b2d6688"
+    },
+    "value": "3000000"
+   },
+   {
+    "index": 1,
+    "address": "addr1qx908wdrmht9jmd9qxr0q4mtpv5dfgq0qr4l807pxyw3725ddt4wlvwyj9cgerjhuhwqfxhet8u9qmqa2cyx9zmyf33qqkrwaq",
+    "address_hex": "018af3b9a3ddd6596da50186f0576b0b28d4a00f00ebf3bfc1311d1f2a8d6aeaefb1c491708c8e57e5dc049af959f8506c1d5608628b644c62",
+    "payment_credential": {
+     "type": "key",
+     "hash": "8af3b9a3ddd6596da50186f0576b0b28d4a00f00ebf3bfc1311d1f2a"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "8d6aeaefb1c491708c8e57e5dc049af959f8506c1d5608628b644c62"
+    },
+    "stake_address": "stake1uxxk46h0k8zfzuyv3et7thqyntu4n7zsdsw4vzrz3djyccspu4mvp",
+    "value": "242737000"
+   }
+  ],
+  "fee": "166821",
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "8af3b9a3ddd6596da50186f0576b0b28d4a00f00ebf3bfc1311d1f2a",
+     "vkey": "dbaeab9674d344c4084fd59e98a33aaa47fc3cd8e4c6d1cce4c09b6e4a02d611",
+     "signature": "c396ee69be14a0b00a5ce9472949614b3d937d76b2e77dea461f108d7ca173ecf28b6b4960d68d8b7e562422d2e678ff84bb4617ac71c57ceb3cf928a551a607"
+    }
+   ]
+  }
+ }
+}

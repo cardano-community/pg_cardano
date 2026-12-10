@@ -1,0 +1,49 @@
+{
+ "network": "mainnet",
+ "tx_hash": "78c6aadc9be8aca1f8dd552a996b0b9e0d5acc404337893a542bdc7475793f05",
+ "structures": [
+  "address:addr1q",
+  "body:invalid_hereafter",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (26 fields compared, all equal)",
+ "cbor": "83a400818258209999fd0a75c41b04f6214e243c532448aff7cfe14eee0450ba32dc83bf2c4b2f0001818258390106cbae0ee8902eafeb93320b1080ec1ddcc845613b2d1fc0142f65b406cbae0ee8902eafeb93320b1080ec1ddcc845613b2d1fc0142f65b41b00000001601797c2021a000286d5031a012d4236a100818258208813b840e735260282d0252fe81ecec2c0711c968acca8023af1ec821231373b58409d76e1bc351d9c658d1c6c61e58a79ece63b636ac754ec5028b7b60b9544d1296e1733296e682c56b9a2885ceec91ea2cd8bf55c03bf2d227055c43fd0ccfd05f6",
+ "expected": {
+  "hash": "78c6aadc9be8aca1f8dd552a996b0b9e0d5acc404337893a542bdc7475793f05",
+  "size": 228,
+  "inputs": [
+   {
+    "tx_hash": "9999fd0a75c41b04f6214e243c532448aff7cfe14eee0450ba32dc83bf2c4b2f",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1qyrvhtswazgzatltjveqkyyqaswaejz9vyaj687qzshktdqxewhqa6ys96h7hyejpvggpmqamnyy2cfm950uq9p0vk6qt0h20y",
+    "address_hex": "0106cbae0ee8902eafeb93320b1080ec1ddcc845613b2d1fc0142f65b406cbae0ee8902eafeb93320b1080ec1ddcc845613b2d1fc0142f65b4",
+    "payment_credential": {
+     "type": "key",
+     "hash": "06cbae0ee8902eafeb93320b1080ec1ddcc845613b2d1fc0142f65b4"
+    },
+    "stake_credential": {
+     "type": "key",
+     "hash": "06cbae0ee8902eafeb93320b1080ec1ddcc845613b2d1fc0142f65b4"
+    },
+    "stake_address": "stake1uyrvhtswazgzatltjveqkyyqaswaejz9vyaj687qzshktdqwtrlny",
+    "value": "5907126210"
+   }
+  ],
+  "fee": "165589",
+  "invalid_hereafter": "19743286",
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "117db5936f93316584756dabf1732a14687d3357d2d15fe94c475520",
+     "vkey": "8813b840e735260282d0252fe81ecec2c0711c968acca8023af1ec821231373b",
+     "signature": "9d76e1bc351d9c658d1c6c61e58a79ece63b636ac754ec5028b7b60b9544d1296e1733296e682c56b9a2885ceec91ea2cd8bf55c03bf2d227055c43fd0ccfd05"
+    }
+   ]
+  }
+ }
+}

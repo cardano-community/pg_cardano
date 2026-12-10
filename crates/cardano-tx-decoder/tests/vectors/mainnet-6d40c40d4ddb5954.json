@@ -1,0 +1,64 @@
+{
+ "network": "mainnet",
+ "tx_hash": "6d40c40d4ddb59546c52611a2e4c0a4ac7f6800598af5f61404470f472a14adc",
+ "structures": [
+  "address:addr1v",
+  "cert:drep_update",
+  "witness:vkey_witnesses"
+ ],
+ "checked_against": "Koios tx_info on mainnet (28 fields compared, all equal)",
+ "cbor": "84a400d9010281825820694e48c46e1e401838ba16caa48717193e58f0e603f2203843c18fc45647db2b00018182581d61bafd51a9f41ec7566bb0f5cf05cb1ce5477285fb189e6d474f9bb6301a0015ca26021a0002c9dd04d901028183128200581cfb9f3a5481c3c380642b13898085f3b471175f4a44e10f1566461b2482782f68747470733a2f2f746f62672e6769746875622e696f2f43617264616e6f5f506f6f6c2f647265702e6a736f6e6c6458205b9b493105b3c48ccb291cfab388625b3d5ae6da0c164687515d0c81f5b52142a100d90102828258203c4419690a7e0ce1d6142a7edfffbba00adf4bfe6255f6ea564d28766e25102e58403eb4975929551608fe9042c53b72b1f8e8f3907fa1f8f12d4f5d24a24b6a6f05b2c33cf8e6c10f4d894e157152c313317c0a94fcec92ec374570692d6708af0f82582020b02047eae87ac70d1bba4bb4f755cf2cd0bcd9b84c559d88d9107119733c8d5840ed100fd126ded674fd2940b2d9519fe910e0b7e77437a012bcd614cf7cc3d74a81988ff1d10d2d1b08cb5989a453ee2feb0ad4e3856efc01bdfc47916987b606f5f6",
+ "expected": {
+  "hash": "6d40c40d4ddb59546c52611a2e4c0a4ac7f6800598af5f61404470f472a14adc",
+  "size": 421,
+  "is_valid": true,
+  "inputs": [
+   {
+    "tx_hash": "694e48c46e1e401838ba16caa48717193e58f0e603f2203843c18fc45647db2b",
+    "index": 0
+   }
+  ],
+  "outputs": [
+   {
+    "index": 0,
+    "address": "addr1vxa065df7s0vw4ntkr6u7pwtrnj5wu59lvvfum28f7dmvvqhay3sr",
+    "address_hex": "61bafd51a9f41ec7566bb0f5cf05cb1ce5477285fb189e6d474f9bb630",
+    "payment_credential": {
+     "type": "key",
+     "hash": "bafd51a9f41ec7566bb0f5cf05cb1ce5477285fb189e6d474f9bb630"
+    },
+    "value": "1428006"
+   }
+  ],
+  "fee": "182749",
+  "certificates": [
+   {
+    "index": 0,
+    "type": "drep_update",
+    "drep_credential": {
+     "type": "key",
+     "hash": "fb9f3a5481c3c380642b13898085f3b471175f4a44e10f1566461b24",
+     "id": "drep1ytae7wj5s8pu8qry9vfcnqy97w68z96lffzwzrc4verpkfqsl8e8m"
+    },
+    "anchor": {
+     "url": "https://tobg.github.io/Cardano_Pool/drep.jsonld",
+     "data_hash": "5b9b493105b3c48ccb291cfab388625b3d5ae6da0c164687515d0c81f5b52142"
+    }
+   }
+  ],
+  "witnesses": {
+   "vkey_witnesses": [
+    {
+     "key_hash": "bafd51a9f41ec7566bb0f5cf05cb1ce5477285fb189e6d474f9bb630",
+     "vkey": "3c4419690a7e0ce1d6142a7edfffbba00adf4bfe6255f6ea564d28766e25102e",
+     "signature": "3eb4975929551608fe9042c53b72b1f8e8f3907fa1f8f12d4f5d24a24b6a6f05b2c33cf8e6c10f4d894e157152c313317c0a94fcec92ec374570692d6708af0f"
+    },
+    {
+     "key_hash": "fb9f3a5481c3c380642b13898085f3b471175f4a44e10f1566461b24",
+     "vkey": "20b02047eae87ac70d1bba4bb4f755cf2cd0bcd9b84c559d88d9107119733c8d",
+     "signature": "ed100fd126ded674fd2940b2d9519fe910e0b7e77437a012bcd614cf7cc3d74a81988ff1d10d2d1b08cb5989a453ee2feb0ad4e3856efc01bdfc47916987b606"
+    }
+   ]
+  }
+ }
+}
