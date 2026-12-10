@@ -50,6 +50,9 @@ jobs:
 
       - name: Install dependencies
         shell: bash
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+          HOMEBREW_NO_INSTALL_UPGRADE: '1'
         run: |
           case "${{ matrix.os }}" in
             linux*)
@@ -61,19 +64,36 @@ jobs:
                 ccache pkg-config
               ;;
             macos*)
-              brew install icu4c
-              brew link --force icu4c
-              brew install bash postgresql llvm curl readline bison flex \
+              brew install icu4c bash curl readline bison flex \
                 zlib openssl ccache pkg-config gettext libiconv
 
-              echo "LDFLAGS=-L$(brew --prefix icu4c)/lib" >> "$GITHUB_ENV"
-              echo "CPPFLAGS=-I$(brew --prefix icu4c)/include" >> "$GITHUB_ENV"
-              echo "PKG_CONFIG_PATH=$(brew --prefix icu4c)/lib/pkgconfig" >> "$GITHUB_ENV"
+              ICU_PREFIX="$(brew --prefix icu4c)"
+              LLVM_PREFIX="$(brew --prefix llvm@18)"
+
+              if [[ ! -f "$LLVM_PREFIX/lib/libclang.dylib" || ! -x "$LLVM_PREFIX/bin/clang" ]]; then
+                echo "::error::Preinstalled LLVM 18 clang or libclang not found"
+                exit 1
+              fi
+
+              echo "LIBCLANG_PATH=$LLVM_PREFIX/lib" >> "$GITHUB_ENV"
+              echo "CLANG_PATH=$LLVM_PREFIX/bin/clang" >> "$GITHUB_ENV"
+              echo "LDFLAGS=-L$ICU_PREFIX/lib" >> "$GITHUB_ENV"
+              echo "CPPFLAGS=-I$ICU_PREFIX/include" >> "$GITHUB_ENV"
+              echo "PKG_CONFIG_PATH=$ICU_PREFIX/lib/pkgconfig" >> "$GITHUB_ENV"
+
+              echo "Using LLVM:"
+              "$LLVM_PREFIX/bin/clang" --version
               ;;
           esac
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo-pgrx
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/cargo-pgrx
+          key: ${{ matrix.os }}-cargo-pgrx-0.20.1
 
       - name: Install cargo-pgrx 0.20.1
         shell: bash
@@ -81,6 +101,11 @@ jobs:
           CARGO_NET_RETRY: '5'
           CARGO_HTTP_TIMEOUT: '120'
         run: |
+          if cargo pgrx --version 2>/dev/null | grep -Eq '(^| )0\.20\.1$'; then
+            echo "cargo-pgrx 0.20.1 is already installed"
+            exit 0
+          fi
+
           for attempt in 1 2 3; do
             echo "Installing cargo-pgrx (attempt $attempt/3)"
 
@@ -198,6 +223,26 @@ jobs:
               echo "::error file=$archive::Release archive failed integrity checks"
               exit 1
             fi
+
+            archive_contents=$(tar -tzf "$archive")
+            for pg in 15 16 17 18 19; do
+              library_ext=so
+              if [[ "$target" == macos* && "$pg" -ge 16 ]]; then
+                library_ext=dylib
+              fi
+              library="pg_cardano/bin/pg${pg}/pg_cardano.${library_ext}"
+              if ! grep -Fxq "$library" <<< "$archive_contents"; then
+                echo "::error file=$archive::Missing library: $library"
+                exit 1
+              fi
+            done
+
+            for file in pg_cardano.control "pg_cardano--${VERSION}.sql"; do
+              if ! grep -Fxq "pg_cardano/migrations/$file" <<< "$archive_contents"; then
+                echo "::error file=$archive::Missing extension file: $file"
+                exit 1
+              fi
+            done
             archives+=("$archive")
           done
 

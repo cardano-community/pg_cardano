@@ -2,6 +2,8 @@
 # Builds distribution artifacts only for PostgreSQL versions present in both:
 # ~/.pgrx/config.toml and the crate's pgXX features in Cargo.toml.
 
+set -euo pipefail
+
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_FILE="$HOME/.pgrx/config.toml"
 CARGO_TOML="$DIR/../Cargo.toml"
@@ -99,7 +101,6 @@ BIN_DIR="$DISTR_DIR/bin"
 MIGRATIONS_DIR="$DISTR_DIR/migrations"
 OUTER_SQL_DIR="$DIR/../sql"
 
-cargo clean
 rm -rf "$DISTR_DIR"
 mkdir -p "$BIN_DIR" "$MIGRATIONS_DIR"
 
@@ -132,6 +133,10 @@ for i in "${!PG_CONFIG_KEYS[@]}"; do
   if [ -f "$PG_CONFIG" ]; then
     PG_VER_NUM=$("$PG_CONFIG" --version | awk '{print $2}' | cut -d. -f1)
     PG_VERSION="pg${PG_VER_NUM}"
+    if [[ "$PG_VERSION" != "$PG_KEY" ]]; then
+      echo "Error: $PG_CONFIG reports $PG_VERSION, expected $PG_KEY" >&2
+      exit 1
+    fi
 
     echo "Packaging for $PG_VERSION using $PG_CONFIG..."
 
@@ -139,19 +144,40 @@ for i in "${!PG_CONFIG_KEYS[@]}"; do
     TARGET_DIR="$BIN_DIR/${PG_VERSION}"
     mkdir -p "$TARGET_DIR"
 
-    cargo pgrx package --pg-config "$PG_CONFIG" --out-dir "$OUTPUT_DIR" --no-default-features
+    # Discard old package files while keeping Cargo's compilation cache.
+    rm -rf "$OUTPUT_DIR"
+    if ! cargo pgrx package --pg-config "$PG_CONFIG" --out-dir "$OUTPUT_DIR" --no-default-features; then
+      echo "Error: Packaging failed for $PG_VERSION" >&2
+      exit 1
+    fi
 
     INSTALL_DIR=$(find "$OUTPUT_DIR" -type d -name "pgrx-install")
 
     if [ -d "$INSTALL_DIR" ]; then
-      cp "$INSTALL_DIR/lib/postgresql/"* "$TARGET_DIR/" || true
-      cp "$INSTALL_DIR/share/postgresql/extension/"* "$MIGRATIONS_DIR/" || true
+      LIBRARY_EXT=so
+      if [[ "$OSTYPE" == darwin* && "$PG_VER_NUM" -ge 16 ]]; then
+        LIBRARY_EXT=dylib
+      fi
+      LIBRARY="$INSTALL_DIR/lib/postgresql/${PACKAGE_NAME}.${LIBRARY_EXT}"
+      EXTENSION_DIR="$INSTALL_DIR/share/postgresql/extension"
+      for file in "$LIBRARY" "$EXTENSION_DIR/${PACKAGE_NAME}.control" \
+        "$EXTENSION_DIR/${PACKAGE_NAME}--${PACKAGE_VERSION}.sql"; do
+        if [[ ! -s "$file" ]]; then
+          echo "Error: Required package file missing or empty for $PG_VERSION: $file" >&2
+          exit 1
+        fi
+      done
+
+      cp "$INSTALL_DIR/lib/postgresql/"* "$TARGET_DIR/"
+      cp "$EXTENSION_DIR/"* "$MIGRATIONS_DIR/"
       echo "Files successfully extracted for $PG_VERSION"
     else
-      echo "pgrx-install directory not found in $OUTPUT_DIR for $PG_VERSION"
+      echo "Error: Expected one pgrx-install directory in $OUTPUT_DIR for $PG_VERSION" >&2
+      exit 1
     fi
   else
-    echo "pg_config for $PG_KEY not found!"
+    echo "Error: pg_config for $PG_KEY not found: $PG_CONFIG" >&2
+    exit 1
   fi
 done
 
@@ -160,8 +186,8 @@ if [ "$matched_pg_features" -eq 0 ]; then
   exit 1
 fi
 
-cp "$DIR/install.sh" "$DISTR_DIR/" 2>/dev/null || true
-cp "$DIR/uninstall.sh" "$DISTR_DIR/" 2>/dev/null || true
+cp "$DIR/install.sh" "$DISTR_DIR/"
+cp "$DIR/uninstall.sh" "$DISTR_DIR/"
 cp "$OUTER_SQL_DIR"/*.sql "$MIGRATIONS_DIR/" 2>/dev/null || true
 
 echo "Packaging completed."

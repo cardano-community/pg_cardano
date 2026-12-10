@@ -51,7 +51,10 @@ echo "Package version: $PACKAGE_VERSION"
 DISTRO_DIR="$DIR/../pg_cardano"
 if [ ! -d "$DISTRO_DIR" ]; then
   echo "Directory pg_cardano not found. Running build.sh..."
-  "$DIR/build.sh"
+  if ! "$BASH" "$DIR/build.sh"; then
+    echo "Error: Distribution build failed." >&2
+    exit 1
+  fi
 fi
 
 if [ ! -d "$DISTRO_DIR" ]; then
