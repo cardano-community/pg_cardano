@@ -130,6 +130,9 @@ jobs:
         shell: bash
         run: |
           cargo pgrx init \
+            --configure-flag=--disable-cassert \
+            --configure-flag=--disable-debug \
+            --configure-flag="CPPFLAGS=${CPPFLAGS:-}" \
             --pg15 download \
             --pg16 download \
             --pg17 download \

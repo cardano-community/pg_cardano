@@ -43,7 +43,11 @@ This extension is developed with the support of the 💜 **Medusa Development Su
     ```bash
     ./install.sh
     ```
-   That's it!
+   If several PostgreSQL servers are installed, select the target by menu number. 
+   A single installation is selected automatically. 
+
+   To specify a major version without the selection menu, run `./install.sh --pg-version 17`.
+   Run `./install.sh --help` for all options.
 4. If you want to remove the extension, run:
     ```bash
     ./uninstall.sh
@@ -86,7 +90,10 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 git clone https://github.com/cardano-community/pg_cardano.git
 cd pg_cardano
 cargo install cargo-pgrx --version 0.20.1 --locked
-cargo pgrx init
+cargo pgrx init \
+  --configure-flag=--disable-cassert \
+  --configure-flag=--disable-debug \
+  --configure-flag="CPPFLAGS=${CPPFLAGS:-}"
 ```
 
 PostgreSQL 18 is the default Cargo feature. To use an existing PostgreSQL 19 installation, run `cargo pgrx init --pg19 /path/to/pg_config` with the path to its pg_config binary.

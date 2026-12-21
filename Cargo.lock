@@ -534,7 +534,7 @@ checksum = "87951d615e539b79093477ecd12fd25e8870d41a7f842dfb76bbda747f971117"
 
 [[package]]
 name = "pg_cardano"
-version = "1.3.0"
+version = "1.3.1"
 dependencies = [
  "bech32",
  "blake2",
