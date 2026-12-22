@@ -48,83 +48,61 @@ jobs:
           restore-keys: |
             ${{ matrix.os }}-pgrx-0.20.1-
 
-      - name: Install dependencies
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt update
+          sudo apt install -y \
+            postgresql libclang-dev clang curl build-essential \
+            libreadline-dev zlib1g-dev flex bison libxml2-dev \
+            libxslt-dev libssl-dev libxml2-utils xsltproc \
+            ccache pkg-config
+
+      - name: Install macOS build tools and libraries
+        if: runner.os == 'macOS'
+        id: macos_deps
+        uses: mamba-org/setup-micromamba@v3.2.1
+        with:
+          environment-name: pgrx
+          init-shell: none
+          cache-environment-key: pgrx-${{ matrix.os }}
+          create-args: >-
+            --override-channels -c conda-forge
+            bash readline bison flex zlib pkg-config icu
+
+      - name: Configure macOS build paths
+        if: runner.os == 'macOS'
         shell: bash
         env:
-          HOMEBREW_NO_AUTO_UPDATE: '1'
-          HOMEBREW_NO_INSTALL_UPGRADE: '1'
+          DEPS_PREFIX: ${{ steps.macos_deps.outputs.environment-path }}
         run: |
-          case "${{ matrix.os }}" in
-            linux*)
-              sudo apt update
-              sudo apt install -y \
-                postgresql libclang-dev clang curl build-essential \
-                libreadline-dev zlib1g-dev flex bison libxml2-dev \
-                libxslt-dev libssl-dev libxml2-utils xsltproc \
-                ccache pkg-config
-              ;;
-            macos*)
-              brew install icu4c bash curl readline bison flex \
-                zlib openssl ccache pkg-config gettext libiconv
+          LLVM_PREFIX="$(brew --prefix llvm@18)"
+          if [[ ! -f "$LLVM_PREFIX/lib/libclang.dylib" || ! -x "$LLVM_PREFIX/bin/clang" ]]; then
+            echo "::error::Preinstalled LLVM 18 clang or libclang not found"
+            exit 1
+          fi
 
-              ICU_PREFIX="$(brew --prefix icu4c)"
-              LLVM_PREFIX="$(brew --prefix llvm@18)"
-
-              if [[ ! -f "$LLVM_PREFIX/lib/libclang.dylib" || ! -x "$LLVM_PREFIX/bin/clang" ]]; then
-                echo "::error::Preinstalled LLVM 18 clang or libclang not found"
-                exit 1
-              fi
-
-              echo "LIBCLANG_PATH=$LLVM_PREFIX/lib" >> "$GITHUB_ENV"
-              echo "CLANG_PATH=$LLVM_PREFIX/bin/clang" >> "$GITHUB_ENV"
-              echo "LDFLAGS=-L$ICU_PREFIX/lib" >> "$GITHUB_ENV"
-              echo "CPPFLAGS=-I$ICU_PREFIX/include" >> "$GITHUB_ENV"
-              echo "PKG_CONFIG_PATH=$ICU_PREFIX/lib/pkgconfig" >> "$GITHUB_ENV"
-
-              echo "Using LLVM:"
-              "$LLVM_PREFIX/bin/clang" --version
-              ;;
-          esac
+          echo "$DEPS_PREFIX/bin" >> "$GITHUB_PATH"
+          {
+            echo "LIBCLANG_PATH=$LLVM_PREFIX/lib"
+            echo "CLANG_PATH=$LLVM_PREFIX/bin/clang"
+            echo "LDFLAGS=-L$DEPS_PREFIX/lib -Wl,-rpath,$DEPS_PREFIX/lib"
+            echo "CPPFLAGS=-I$DEPS_PREFIX/include"
+            echo "PKG_CONFIG_PATH=$DEPS_PREFIX/lib/pkgconfig"
+          } >> "$GITHUB_ENV"
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
-      - name: Cache cargo-pgrx
-        uses: actions/cache@v4
-        with:
-          path: ~/.cargo/bin/cargo-pgrx
-          key: ${{ matrix.os }}-cargo-pgrx-0.20.1
-
       - name: Install cargo-pgrx 0.20.1
-        shell: bash
+        uses: baptiste0928/cargo-install@v3.5.0
+        with:
+          crate: cargo-pgrx
+          version: '0.20.1'
+          cache-key: ${{ matrix.os }}
         env:
           CARGO_NET_RETRY: '5'
           CARGO_HTTP_TIMEOUT: '120'
-        run: |
-          if cargo pgrx --version 2>/dev/null | grep -Eq '(^| )0\.20\.1$'; then
-            echo "cargo-pgrx 0.20.1 is already installed"
-            exit 0
-          fi
-
-          for attempt in 1 2 3; do
-            echo "Installing cargo-pgrx (attempt $attempt/3)"
-
-            if cargo install --locked --version 0.20.1 cargo-pgrx; then
-              exit 0
-            fi
-
-            if [[ "$RUNNER_OS" == 'macOS' ]]; then
-              dscacheutil -q host -a name index.crates.io || true
-            fi
-            curl -fsS --connect-timeout 10 \
-              https://index.crates.io/config.json || true
-
-            if [[ "$attempt" -lt 3 ]]; then
-              sleep $((attempt * 15))
-            fi
-          done
-
-          exit 1
 
       - name: Initialize cargo-pgrx
         shell: bash
@@ -141,13 +119,7 @@ jobs:
 
       - name: Build distribution
         shell: bash
-        run: |
-          chmod +x ./scripts/build.sh
-          if [[ "$RUNNER_OS" == 'macOS' ]]; then
-            "$(brew --prefix bash)/bin/bash" ./scripts/build.sh
-          else
-            bash ./scripts/build.sh
-          fi
+        run: bash ./scripts/build.sh
 
       - name: Run transaction decoder tests
         run: |
@@ -171,11 +143,7 @@ jobs:
         shell: bash
         run: |
           RELEASE_NAME="pg_cardano_v${VERSION}_${{ matrix.os }}.tar.gz"
-          if [[ "$RUNNER_OS" == 'macOS' ]]; then
-            "$(brew --prefix bash)/bin/bash" ./scripts/release.sh "$RELEASE_NAME"
-          else
-            bash ./scripts/release.sh "$RELEASE_NAME"
-          fi
+          bash ./scripts/release.sh "$RELEASE_NAME"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
