@@ -9,23 +9,19 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  linux:
     name: Build and Test on ${{ matrix.os }}
     runs-on: ${{ matrix.runner }}
     strategy:
       matrix:
-        os: [linux_amd64, macos_amd64, linux_arm64, macos_arm64]
         include:
           - os: linux_amd64
             runner: ubuntu-latest
-          - os: macos_amd64
-            runner: macos-15-intel
           - os: linux_arm64
             runner: ubuntu-24.04-arm
-          - os: macos_arm64
-            runner: macos-15
-
-    steps:
+    env:
+      BUILD_TARGET: ${{ matrix.os }}
+    steps: &build_steps
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -36,27 +32,26 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target
-          key: ${{ matrix.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          key: ${{ env.BUILD_TARGET }}-cargo-${{ hashFiles('**/Cargo.lock') }}
           restore-keys: |
-            ${{ matrix.os }}-cargo-
+            ${{ env.BUILD_TARGET }}-cargo-
 
-      - name: Cache PGRX builds
-        uses: actions/cache@v4
-        with:
-          path: ~/.pgrx
-          key: ${{ matrix.os }}-pgrx-0.20.1-${{ hashFiles('**/Cargo.lock') }}
-          restore-keys: |
-            ${{ matrix.os }}-pgrx-0.20.1-
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run transaction decoder tests
+        run: |
+          cargo test --locked -p cardano-tx-decoder
 
       - name: Install Linux dependencies
         if: runner.os == 'Linux'
         run: |
           sudo apt update
           sudo apt install -y \
-            postgresql libclang-dev clang curl build-essential \
-            libreadline-dev zlib1g-dev flex bison libxml2-dev \
+            libclang-dev clang curl build-essential \
+            libreadline-dev zlib1g-dev flex bison libicu-dev libxml2-dev \
             libxslt-dev libssl-dev libxml2-utils xsltproc \
-            ccache pkg-config
+            pkg-config
 
       - name: Install macOS build tools and libraries
         if: runner.os == 'macOS'
@@ -65,7 +60,7 @@ jobs:
         with:
           environment-name: pgrx
           init-shell: none
-          cache-environment-key: pgrx-${{ matrix.os }}
+          cache-environment-key: pgrx-${{ env.BUILD_TARGET }}
           create-args: >-
             --override-channels -c conda-forge
             bash readline bison flex zlib pkg-config icu
@@ -91,20 +86,33 @@ jobs:
             echo "PKG_CONFIG_PATH=$DEPS_PREFIX/lib/pkgconfig"
           } >> "$GITHUB_ENV"
 
-      - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
-
       - name: Install cargo-pgrx 0.20.1
         uses: baptiste0928/cargo-install@v3.5.0
         with:
           crate: cargo-pgrx
           version: '0.20.1'
-          cache-key: ${{ matrix.os }}
+          cache-key: ${{ env.BUILD_TARGET }}
         env:
           CARGO_NET_RETRY: '5'
           CARGO_HTTP_TIMEOUT: '120'
 
+      - name: Get ICU version for PostgreSQL cache
+        id: icu
+        run: |
+          version=$(pkg-config --modversion icu-uc)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Restore PostgreSQL installations
+        id: postgres
+        uses: actions/cache/restore@v4
+        with:
+          path: &postgres_paths |
+            ~/.pgrx/config.toml
+            ~/.pgrx/*/pgrx-install
+          key: ${{ env.BUILD_TARGET }}-pgrx-0.20.1-pg15-19-icu-${{ steps.icu.outputs.version }}
+
       - name: Initialize cargo-pgrx
+        if: steps.postgres.outputs.cache-hit != 'true'
         shell: bash
         run: |
           cargo pgrx init \
@@ -117,19 +125,22 @@ jobs:
             --pg18 download \
             --pg19 download
 
-      - name: Build distribution
-        shell: bash
-        run: bash ./scripts/build.sh
-
-      - name: Run transaction decoder tests
-        run: |
-          cargo test --locked -p cardano-tx-decoder
+      - name: Cache PostgreSQL installations
+        if: steps.postgres.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: *postgres_paths
+          key: ${{ steps.postgres.outputs.cache-primary-key }}
 
       - name: Run compatibility tests (pg15..pg19)
         shell: bash
         run: |
           export TERM=xterm
           cargo pgrx test all --no-default-features
+
+      - name: Build distribution
+        shell: bash
+        run: bash ./scripts/build.sh
 
       - name: Extract version from Cargo.toml
         id: get_version
@@ -142,21 +153,43 @@ jobs:
       - name: Prepare release
         shell: bash
         run: |
-          RELEASE_NAME="pg_cardano_v${VERSION}_${{ matrix.os }}.tar.gz"
+          RELEASE_NAME="pg_cardano_v${VERSION}_${{ env.BUILD_TARGET }}.tar.gz"
           bash ./scripts/release.sh "$RELEASE_NAME"
 
       - name: Upload artifact
+        id: upload
         uses: actions/upload-artifact@v4
         with:
-          name: pg_cardano_v${{ steps.get_version.outputs.version }}_${{ matrix.os }}
-          path: ./releases/pg_cardano_v${{ steps.get_version.outputs.version }}_${{ matrix.os }}.tar.gz
+          name: pg_cardano_v${{ steps.get_version.outputs.version }}_${{ env.BUILD_TARGET }}
+          path: ./releases/pg_cardano_v${{ steps.get_version.outputs.version }}_${{ env.BUILD_TARGET }}.tar.gz
           if-no-files-found: error
           retention-days: 90
           compression-level: 6
 
+  macos_amd64:
+    runs-on: macos-15-intel
+    continue-on-error: true
+    env:
+      BUILD_TARGET: macos_amd64
+    outputs: &macos_outputs
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+    steps: *build_steps
+
+  macos_arm64:
+    runs-on: macos-15
+    continue-on-error: true
+    env:
+      BUILD_TARGET: macos_arm64
+    outputs: *macos_outputs
+    steps: *build_steps
+
   release:
     name: Create GitHub Release
-    needs: build
+    needs: linux
+    env:
+      TARGETS: linux_amd64 linux_arm64
+    outputs:
+      version: ${{ steps.get_version.outputs.version }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -176,14 +209,16 @@ jobs:
       - name: Download build artifacts
         uses: actions/download-artifact@v4
         with:
+          pattern: pg_cardano_v${{ steps.get_version.outputs.version }}_linux_*
           path: ./artifacts
 
-      - name: Verify release archives
+      - &verify_archives
+        name: Verify release archives
         id: release_archives
         shell: bash
         run: |
           archives=()
-          for target in linux_amd64 macos_amd64 linux_arm64 macos_arm64; do
+          for target in $TARGETS; do
             artifact="pg_cardano_v${VERSION}_${target}"
             archive="./artifacts/${artifact}/${artifact}.tar.gz"
             if [[ ! -f "$archive" ]]; then
@@ -244,7 +279,7 @@ jobs:
         run: |
           tail -n +2 "./release_notes/v${VERSION}.md" > "./release_notes/v${VERSION}_body.md"
 
-      - name: Draft GitHub Release
+      - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
@@ -253,3 +288,37 @@ jobs:
           body_path: ./release_notes/v${{ env.VERSION }}_body.md
           files: ${{ steps.release_archives.outputs.files }}
           fail_on_unmatched_files: true
+
+  upload_macos_amd64:
+    needs: [release, macos_amd64]
+    if: needs.macos_amd64.outputs.artifact_id != ''
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.release.outputs.version }}
+      TARGETS: macos_amd64
+    steps: &upload_macos
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pg_cardano_v${{ env.VERSION }}_${{ env.TARGETS }}
+          path: ./artifacts
+      - *verify_archives
+      - name: Attach archive to the published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVE: ${{ steps.release_archives.outputs.files }}
+        run: gh release upload "$GITHUB_REF_NAME" "$ARCHIVE" --repo "$GITHUB_REPOSITORY" --clobber
+
+  upload_macos_arm64:
+    needs: [release, macos_arm64]
+    if: needs.macos_arm64.outputs.artifact_id != ''
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.release.outputs.version }}
+      TARGETS: macos_arm64
+    steps: *upload_macos
